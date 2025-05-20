@@ -22,7 +22,7 @@ repository               : "HoujiDu/HoujiDu.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "123.jpg"
+  avatar           : "profile1.png"
   name             : "Houji Du"
   pronouns         : # example: "she/her"  
   bio              : "Short biography for the left-hand sidebar"
