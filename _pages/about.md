@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "Academic Pages is a ready-to-fork GitHub Pages template for academic personal websites"
+title: "Welcome to My Website, I am Houji Du, a junior majoring in Electronic and Information Engineering"
 author_profile: true
 redirect_from: 
   - /about/
