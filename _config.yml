@@ -9,11 +9,11 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default"
-title                    : "Houji Du / My Website"
+title                    : "Houji Du"
 title_separator          : "-"
 name                     : &name "Houji Du"
 description              : &description "personal description"
-url                      : https://academicpages.github.io # the base hostname & protocol for your site e.g. "https://HoujiDu.github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
+url                      : https://HoujiDu.github.io # the base hostname & protocol for your site e.g. "https://HoujiDu.github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "HoujiDu/HoujiDu.github.io"
 
@@ -22,7 +22,7 @@ repository               : "HoujiDu/HoujiDu.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "123.png"
   name             : "Houji Du"
   pronouns         : # example: "she/her"  
   bio              : "Short biography for the left-hand sidebar"
