@@ -12,7 +12,7 @@ site_theme               : "default"
 title                    : "Houji Du"
 title_separator          : "-"
 name                     : &name "Houji Du"
-description              : &description "Houji Du — M.S.E. Scientific Computing student at the University of Pennsylvania working on structured representation learning, healthcare AI, and biomedical data."
+description              : &description "Houji Du — M.S.E. Scientific Computing student at the University of Pennsylvania working on structured machine learning, representation learning, tensor methods, and scientific ML."
 url                      : "https://houjidu.github.io"
 baseurl                  : ""
 repository               : "HoujiDu/HoujiDu.github.io"
@@ -25,7 +25,7 @@ author:
   avatar           : "myphoto.jpg"
   name             : "Houji Du"
   pronouns         : # example: "she/her"  
-  bio              : "M.S.E. Scientific Computing student working on structured learning for healthcare and biomedical data."
+  bio              : "M.S.E. Scientific Computing student working on structured machine learning, representation learning, and scientific ML."
   location         : "Philadelphia, PA"
   employer         : "University of Pennsylvania"
   uri              : # URL
@@ -34,7 +34,7 @@ author:
   # Academic websites
   academia         : # URL
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
+  googlescholar    :
   impactstory      : # URL
   orcid            :
   semantic         : # URL
@@ -60,7 +60,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : # Username
+  linkedin         : "houji-du"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -144,8 +144,8 @@ social:
   type                   : "Person"
   name                   : "Houji Du"
   links:
-    - "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
     - "https://github.com/HoujiDu"
+    - "https://www.linkedin.com/in/houji-du"
 
 
 # Analytics
@@ -195,8 +195,11 @@ exclude:
   - Rakefile
   - README
   - tmp
-  - vendor
   - _posts
+  - _talks
+  - _teaching
+  - _portfolio
+  - _publications
   - _pages/archive-layout-with-content.md
   - _pages/collection-archive.html
   - _pages/cv-json.md
@@ -209,17 +212,7 @@ exclude:
   - _pages/teaching.html
   - _pages/terms.md
   - _pages/year-archive.html
-  - _publications/2009-10-01-paper-title-number-1.md
-  - _publications/2010-10-01-paper-title-number-2.md
-  - _publications/2015-10-01-paper-title-number-3.md
-  - _publications/2024-02-17-paper-title-number-4.md
-  - files/bibtex1.bib
-  - files/paper1.pdf
-  - files/paper2.pdf
-  - files/paper3.pdf
-  - files/slides1.pdf
-  - files/slides2.pdf
-  - files/slides3.pdf
+  - vendor
 keep_files:
   - .git
   - .svn
@@ -250,17 +243,13 @@ kramdown:
 # These settings control the types of collections used by the template
 collections:
   teaching:
-    output: true
-    permalink: /:collection/:path/
+    output: false
   publications:
-    output: true
-    permalink: /:collection/:path/
+    output: false
   portfolio:
-    output: true
-    permalink: /:collection/:path/
+    output: false
   talks:
-    output: true
-    permalink: /:collection/:path/
+    output: false
 
 
 # These settings control how pages and collections are included in the site

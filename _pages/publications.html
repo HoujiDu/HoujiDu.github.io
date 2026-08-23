@@ -2,14 +2,20 @@
 layout: default
 title: "Publications"
 permalink: /publications/
-description: "Publications by Houji Du in structured representation learning, tensor methods, and biomedical machine learning."
+description: "Publications by Houji Du in structured machine learning, tensor methods, representation learning, and scientific ML."
 ---
 
-<main class="research-page" id="main" role="main">
+<main class="research-page research-page--decorated" id="main" role="main">
+  <div class="research-page__motif" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
   <header class="research-page__header">
     <p class="section-kicker">Publications</p>
     <h1>Research publications.</h1>
-    <p>My current work centers on structured representation learning for biomedical imaging, signal analysis, and temporally structured decision problems. This page highlights a few representative papers with their main conceptual findings; for the most up-to-date citation record, see <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+    <p>My published work develops structured representations for high-order and scientific data. Rather than treating the paper list as a bibliography alone, the entries below foreground the conceptual finding behind each method. Verified publication records are linked through DOI, DBLP, or an official faculty publication page.</p>
+    <div class="record-links" aria-label="Public research records">
+      {% for item in site.data.home.public_records %}
+      <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} <span aria-hidden="true">↗</span></a>
+      {% endfor %}
+    </div>
   </header>
 
   <section class="research-page__section" aria-label="Conference papers">

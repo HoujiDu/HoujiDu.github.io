@@ -11,5 +11,11 @@ main:
   - title: "Experience"
     url: /#experience
 
+  - title: "Teaching"
+    url: /#teaching
+
+  - title: "Honors"
+    url: /#honors
+
   - title: "CV"
     url: /cv/

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520">
+  <defs>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#59739b" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#2457a6" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#2457a6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#grid)"/>
+  <g fill="none" stroke="#2457a6" stroke-opacity=".15" stroke-width="2">
+    <path d="M75 350C210 190 333 410 480 245S736 86 862 232s167 91 264 5" stroke-dasharray="6 10"/>
+    <path d="M160 88h170v118H160z"/>
+    <path d="M196 58h170v118H196z"/>
+    <path d="M160 88l36-30m134 30l36-30m-36 148l36-30"/>
+  </g>
+  <g fill="#2457a6" fill-opacity=".23">
+    <circle cx="75" cy="350" r="6"/><circle cx="265" cy="277" r="6"/><circle cx="480" cy="245" r="6"/>
+    <circle cx="690" cy="138" r="6"/><circle cx="862" cy="232" r="6"/><circle cx="1126" cy="237" r="6"/>
+  </g>
+  <g font-family="Georgia,serif" font-style="italic" fill="#2457a6" fill-opacity=".18">
+    <text x="760" y="95" font-size="39">X ≈ G ×₁ U₁ ×₂ U₂ ×₃ U₃</text>
+    <text x="880" y="390" font-size="32">fθ : 𝒟 → ℝᶜ</text>
+    <text x="110" y="430" font-size="28">rank · geometry · continuity</text>
+  </g>
+  <rect x="0" y="0" width="1200" height="520" fill="url(#fade)" opacity=".18"/>
+</svg>

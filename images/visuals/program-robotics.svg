@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5f8fd"/><stop offset="1" stop-color="#edf2fb"/></linearGradient></defs>
+  <rect width="800" height="460" rx="28" fill="url(#bg)"/>
+  <g fill="none" stroke="#2457a6" stroke-width="5" stroke-opacity=".68">
+    <circle cx="168" cy="154" r="74"/>
+    <path d="M129 154h78M168 115v78M115 205l-35 42m176-42l35 42"/>
+    <circle cx="80" cy="247" r="11" fill="#2457a6"/><circle cx="291" cy="247" r="11" fill="#2457a6"/>
+  </g>
+  <g transform="translate(430 80)">
+    <rect x="0" y="56" width="220" height="145" rx="30" fill="#dce8fb" stroke="#7d9ed2" stroke-width="5"/>
+    <circle cx="72" cy="124" r="15" fill="#2457a6"/><circle cx="148" cy="124" r="15" fill="#2457a6"/>
+    <path d="M77 164h66" stroke="#2457a6" stroke-width="8" stroke-linecap="round"/>
+    <path d="M110 56V22" stroke="#7d9ed2" stroke-width="6"/><circle cx="110" cy="18" r="10" fill="#7d9ed2"/>
+  </g>
+  <text x="62" y="338" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#172033">Robotics Honors Training</text>
+  <text x="62" y="380" font-family="Arial,sans-serif" font-size="22" fill="#51607c">Advanced mathematics · robotics · research · competition</text>
+  <text x="62" y="414" font-family="Arial,sans-serif" font-size="19" fill="#73809a">Selective undergraduate talent-development track</text>
+</svg>

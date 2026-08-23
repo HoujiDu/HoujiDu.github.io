@@ -1,9 +1,10 @@
 <article class="publication-entry publication-entry--card">
-  <div class="publication-entry__media">
+  <figure class="publication-entry__media">
     {% if include.pub.image %}
     <img src="{{ base_path }}{{ include.pub.image }}" alt="Visual summary for {{ include.pub.title }}" loading="lazy">
     {% endif %}
-  </div>
+    {% if include.pub.image_note %}<figcaption>{{ include.pub.image_note }}</figcaption>{% endif %}
+  </figure>
 
   <div class="publication-entry__body">
     <div class="publication-entry__meta">
@@ -32,10 +33,15 @@
     </div>
     {% endif %}
 
-    <div class="publication-entry__actions">
+    <div class="publication-entry__actions publication-entry__actions--multi">
       <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ include.pub.link_label | default: 'paper' }} for {{ include.pub.title }}">
         {{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span>
       </a>
+      {% if include.pub.source_url %}
+      <a class="text-link text-link--source" href="{{ include.pub.source_url }}" target="_blank" rel="noopener noreferrer">
+        {{ include.pub.source_label | default: "Publication record" }} <span aria-hidden="true">↗</span>
+      </a>
+      {% endif %}
     </div>
   </div>
 </article>
