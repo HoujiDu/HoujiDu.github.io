@@ -12,4 +12,4 @@ share: false
 comments: false
 ---
 
-This work develops a flexible constrained Tucker formulation for high-order spectral analysis, allowing structural priors to be imposed softly rather than as rigid hard constraints. The resulting representation balances task performance with interpretable multilinear structure.
+This paper develops a flexible constrained Tucker formulation for high-order spectral analysis. Its main contribution is to show that structural priors can be encouraged softly, preserving adaptability while still yielding interpretable multilinear factors.

@@ -47,15 +47,16 @@ redirect_from:
     {% for pub in site.data.home.selected_publications %}
     <div class="cv-publication">
       <p><strong>{{ pub.title }}</strong></p>
-      <p>{{ pub.authors | replace: "Houji Du", "<strong>Houji Du</strong>" }}</p>
-      <p><em>{{ pub.venue }}</em>, {{ pub.year }} · <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">DOI ↗</a></p>
+      <p>{{ pub.authors_html }}</p>
+      {% if pub.author_note %}<p>{{ pub.author_note }}</p>{% endif %}
+      <p><em>{{ pub.venue }}</em>, {{ pub.year }} · <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.link_label | default: "Paper" }} ↗</a></p>
     </div>
     {% endfor %}
   </section>
 
   <section class="cv-section">
     <h2>Selected Honors</h2>
-    {% for item in site.data.home.honors %}
+    {% for item in site.data.home.honors_all %}
     <div class="cv-row">
       <div class="cv-row__date">{{ item.year }}</div>
       <div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div>

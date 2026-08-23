@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+<title id="t">Flexibly Constrained Tucker Decomposition</title>
+<desc id="d">Abstract visual teaser for high-order spectral analysis with soft structural priors.</desc>
+<defs>
+  <linearGradient id="bg2" x1="0" x2="1" y1="0" y2="1">
+    <stop offset="0%" stop-color="#f8f9fc"/>
+    <stop offset="100%" stop-color="#eef2fb"/>
+  </linearGradient>
+  <linearGradient id="w1" x1="0" x2="1"><stop offset="0%" stop-color="#5f86d6"/><stop offset="100%" stop-color="#8bb6ff"/></linearGradient>
+  <linearGradient id="w2" x1="0" x2="1"><stop offset="0%" stop-color="#f3a86f"/><stop offset="100%" stop-color="#f7d5a8"/></linearGradient>
+</defs>
+<rect width="800" height="520" rx="30" fill="url(#bg2)"/>
+<rect x="42" y="36" width="174" height="36" rx="18" fill="#ffffff" stroke="#d9e2f0"/>
+<text x="60" y="59" font-size="20" font-family="Arial, sans-serif" font-weight="700" fill="#27509a">MMSP 2025</text>
+<g>
+  <rect x="56" y="104" width="688" height="210" rx="28" fill="#ffffff" stroke="#d7dfec"/>
+  <path d="M88 210 C130 125, 172 125, 214 210 S298 295, 340 210 S424 125, 466 210 S550 295, 592 210 S676 125, 718 210" fill="none" stroke="url(#w1)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M88 230 C130 275, 172 275, 214 230 S298 185, 340 230 S424 275, 466 230 S550 185, 592 230 S676 275, 718 230" fill="none" stroke="url(#w2)" stroke-width="8" stroke-linecap="round" opacity="0.95"/>
+  <g fill="#172033" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="95" y="138">High-order spectra</text>
+    <text x="557" y="138">Soft constraints</text>
+  </g>
+  <g fill="#5c6a85" font-family="Arial, sans-serif" font-size="17">
+    <text x="550" y="176">• flexible regularization</text>
+    <text x="550" y="208">• interpretable factors</text>
+    <text x="550" y="240">• non-rigid structure</text>
+  </g>
+</g>
+<rect x="56" y="352" width="688" height="112" rx="22" fill="#ffffff" stroke="#d7dfec"/>
+<text x="84" y="390" font-size="30" font-family="Arial, sans-serif" font-weight="700" fill="#172033">Key finding</text>
+<text x="84" y="426" font-size="22" font-family="Arial, sans-serif" fill="#51607c">Softly enforced priors preserve flexibility while still yielding interpretable multilinear structure.</text>
+</svg>

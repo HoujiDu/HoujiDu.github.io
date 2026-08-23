@@ -9,11 +9,11 @@ description: "Publications by Houji Du in structured representation learning, te
   <header class="research-page__header">
     <p class="section-kicker">Publications</p>
     <h1>Research publications.</h1>
-    <p>My published work currently focuses on constrained tensor representations for biomedical imaging and high-order signal analysis. For the most up-to-date citation record, see <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+    <p>My current work centers on structured representation learning for biomedical imaging, signal analysis, and temporally structured decision problems. This page highlights a few representative papers with their main conceptual findings; for the most up-to-date citation record, see <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
   </header>
 
   <section class="research-page__section" aria-label="Conference papers">
-    <div class="publication-list">
+    <div class="publication-list publication-list--cards">
       {% for pub in site.data.home.selected_publications %}
         {% include publication-entry.html pub=pub %}
       {% endfor %}

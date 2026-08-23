@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t d">
+<title id="t">RoboCup China Award</title><desc id="d">Decorative award card with robotic and trophy motifs.</desc>
+<defs><linearGradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#f4f7fb"/><stop offset="100%" stop-color="#eef3fa"/></linearGradient></defs>
+<rect width="800" height="460" rx="28" fill="url(#g2)"/>
+<rect x="86" y="94" width="150" height="118" rx="24" fill="#dbe9ff" stroke="#89a6da" stroke-width="6"/>
+<circle cx="136" cy="152" r="12" fill="#2457a6"/><circle cx="186" cy="152" r="12" fill="#2457a6"/>
+<rect x="132" y="176" width="58" height="12" rx="6" fill="#2457a6"/>
+<line x1="120" y1="90" x2="106" y2="62" stroke="#89a6da" stroke-width="6"/><line x1="202" y1="90" x2="216" y2="62" stroke="#89a6da" stroke-width="6"/>
+<circle cx="106" cy="62" r="8" fill="#89a6da"/><circle cx="216" cy="62" r="8" fill="#89a6da"/>
+<circle cx="610" cy="152" r="68" fill="#f7df9c" stroke="#d2a63d" stroke-width="6"/>
+<text x="610" y="165" text-anchor="middle" font-size="56" font-family="Arial, sans-serif" font-weight="700" fill="#9a6b16">2</text>
+<text x="62" y="310" font-size="34" font-family="Arial, sans-serif" font-weight="700" fill="#172033">RoboCup China Open</text>
+<text x="62" y="352" font-size="22" font-family="Arial, sans-serif" fill="#51607c">National Second Prize</text>
+<text x="62" y="388" font-size="20" font-family="Arial, sans-serif" fill="#73809a">Vehicle-based intelligent material handling challenge.</text>
+</svg>

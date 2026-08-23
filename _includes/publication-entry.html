@@ -1,19 +1,41 @@
-<article class="publication-entry">
-  <div class="publication-entry__year" aria-hidden="true">{{ include.pub.year }}</div>
+<article class="publication-entry publication-entry--card">
+  <div class="publication-entry__media">
+    {% if include.pub.image %}
+    <img src="{{ base_path }}{{ include.pub.image }}" alt="Visual summary for {{ include.pub.title }}" loading="lazy">
+    {% endif %}
+  </div>
+
   <div class="publication-entry__body">
     <div class="publication-entry__meta">
       <span class="venue-badge">{{ include.pub.venue_short }}</span>
-      {% if include.pub.note %}<span>{{ include.pub.note }}</span>{% endif %}
+      {% if include.pub.note %}<span class="publication-entry__type">{{ include.pub.note }}</span>{% endif %}
+      <span class="publication-entry__year-chip">{{ include.pub.year }}</span>
     </div>
+
     <h3 class="publication-entry__title">
       <a href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer">{{ include.pub.title }}</a>
     </h3>
-    <p class="publication-entry__authors">{{ include.pub.authors | replace: "Houji Du", "<strong>Houji Du</strong>" }}</p>
+
+    {% if include.pub.authors_html %}
+    <p class="publication-entry__authors">{{ include.pub.authors_html }}</p>
+    {% endif %}
+    {% if include.pub.author_note %}
+    <p class="publication-entry__author-note">{{ include.pub.author_note }}</p>
+    {% endif %}
+
     <p class="publication-entry__venue">{{ include.pub.venue }}</p>
-  </div>
-  <div class="publication-entry__actions">
-    <a class="text-link" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open DOI for {{ include.pub.title }}">
-      DOI <span aria-hidden="true">↗</span>
-    </a>
+
+    {% if include.pub.summary %}
+    <div class="publication-entry__insight">
+      <p class="publication-entry__insight-label">{{ include.pub.highlight | default: "Highlight" }}</p>
+      <p>{{ include.pub.summary }}</p>
+    </div>
+    {% endif %}
+
+    <div class="publication-entry__actions">
+      <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ include.pub.link_label | default: 'paper' }} for {{ include.pub.title }}">
+        {{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </article>

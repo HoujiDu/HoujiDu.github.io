@@ -1,42 +1,69 @@
 hero:
   eyebrow: "M.S.E. Scientific Computing · University of Pennsylvania"
   title: "Houji Du"
-  lead: "I develop structured learning methods for complex biomedical, longitudinal, and multimodal data."
-  sublead: "My work asks how temporal continuity, low-rank structure, and task-specific inductive bias can make machine learning more reliable when data are noisy, heterogeneous, or limited."
+  lead: "I study how structured learning can make machine learning more faithful, stable, and interpretable in scientific and biomedical settings."
+  sublead: "Across longitudinal healthcare AI, tensor methods, and biomedical signals, I am especially interested in research that turns problem structure into inductive bias rather than treating every sample as an isolated prediction target."
+  tags:
+    - "Structured Representation Learning"
+    - "Healthcare AI"
+    - "Biomedical Signals"
+  note_title: "Current focus"
+  note_body: "Making temporal continuity, low-rank geometry, and principled structural priors visible inside the model—not only in the data description."
 
 about:
   heading: "Learning from structure, not around it."
   body: >-
-    I am an M.S.E. student in Scientific Computing at the University of Pennsylvania. My research lies at the intersection of machine learning, structured representation learning, and healthcare. Across clinical decision modeling, tensor methods, and biomedical signals, I am interested in models that make the structure of a problem explicit rather than treating every sample as an isolated prediction task.
+    I am an M.S.E. student in Scientific Computing at the University of Pennsylvania. My research lies at the intersection of machine learning, structured representation learning, and healthcare. I am interested in models that become more reliable when they explicitly encode temporal, multilinear, or physiological structure instead of collapsing those signals into generic black-box prediction.
   background: >-
-    Before Penn, I completed the UESTC–University of Glasgow joint engineering program, earning separate B.Eng. degrees from both institutions. My undergraduate research spanned constrained tensor representations, diffusion MRI, EEG, and applied biomedical sensing.
+    Before Penn, I completed the UESTC–University of Glasgow joint engineering program, earning separate B.Eng. degrees from both institutions. My undergraduate research spans constrained tensor representations, diffusion MRI, EEG, and biomedical sensing, and gradually developed into a broader interest in how theory-aware modeling choices can improve robustness under limited, heterogeneous, or noisy data.
 
 research_themes:
   - number: "01"
     title: "Longitudinal & Healthcare AI"
-    text: "Modeling clinical decisions as evolving states rather than independent labels, with an emphasis on patient history, temporal gaps, and interpretable local revisions."
+    text: "I frame clinical decision making as an evolving process, asking how history, temporal gaps, and local revisions should shape treatment modeling instead of predicting each visit from scratch."
   - number: "02"
     title: "Structured Representation Learning"
-    text: "Designing representations that encode low-rank, orthogonality, non-negativity, subspace, and other structural priors when those constraints carry real semantic meaning."
+    text: "I study representations with meaningful structure—low-rank, orthogonality, non-negativity, subspaces, and other inductive priors—when those constraints improve interpretability rather than serving as cosmetic regularization."
   - number: "03"
     title: "Biomedical & Multimodal Intelligence"
-    text: "Learning from diffusion MRI, EEG, physiological signals, and multimodal evidence where sample sizes are limited and the geometry of the data matters."
+    text: "I work with diffusion MRI, EEG, and other structured biomedical data where sample sizes are limited, heterogeneity is substantial, and geometric consistency matters as much as raw accuracy."
 
 selected_publications:
+  - year: "2026"
+    title: "Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset"
+    authors_html: "<strong>Houji Du</strong>, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*"
+    author_note: "&dagger; Equal contribution"
+    venue: "IEEE International Conference on Multimedia and Expo (ICME)"
+    venue_short: "ICME 2026"
+    note: "Accepted Paper"
+    url: "/files/mrs_tsl_icme2026.pdf"
+    link_label: "Paper"
+    image: "/images/visuals/pub-icme2026-mrs-tsl.png"
+    highlight: "Key idea"
+    summary: "A minimal representative subset can preserve the dominant brain-structure subspace, suggesting that more samples are not always beneficial when noise accumulation distorts tensor factorization."
   - year: "2025"
     title: "Incrementally Constrained Tucker Decomposition for Feature Extraction of Structural Diffusion Tensor Imaging Data"
-    authors: "Fei He, Houji Du, Fan Zhang, Yipeng Liu, Ce Zhu"
+    authors_html: "Fei He&dagger;, <strong>Houji Du</strong>&dagger;, Fan Zhang, Yipeng Liu, Ce Zhu"
+    author_note: "&dagger; Equal contribution"
     venue: "IEEE International Conference on Multimedia and Expo (ICME)"
     venue_short: "ICME 2025"
     note: "Conference Paper"
     url: "https://doi.org/10.1109/ICME59968.2025.11210044"
+    link_label: "DOI"
+    image: "/images/visuals/pub-icme2025-ictd.svg"
+    highlight: "Key idea"
+    summary: "Progressively imposing structural constraints can guide Tucker decomposition toward more stable and semantically meaningful representations for diffusion imaging."
   - year: "2025"
     title: "Flexibly Constrained Tucker Decomposition for High-Order Spectral Analysis"
-    authors: "Fei He, Houji Du, Nipon Theera-Umpon, Yipeng Liu, Ce Zhu"
+    authors_html: "Fei He, <strong>Houji Du</strong>, Nipon Theera-Umpon, Yipeng Liu, Ce Zhu"
     venue: "IEEE International Workshop on Multimedia Signal Processing (MMSP)"
     venue_short: "MMSP 2025"
     note: "Conference Paper"
     url: "https://doi.org/10.1109/MMSP64401.2025.11324423"
+    link_label: "DOI"
+    image: "/images/visuals/pub-mmsp2025-fctd.svg"
+    highlight: "Key idea"
+    summary: "Softly enforced multilinear priors retain flexibility while still producing interpretable structure, offering an alternative to rigid hard-constrained decompositions."
 
 research_projects:
   - label: "Clinical ML"
@@ -44,12 +71,14 @@ research_projects:
     text: "I study longitudinal medication recommendation through the lens of treatment continuity: instead of regenerating a prescription from scratch, a model reasons about what should be retained, added, or removed as patient context changes."
   - label: "Tensor Learning"
     title: "Constraint-aware representations for high-order data"
-    text: "My tensor work explores how progressively or flexibly imposed constraints can produce representations that are both discriminative and structurally meaningful across imaging and spectral data."
+    text: "My tensor work asks when structure should be imposed gradually, when it should remain flexible, and when compact representative subsets can recover the geometry that actually matters."
   - label: "Biomedical Signals"
     title: "Robust learning under small and heterogeneous samples"
     text: "Across diffusion MRI, EEG, and sensing applications, I am interested in shared subspaces and structured priors that improve stability when subjects, modalities, or acquisition conditions vary."
 
 news:
+  - date: "2026"
+    text: "A new paper on minimal representative subset tensor subspace learning was accepted to IEEE ICME 2026."
   - date: "Aug 2026"
     text: "Started graduate study in Scientific Computing at the University of Pennsylvania."
   - date: "Sep 2025"
@@ -81,7 +110,30 @@ experience:
     location: "Chengdu, China"
     text: "Supported instruction and student learning in an undergraduate artificial intelligence and machine learning course."
 
+featured_honors:
+  - year: "2025"
+    title: "China International College Students’ Innovation Competition"
+    detail: "International Track · Bronze Award"
+    image: "/images/visuals/award-innovation.svg"
+    description: "An interdisciplinary innovation award recognizing applied research and system design."
+  - year: "2024"
+    title: "China Robot Competition & RoboCup China Open"
+    detail: "National Second Prize"
+    image: "/images/visuals/award-robocup.svg"
+    description: "Awarded in a vehicle-based intelligent material handling competition."
+
 honors:
+  - year: "3×"
+    title: "Leadership Scholarship"
+    detail: "Top 1%"
+  - year: "2×"
+    title: "Comprehensive Merit Scholarship"
+    detail: "Top 5%"
+  - year: "1×"
+    title: "Technology Innovation Scholarship"
+    detail: "Top 5%"
+
+honors_all:
   - year: "2025"
     title: "China International College Students’ Innovation Competition"
     detail: "International Track · Bronze Award"

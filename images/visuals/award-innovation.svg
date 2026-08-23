@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t d">
+<title id="t">Innovation Competition Award</title><desc id="d">Decorative award card with globe and trophy motifs.</desc>
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#eef4ff"/><stop offset="100%" stop-color="#f7faff"/></linearGradient></defs>
+<rect width="800" height="460" rx="28" fill="url(#g)"/>
+<circle cx="144" cy="150" r="78" fill="#d9e7ff"/>
+<path d="M102 150 h84 M144 108 v84 M116 124 c14 10 58 10 56 0 M116 176 c14-10 58-10 56 0" stroke="#2457a6" stroke-width="6" fill="none" opacity="0.8"/>
+<path d="M566 118 h66 c0 44-18 66-46 78v22h28v22h-96v-22h28v-22c-28-12-46-34-46-78h66" fill="#f0c86f" stroke="#d7a944" stroke-width="6" stroke-linejoin="round"/>
+<text x="62" y="310" font-size="34" font-family="Arial, sans-serif" font-weight="700" fill="#172033">Innovation Competition</text>
+<text x="62" y="352" font-size="22" font-family="Arial, sans-serif" fill="#51607c">International Track · Bronze Award</text>
+<text x="62" y="388" font-size="20" font-family="Arial, sans-serif" fill="#73809a">Recognized for translational interdisciplinary innovation.</text>
+</svg>

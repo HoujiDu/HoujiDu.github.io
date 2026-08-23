@@ -15,18 +15,32 @@ redirect_from:
     <h1 id="home-title">{{ site.data.home.hero.title }}</h1>
     <p class="home-hero__lead">{{ site.data.home.hero.lead }}</p>
     <p class="home-hero__sublead">{{ site.data.home.hero.sublead }}</p>
+
+    <div class="hero-tag-list" aria-label="Research areas">
+      {% for tag in site.data.home.hero.tags %}
+      <span class="hero-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+
     <div class="home-actions" aria-label="Primary links">
       <a class="home-button home-button--primary" href="mailto:{{ site.author.email }}">Email me</a>
       <a class="home-button" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
       <a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       <a class="home-button" href="{{ base_path }}/cv/">CV</a>
     </div>
+
+    <div class="hero-note">
+      <p class="hero-note__title">{{ site.data.home.hero.note_title }}</p>
+      <p>{{ site.data.home.hero.note_body }}</p>
+    </div>
   </div>
+
   <figure class="home-portrait">
+    <div class="home-portrait__halo" aria-hidden="true"></div>
     <div class="home-portrait__frame">
       <img src="{{ base_path }}/images/myphoto.jpg" alt="Portrait of Houji Du" loading="eager" fetchpriority="high">
     </div>
-    <figcaption>Machine Learning · Healthcare AI · Structured Representations</figcaption>
+    <figcaption>Structured ML · Healthcare AI · Biomedical Intelligence</figcaption>
   </figure>
 </section>
 
@@ -79,11 +93,11 @@ redirect_from:
   <div class="section-heading section-heading--split section-heading--align-end">
     <div>
       <p class="section-kicker">Selected publications</p>
-      <h2 id="publications-heading">Published work.</h2>
+      <h2 id="publications-heading">Work anchored by ideas, not just outputs.</h2>
     </div>
     <a class="section-link" href="{{ base_path }}/publications/">View all publications <span aria-hidden="true">→</span></a>
   </div>
-  <div class="publication-list">
+  <div class="publication-list publication-list--cards">
     {% for pub in site.data.home.selected_publications %}
       {% include publication-entry.html pub=pub %}
     {% endfor %}
@@ -127,11 +141,37 @@ redirect_from:
   </div>
 </section>
 
-<section class="home-section home-dual" aria-label="Honors and education">
-  <div class="home-dual__column" id="honors">
-    <div class="section-heading">
+<section class="home-section" id="honors" aria-labelledby="honors-heading">
+  <div class="section-heading section-heading--split">
+    <div>
       <p class="section-kicker">Honors</p>
-      <h2>Selected recognition.</h2>
+      <h2 id="honors-heading">Selected recognition.</h2>
+    </div>
+    <p class="section-intro">Competition awards and scholarships that reflect both research-oriented and project-oriented work.</p>
+  </div>
+
+  <div class="award-grid">
+    {% for item in site.data.home.featured_honors %}
+    <article class="award-card">
+      <div class="award-card__art">
+        <img src="{{ base_path }}{{ item.image }}" alt="Visual card for {{ item.title }}" loading="lazy">
+      </div>
+      <div class="award-card__body">
+        <p class="award-card__year">{{ item.year }}</p>
+        <h3>{{ item.title }}</h3>
+        <p class="award-card__detail">{{ item.detail }}</p>
+        <p>{{ item.description }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section home-dual" aria-label="Scholarships and education">
+  <div class="home-dual__column">
+    <div class="section-heading">
+      <p class="section-kicker">Scholarships</p>
+      <h2>Academic distinctions.</h2>
     </div>
     <div class="compact-list">
       {% for item in site.data.home.honors %}
