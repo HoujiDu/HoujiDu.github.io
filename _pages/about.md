@@ -1,49 +1,178 @@
 ---
+layout: home
 permalink: /
-title: "Welcome to My Website, I am Houji Du, a junior majoring in Electronic and Information Engineering"
-author_profile: true
-redirect_from: 
+title: "Houji Du — Machine Learning Researcher"
+description: "Houji Du is an M.S.E. Scientific Computing student at the University of Pennsylvania working on structured representation learning, healthcare AI, and biomedical data."
+author_profile: false
+redirect_from:
   - /about/
   - /about.html
 ---
 
-This is the front page of a website that is powered by the [Academic Pages template](https://github.com/academicpages/academicpages.github.io) and hosted on GitHub pages. [GitHub pages](https://pages.github.com) is a free service in which websites are built and hosted from code and data stored in a GitHub repository, automatically updating when a new commit is made to the repository. This template was forked from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/) created by Michael Rose, and then extended to support the kinds of content that academics have: publications, talks, teaching, a portfolio, blog posts, and a dynamically-generated CV. You can fork [this template](https://github.com/academicpages/academicpages.github.io) right now, modify the configuration and markdown files, add your own PDFs and other content, and have your own site for free, with no ads!
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero__copy">
+    <p class="eyebrow">{{ site.data.home.hero.eyebrow }}</p>
+    <h1 id="home-title">{{ site.data.home.hero.title }}</h1>
+    <p class="home-hero__lead">{{ site.data.home.hero.lead }}</p>
+    <p class="home-hero__sublead">{{ site.data.home.hero.sublead }}</p>
+    <div class="home-actions" aria-label="Primary links">
+      <a class="home-button home-button--primary" href="mailto:{{ site.author.email }}">Email me</a>
+      <a class="home-button" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+      <a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="home-button" href="{{ base_path }}/cv/">CV</a>
+    </div>
+  </div>
+  <figure class="home-portrait">
+    <div class="home-portrait__frame">
+      <img src="{{ base_path }}/images/myphoto.jpg" alt="Portrait of Houji Du" loading="eager" fetchpriority="high">
+    </div>
+    <figcaption>Machine Learning · Healthcare AI · Structured Representations</figcaption>
+  </figure>
+</section>
 
-A data-driven personal website
-======
-Like many other Jekyll-based GitHub Pages templates, Academic Pages makes you separate the website's content from its form. The content & metadata of your website are in structured markdown files, while various other files constitute the theme, specifying how to transform that content & metadata into HTML pages. You keep these various markdown (.md), YAML (.yml), HTML, and CSS files in a public GitHub repository. Each time you commit and push an update to the repository, the [GitHub pages](https://pages.github.com/) service creates static HTML pages based on these files, which are hosted on GitHub's servers free of charge.
+<section class="home-section home-about" id="about" aria-labelledby="about-heading">
+  <div class="section-heading">
+    <p class="section-kicker">About</p>
+    <h2 id="about-heading">{{ site.data.home.about.heading }}</h2>
+  </div>
+  <div class="home-about__copy">
+    <p>{{ site.data.home.about.body }}</p>
+    <p>{{ site.data.home.about.background }}</p>
+  </div>
+</section>
 
-Many of the features of dynamic content management systems (like Wordpress) can be achieved in this fashion, using a fraction of the computational resources and with far less vulnerability to hacking and DDoSing. You can also modify the theme to your heart's content without touching the content of your site. If you get to a point where you've broken something in Jekyll/HTML/CSS beyond repair, your markdown files describing your talks, publications, etc. are safe. You can rollback the changes or even delete the repository and start over - just be sure to save the markdown files! Finally, you can also write scripts that process the structured data on the site, such as [this one](https://github.com/academicpages/academicpages.github.io/blob/master/talkmap.ipynb) that analyzes metadata in pages about talks to display [a map of every location you've given a talk](https://academicpages.github.io/talkmap.html).
+<section class="home-section" id="research" aria-labelledby="research-heading">
+  <div class="section-heading section-heading--split">
+    <div>
+      <p class="section-kicker">Research</p>
+      <h2 id="research-heading">Questions I keep returning to.</h2>
+    </div>
+    <p class="section-intro">I am most interested in settings where the data already have structure—temporal, multilinear, relational, or physiological—and the learning problem becomes stronger when that structure is modeled explicitly.</p>
+  </div>
 
-Getting started
-======
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this template](https://github.com/academicpages/academicpages.github.io) by clicking the "Use this template" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
+  <div class="research-theme-grid">
+    {% for theme in site.data.home.research_themes %}
+    <article class="research-theme">
+      <span class="research-theme__number">{{ theme.number }}</span>
+      <h3>{{ theme.title }}</h3>
+      <p>{{ theme.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
 
-Site-wide configuration
-------
-The main configuration file for the site is in the base directory in [_config.yml](https://github.com/academicpages/academicpages.github.io/blob/master/_config.yml), which defines the content in the sidebars and other site-wide features. You will need to replace the default variables with ones about yourself and your site's github repository. The configuration file for the top menu is in [_data/navigation.yml](https://github.com/academicpages/academicpages.github.io/blob/master/_data/navigation.yml). For example, if you don't have a portfolio or blog posts, you can remove those items from that navigation.yml file to remove them from the header. 
+  <div class="subsection-heading">
+    <p class="section-kicker">Selected research</p>
+    <h2>One thread, different data regimes.</h2>
+  </div>
+  <div class="research-project-list">
+    {% for project in site.data.home.research_projects %}
+    <article class="research-project">
+      <p class="research-project__label">{{ project.label }}</p>
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-Create content & metadata
-------
-For site content, there is one markdown file for each type of content, which are stored in directories like _publications, _talks, _posts, _teaching, or _pages. For example, each talk is a markdown file in the [_talks directory](https://github.com/academicpages/academicpages.github.io/tree/master/_talks). At the top of each markdown file is structured data in YAML about the talk, which the theme will parse to do lots of cool stuff. The same structured data about a talk is used to generate the list of talks on the [Talks page](https://academicpages.github.io/talks), each [individual page](https://academicpages.github.io/talks/2012-03-01-talk-1) for specific talks, the talks section for the [CV page](https://academicpages.github.io/cv), and the [map of places you've given a talk](https://academicpages.github.io/talkmap.html) (if you run this [python file](https://github.com/academicpages/academicpages.github.io/blob/master/talkmap.py) or [Jupyter notebook](https://github.com/academicpages/academicpages.github.io/blob/master/talkmap.ipynb), which creates the HTML for the map based on the contents of the _talks directory).
+<section class="home-section" id="publications" aria-labelledby="publications-heading">
+  <div class="section-heading section-heading--split section-heading--align-end">
+    <div>
+      <p class="section-kicker">Selected publications</p>
+      <h2 id="publications-heading">Published work.</h2>
+    </div>
+    <a class="section-link" href="{{ base_path }}/publications/">View all publications <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="publication-list">
+    {% for pub in site.data.home.selected_publications %}
+      {% include publication-entry.html pub=pub %}
+    {% endfor %}
+  </div>
+</section>
 
-**Markdown generator**
+<section class="home-section" id="news" aria-labelledby="news-heading">
+  <div class="section-heading">
+    <p class="section-kicker">News</p>
+    <h2 id="news-heading">Recent updates.</h2>
+  </div>
+  <div class="news-list">
+    {% for item in site.data.home.news %}
+    <div class="news-item">
+      <time>{{ item.date }}</time>
+      <p>{{ item.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
-The repository includes [a set of Jupyter notebooks](https://github.com/academicpages/academicpages.github.io/tree/master/markdown_generator
-) that converts a CSV containing structured data about talks or presentations into individual markdown files that will be properly formatted for the Academic Pages template. The sample CSVs in that directory are the ones I used to create my own personal website at stuartgeiger.com. My usual workflow is that I keep a spreadsheet of my publications and talks, then run the code in these notebooks to generate the markdown files, then commit and push them to the GitHub repository.
+<section class="home-section" id="experience" aria-labelledby="experience-heading">
+  <div class="section-heading section-heading--split">
+    <div>
+      <p class="section-kicker">Experience</p>
+      <h2 id="experience-heading">Research & teaching.</h2>
+    </div>
+    <p class="section-intro">A concise view of the environments where I have been learning, building, and contributing.</p>
+  </div>
+  <div class="timeline-list">
+    {% for item in site.data.home.experience %}
+    <article class="timeline-item">
+      <div class="timeline-item__period">{{ item.period }}</div>
+      <div class="timeline-item__main">
+        <h3>{{ item.role }}</h3>
+        <p class="timeline-item__org">{{ item.organization }}{% if item.location %}<span> · {{ item.location }}</span>{% endif %}</p>
+        <p>{{ item.text }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-How to edit your site's GitHub repository
-------
-Many people use a git client to create files on their local computer and then push them to GitHub's servers. If you are not familiar with git, you can directly edit these configuration and markdown files directly in the github.com interface. Navigate to a file (like [this one](https://github.com/academicpages/academicpages.github.io/blob/master/_talks/2012-03-01-talk-1.md) and click the pencil icon in the top right of the content preview (to the right of the "Raw | Blame | History" buttons). You can delete a file by clicking the trashcan icon to the right of the pencil icon. You can also create new files or upload files by navigating to a directory and clicking the "Create new file" or "Upload files" buttons. 
+<section class="home-section home-dual" aria-label="Honors and education">
+  <div class="home-dual__column" id="honors">
+    <div class="section-heading">
+      <p class="section-kicker">Honors</p>
+      <h2>Selected recognition.</h2>
+    </div>
+    <div class="compact-list">
+      {% for item in site.data.home.honors %}
+      <article class="compact-item">
+        <span>{{ item.year }}</span>
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 
-Example: editing a markdown file for a talk
-![Editing a markdown file for a talk](/images/editing-talk.png)
+  <div class="home-dual__column" id="education">
+    <div class="section-heading">
+      <p class="section-kicker">Education</p>
+      <h2>Academic path.</h2>
+    </div>
+    <div class="compact-list">
+      {% for item in site.data.home.education %}
+      <article class="compact-item">
+        <span>{{ item.period }}</span>
+        <div>
+          <h3>{{ item.institution }}</h3>
+          <p>{{ item.degree }}</p>
+          <p class="compact-item__muted">{{ item.location }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-For more info
-------
-More info about configuring Academic Pages can be found in [the guide](https://academicpages.github.io/markdown/), the [growing wiki](https://github.com/academicpages/academicpages.github.io/wiki), and you can always [ask a question on GitHub](https://github.com/academicpages/academicpages.github.io/discussions). The [guides for the Minimal Mistakes theme](https://mmistakes.github.io/minimal-mistakes/docs/configuration/) (which this theme was forked from) might also be helpful.
+<section class="home-section home-contact" id="contact" aria-labelledby="contact-heading">
+  <p class="section-kicker">Contact</p>
+  <h2 id="contact-heading">Interested in related problems?</h2>
+  <p>I am always glad to hear from researchers and practitioners working on structured machine learning, healthcare AI, biomedical signals, and adjacent problems.</p>
+  <div class="home-actions">
+    <a class="home-button home-button--primary" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a class="home-button" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+    <a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

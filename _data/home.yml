@@ -1,0 +1,113 @@
+hero:
+  eyebrow: "M.S.E. Scientific Computing · University of Pennsylvania"
+  title: "Houji Du"
+  lead: "I develop structured learning methods for complex biomedical, longitudinal, and multimodal data."
+  sublead: "My work asks how temporal continuity, low-rank structure, and task-specific inductive bias can make machine learning more reliable when data are noisy, heterogeneous, or limited."
+
+about:
+  heading: "Learning from structure, not around it."
+  body: >-
+    I am an M.S.E. student in Scientific Computing at the University of Pennsylvania. My research lies at the intersection of machine learning, structured representation learning, and healthcare. Across clinical decision modeling, tensor methods, and biomedical signals, I am interested in models that make the structure of a problem explicit rather than treating every sample as an isolated prediction task.
+  background: >-
+    Before Penn, I completed the UESTC–University of Glasgow joint engineering program, earning separate B.Eng. degrees from both institutions. My undergraduate research spanned constrained tensor representations, diffusion MRI, EEG, and applied biomedical sensing.
+
+research_themes:
+  - number: "01"
+    title: "Longitudinal & Healthcare AI"
+    text: "Modeling clinical decisions as evolving states rather than independent labels, with an emphasis on patient history, temporal gaps, and interpretable local revisions."
+  - number: "02"
+    title: "Structured Representation Learning"
+    text: "Designing representations that encode low-rank, orthogonality, non-negativity, subspace, and other structural priors when those constraints carry real semantic meaning."
+  - number: "03"
+    title: "Biomedical & Multimodal Intelligence"
+    text: "Learning from diffusion MRI, EEG, physiological signals, and multimodal evidence where sample sizes are limited and the geometry of the data matters."
+
+selected_publications:
+  - year: "2025"
+    title: "Incrementally Constrained Tucker Decomposition for Feature Extraction of Structural Diffusion Tensor Imaging Data"
+    authors: "Fei He, Houji Du, Fan Zhang, Yipeng Liu, Ce Zhu"
+    venue: "IEEE International Conference on Multimedia and Expo (ICME)"
+    venue_short: "ICME 2025"
+    note: "Conference Paper"
+    url: "https://doi.org/10.1109/ICME59968.2025.11210044"
+  - year: "2025"
+    title: "Flexibly Constrained Tucker Decomposition for High-Order Spectral Analysis"
+    authors: "Fei He, Houji Du, Nipon Theera-Umpon, Yipeng Liu, Ce Zhu"
+    venue: "IEEE International Workshop on Multimedia Signal Processing (MMSP)"
+    venue_short: "MMSP 2025"
+    note: "Conference Paper"
+    url: "https://doi.org/10.1109/MMSP64401.2025.11324423"
+
+research_projects:
+  - label: "Clinical ML"
+    title: "Prescription evolution as structured decision editing"
+    text: "I study longitudinal medication recommendation through the lens of treatment continuity: instead of regenerating a prescription from scratch, a model reasons about what should be retained, added, or removed as patient context changes."
+  - label: "Tensor Learning"
+    title: "Constraint-aware representations for high-order data"
+    text: "My tensor work explores how progressively or flexibly imposed constraints can produce representations that are both discriminative and structurally meaningful across imaging and spectral data."
+  - label: "Biomedical Signals"
+    title: "Robust learning under small and heterogeneous samples"
+    text: "Across diffusion MRI, EEG, and sensing applications, I am interested in shared subspaces and structured priors that improve stability when subjects, modalities, or acquisition conditions vary."
+
+news:
+  - date: "Aug 2026"
+    text: "Started graduate study in Scientific Computing at the University of Pennsylvania."
+  - date: "Sep 2025"
+    text: "Our work on flexibly constrained Tucker decomposition appeared at IEEE MMSP 2025."
+  - date: "Jun 2025"
+    text: "Our work on incrementally constrained Tucker decomposition appeared at IEEE ICME 2025."
+  - date: "2025"
+    text: "Received the Bronze Award in the International Track of the China International College Students’ Innovation Competition."
+
+experience:
+  - period: "2026 — Present"
+    role: "Graduate Student"
+    organization: "University of Pennsylvania"
+    location: "Philadelphia, PA"
+    text: "M.S.E. in Scientific Computing; continuing research on structured machine learning and healthcare AI."
+  - period: "Sep 2023 — Present"
+    role: "Research Assistant · Lab of Advanced Visual Communication & Computing"
+    organization: "University of Electronic Science and Technology of China"
+    location: "Chengdu, China"
+    text: "Research on constrained tensor decomposition, diffusion MRI, EEG representation learning, and structured learning for biomedical data."
+  - period: "Sep 2024 — Present"
+    role: "Research Assistant · Mathematical Modeling & High-Performance Computing Lab"
+    organization: "University of Electronic Science and Technology of China"
+    location: "Chengdu, China"
+    text: "Research on numerical machine learning, low-rank structure, and implicit representations for irregular high-dimensional data."
+  - period: "Sep 2025 — Present"
+    role: "Teaching Assistant · UESTC3036 Artificial Intelligence & Machine Learning"
+    organization: "University of Electronic Science and Technology of China"
+    location: "Chengdu, China"
+    text: "Supported instruction and student learning in an undergraduate artificial intelligence and machine learning course."
+
+honors:
+  - year: "2025"
+    title: "China International College Students’ Innovation Competition"
+    detail: "International Track · Bronze Award"
+  - year: "2024"
+    title: "China Robot Competition & RoboCup China Open"
+    detail: "National Second Prize · Vehicle-Based Intelligent Material Handling"
+  - year: "3×"
+    title: "Leadership Scholarship"
+    detail: "Top 1%"
+  - year: "2×"
+    title: "Comprehensive Merit Scholarship"
+    detail: "Top 5%"
+  - year: "1×"
+    title: "Technology Innovation Scholarship"
+    detail: "Top 5%"
+
+education:
+  - period: "2026 — Present"
+    institution: "University of Pennsylvania"
+    degree: "M.S.E. in Scientific Computing"
+    location: "Philadelphia, PA"
+  - period: "Sep 2022 — Jun 2026"
+    institution: "University of Electronic Science and Technology of China"
+    degree: "B.Eng. in Electrical Information Engineering · Joint Engineering Program with the University of Glasgow"
+    location: "Chengdu, China"
+  - period: "Sep 2022 — Jun 2026"
+    institution: "University of Glasgow"
+    degree: "B.Eng. in Electrical and Electronic Engineering"
+    location: "Glasgow, UK"

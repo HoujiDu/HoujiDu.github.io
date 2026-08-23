@@ -12,9 +12,9 @@ site_theme               : "default"
 title                    : "Houji Du"
 title_separator          : "-"
 name                     : &name "Houji Du"
-description              : &description "personal description"
-url                      : https://HoujiDu.github.io # the base hostname & protocol for your site e.g. "https://HoujiDu.github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
-baseurl                  : ""# the subpath of your site, e.g. "/blog"
+description              : &description "Houji Du — M.S.E. Scientific Computing student at the University of Pennsylvania working on structured representation learning, healthcare AI, and biomedical data."
+url                      : "https://houjidu.github.io"
+baseurl                  : ""
 repository               : "HoujiDu/HoujiDu.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
@@ -25,9 +25,9 @@ author:
   avatar           : "myphoto.jpg"
   name             : "Houji Du"
   pronouns         : # example: "she/her"  
-  bio              : "Short biography for the left-hand sidebar"
-  location         : "Chengdu, Sichuan"
-  employer         : "University of Electronic Science and Technology of China"
+  bio              : "M.S.E. Scientific Computing student working on structured learning for healthcare and biomedical data."
+  location         : "Philadelphia, PA"
+  employer         : "University of Pennsylvania"
   uri              : # URL
   email            : "duhouji@gmail.com" 
 
@@ -36,9 +36,9 @@ author:
   arxiv            : # URL - Update with the correct link to your profile
   googlescholar    : "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
   impactstory      : # URL
-  orcid            : "http://orcid.org/yourorcidurl"
+  orcid            :
   semantic         : # URL
-  pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
+  pubmed           :
   researchgate     : # URL
   scopus           : # URL
 
@@ -51,7 +51,7 @@ author:
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
   # Social media
-  bluesky          : "bsky.app" # Replace this with you Bluesky username
+  bluesky          :
   facebook         : # Username
   flickr           : # Username
   foursquare       : # Username
@@ -119,7 +119,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
+  hide                   : true
   path                   : # blank (default) uses feed.xml
 
 
@@ -137,13 +137,15 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "/images/myphoto.jpg"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  type                   : "Person"
+  name                   : "Houji Du"
+  links:
+    - "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
+    - "https://github.com/HoujiDu"
 
 
 # Analytics
@@ -174,6 +176,15 @@ exclude:
   - config
   - Dockerfile
   - Gemfile
+  - README.md
+  - CONTRIBUTING.md
+  - docs
+  - tests
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - talkmap_out.ipynb
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
@@ -185,6 +196,30 @@ exclude:
   - README
   - tmp
   - vendor
+  - _posts
+  - _pages/archive-layout-with-content.md
+  - _pages/collection-archive.html
+  - _pages/cv-json.md
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/teaching.html
+  - _pages/terms.md
+  - _pages/year-archive.html
+  - _publications/2009-10-01-paper-title-number-1.md
+  - _publications/2010-10-01-paper-title-number-2.md
+  - _publications/2015-10-01-paper-title-number-3.md
+  - _publications/2024-02-17-paper-title-number-4.md
+  - files/bibtex1.bib
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
 keep_files:
   - .git
   - .svn
@@ -263,9 +298,9 @@ defaults:
       type: publications
     values:
       layout: single
-      author_profile: true
-      share: true
-      comments: true
+      author_profile: false
+      share: false
+      comments: false
   # _portfolio
   - scope:
       path: ""
