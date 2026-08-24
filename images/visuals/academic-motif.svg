@@ -1,49 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720">
   <defs>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#2457a6" stroke-opacity=".07" stroke-width="1"/>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fbfcff"/>
+      <stop offset="100%" stop-color="#f4f7fd"/>
+    </linearGradient>
+    <pattern id="mesh" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#2457a6" stroke-opacity=".045" stroke-width="1"/>
     </pattern>
-    <linearGradient id="bluefade" x1="0" x2="1">
-      <stop offset="0" stop-color="#2457a6" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#2457a6" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="goldfade" x1="1" x2="0">
-      <stop offset="0" stop-color="#d8b866" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#d8b866" stop-opacity="0"/>
-    </linearGradient>
   </defs>
-  <rect width="1440" height="680" fill="url(#grid)"/>
+  <rect width="1440" height="720" fill="url(#bg)"/>
+  <rect width="1440" height="720" fill="url(#mesh)"/>
   <g fill="none" stroke="#2457a6" stroke-opacity=".15" stroke-width="2">
-    <path d="M96 482C232 292 338 528 520 334S860 114 1038 256s180 108 306 28" stroke-dasharray="7 12"/>
-    <path d="M162 120h164v118H162z"/>
-    <path d="M196 90h164v118H196z"/>
-    <path d="M162 120l34-30m130 30l34-30m-34 148l34-30"/>
-    <path d="M1124 136c0 56-44 100-100 100s-100-44-100-100 44-100 100-100 100 44 100 100z"/>
-    <circle cx="1024" cy="136" r="42" stroke-dasharray="5 10"/>
-    <path d="M928 374h266v152H928z"/>
-    <path d="M968 334h266v152H968z"/>
-    <path d="M928 374l40-40m226 40l40-40m-40 152l40-40"/>
+    <path d="M86 516C200 332 330 248 460 286s210 146 332 140c90-5 176-48 278-144" stroke-dasharray="7 12"/>
+    <path d="M126 132h160v108H126z"/><path d="M160 102h160v108H160z"/><path d="M126 132l34-30m126 30l34-30m-34 108l34-30"/>
+    <circle cx="1044" cy="156" r="90"/>
+    <circle cx="1044" cy="156" r="36" stroke-dasharray="6 10"/>
+    <path d="M912 418h250v142H912z"/><path d="M948 384h250v142H948z"/><path d="M912 418l36-34m214 34l36-34m-36 142l36-34"/>
+    <path d="M556 448c70-52 142-78 242-78" stroke-dasharray="6 10"/>
   </g>
-  <g fill="#2457a6" fill-opacity=".22">
-    <circle cx="96" cy="482" r="6"/><circle cx="280" cy="378" r="6"/><circle cx="520" cy="334" r="6"/>
-    <circle cx="782" cy="176" r="6"/><circle cx="1038" cy="256" r="6"/><circle cx="1344" cy="284" r="6"/>
+  <g fill="#2457a6" fill-opacity=".12">
+    <circle cx="86" cy="516" r="7"/><circle cx="246" cy="366" r="7"/><circle cx="460" cy="286" r="7"/>
+    <circle cx="730" cy="380" r="7"/><circle cx="1002" cy="256" r="7"/><circle cx="1278" cy="224" r="7"/>
+    <rect x="610" y="348" width="18" height="18" rx="4"/><rect x="654" y="336" width="18" height="18" rx="4"/><rect x="700" y="352" width="18" height="18" rx="4"/>
   </g>
   <g fill="none" stroke="#d8b866" stroke-opacity=".24" stroke-width="2">
-    <path d="M742 432h248"/>
-    <path d="M866 308v248"/>
-    <path d="M642 534c82-62 180-96 294-96" stroke-dasharray="5 9"/>
+    <path d="M788 446h210"/>
+    <path d="M892 336v220"/>
+    <path d="M680 564c68-56 154-92 252-92" stroke-dasharray="5 9"/>
   </g>
-  <g font-family="Georgia,serif" font-style="italic" fill="#2457a6" fill-opacity=".2">
-    <text x="790" y="72" font-size="40">X ≈ G ×₁ U₁ ×₂ U₂ ×₃ U₃</text>
-    <text x="882" y="610" font-size="34">f<tspan baseline-shift="sub" font-size="24">θ</tspan> : 𝒟 → ℝ<tspan baseline-shift="super" font-size="22">c</tspan></text>
-    <text x="108" y="590" font-size="30">rank · geometry · continuity</text>
-    <text x="110" y="630" font-size="24">low-rank structure · temporal context · representation</text>
-  </g>
-  <g font-family="Times New Roman, serif" fill="#59739b" fill-opacity=".42">
-    <text x="934" y="432" font-size="28">U<tspan baseline-shift="sub" font-size="20">1</tspan></text>
-    <text x="1046" y="432" font-size="28">U<tspan baseline-shift="sub" font-size="20">2</tspan></text>
-    <text x="1158" y="432" font-size="28">U<tspan baseline-shift="sub" font-size="20">3</tspan></text>
-  </g>
-  <rect x="0" y="0" width="1440" height="680" fill="url(#bluefade)" opacity=".16"/>
-  <rect x="0" y="0" width="1440" height="680" fill="url(#goldfade)" opacity=".12"/>
+  <circle cx="128" cy="612" r="74" fill="#2457a6" fill-opacity=".035"/>
+  <circle cx="1280" cy="118" r="102" fill="#d8b866" fill-opacity=".045"/>
 </svg>

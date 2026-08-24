@@ -11,7 +11,7 @@ redirect_from:
 
 <section class="home-hero" aria-labelledby="home-title">
   <div class="hero-academic-motif" aria-hidden="true">
-    <img src="{{ base_path }}/images/visuals/academic-motif.svg" alt="">
+    <img src="{{ base_path }}/images/visuals/section-spectrum.svg" alt="">
   </div>
 
   <div class="home-hero__copy">
@@ -19,10 +19,6 @@ redirect_from:
     <h1 id="home-title">{{ site.data.home.hero.title }}</h1>
     <p class="home-hero__lead">{{ site.data.home.hero.lead }}</p>
     <p class="home-hero__sublead">{{ site.data.home.hero.sublead }}</p>
-
-    <div class="hero-tag-list" aria-label="Research areas">
-      {% for tag in site.data.home.hero.tags %}<span class="hero-tag">{{ tag }}</span>{% endfor %}
-    </div>
 
     <div class="home-actions" aria-label="Primary links">
       <a class="home-button home-button--primary" href="{{ base_path }}/research/">Explore research</a>
@@ -32,9 +28,11 @@ redirect_from:
       <a class="home-button" href="{{ base_path }}/cv/">CV</a>
     </div>
 
-    <div class="hero-note">
-      <p class="hero-note__title">{{ site.data.home.hero.note_title }}</p>
-      <p>{{ site.data.home.hero.note_body }}</p>
+    <div class="home-quicklinks" aria-label="Quick page links">
+      <a class="home-quicklink" href="{{ base_path }}/research/"><span>Research</span><strong>Agenda & project map</strong><i aria-hidden="true">→</i></a>
+      <a class="home-quicklink" href="{{ base_path }}/publications/"><span>Papers</span><strong>Selected publications</strong><i aria-hidden="true">→</i></a>
+      <a class="home-quicklink" href="{{ base_path }}/experience/"><span>Experience</span><strong>Research trajectory</strong><i aria-hidden="true">→</i></a>
+      <a class="home-quicklink" href="{{ base_path }}/honors/"><span>Honors</span><strong>Competitions & credentials</strong><i aria-hidden="true">→</i></a>
     </div>
   </div>
 

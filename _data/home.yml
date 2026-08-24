@@ -86,7 +86,7 @@ selected_publications:
     source_url: "https://dblp.org/rec/conf/mmsp/HeDTLZ25"
     source_label: "DBLP"
     image: "/images/visuals/pub-mmsp2025-fctd.png"
-    image_note: "Original paper figure · Fig. 2"
+    image_note: "Original paper figures · Fig. 1 + Fig. 2"
     highlight: "Finding"
     summary: "Rigid orthogonality can hide useful structure. Relaxing constraint strength independently across modes gives the representation room to adapt while retaining an interpretable multilinear prior."
 

@@ -249,10 +249,10 @@ html[data-theme="dark"] .home-section::before {
   width: min(54vw, 700px);
   height: 430px;
   background:
-    radial-gradient(circle at 22% 30%, rgba(76,127,212,.14), transparent 28%),
-    radial-gradient(circle at 84% 14%, rgba(216,184,102,.14), transparent 20%),
+    radial-gradient(circle at 22% 30%, rgba(76,127,212,.10), transparent 28%),
+    radial-gradient(circle at 84% 14%, rgba(216,184,102,.10), transparent 20%),
     url('/images/visuals/section-spectrum.svg') center / cover no-repeat;
-  opacity: .82;
+  opacity: .58;
   filter: drop-shadow(0 18px 38px rgba(37,67,120,.08));
   mask-image: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.58) 70%, transparent 100%);
 }
@@ -278,21 +278,6 @@ html[data-theme="dark"] .home-hero::before {
   max-width: 760px;
 }
 
-.home-hero__copy::after {
-  content: "X ≈ G ×₁ U₁ ×₂ U₂ ×₃ U₃   ·   min ‖X-\[\![G;U]\!]‖_F^2   ·   z_t = f_θ(x_{1:t})";
-  display: block;
-  margin-top: 1.5rem;
-  color: rgba(36,87,166,.42);
-  font-family: Monaco, Consolas, monospace;
-  font-size: .65rem;
-  letter-spacing: .08em;
-  line-height: 1.8;
-  word-break: break-word;
-}
-
-html[data-theme="dark"] .home-hero__copy::after {
-  color: rgba(142,183,255,.32);
-}
 
 .home-hero h1 {
   margin: 0 0 1.45rem;
@@ -851,17 +836,21 @@ html[data-theme="dark"] .award-card {
 }
 
 .award-card__art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
+  padding: .8rem;
   border: 1px solid var(--portfolio-rule);
   border-radius: 18px;
-  background: var(--portfolio-surface);
+  background: linear-gradient(180deg, rgba(244,247,252,.98), rgba(251,252,255,.98));
 }
 
 .award-card__art img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .award-card__body {
@@ -1163,6 +1152,10 @@ html[data-theme="dark"] .award-card {
 }
 
 @media (max-width: 760px) {
+  .home-quicklinks {
+    grid-template-columns: 1fr;
+  }
+
   .research-home::after {
     opacity: .42;
     background-size: min(980px, 120vw) auto;
@@ -1359,13 +1352,12 @@ html[data-theme="dark"] .research-home::after {
 
 .hero-academic-motif {
   position: absolute;
-  top: 1.25rem;
-  right: -7rem;
-  width: min(62vw, 820px);
-  opacity: 0.78;
+  top: 2rem;
+  right: -3rem;
+  width: min(48vw, 620px);
+  opacity: 0.58;
   pointer-events: none;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 24px 48px rgba(34,55,96,.08));
 }
 
 html[data-theme="dark"] .hero-academic-motif {
@@ -1728,18 +1720,21 @@ html[data-theme="dark"] .program-card {
 }
 
 .program-card__art {
-  overflow: hidden;
+  display: grid;
+  place-items: center;
   min-height: 230px;
+  padding: 1rem;
+  overflow: hidden;
   border: 1px solid var(--portfolio-rule);
   border-radius: 16px;
-  background: var(--portfolio-surface);
+  background: linear-gradient(180deg, rgba(244,247,252,.98), rgba(251,252,255,.98));
 }
 
 .program-card__art img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .program-card__body {
@@ -1858,6 +1853,10 @@ html[data-theme="dark"] .research-page__motif {
 }
 
 @media (max-width: 760px) {
+  .home-quicklinks {
+    grid-template-columns: 1fr;
+  }
+
   .research-home::after {
     opacity: .42;
     background-size: min(980px, 120vw) auto;
@@ -2329,6 +2328,11 @@ html[data-theme="dark"] .page-link-card {
   color: var(--portfolio-accent);
   font-size: 1.25rem;
   font-style: normal;
+  transition: transform 180ms ease;
+}
+
+.page-link-card:hover i {
+  transform: translateX(4px);
 }
 
 /* Experience ------------------------------------------------------------ */
@@ -2509,7 +2513,7 @@ html[data-theme="dark"] .award-story {
   overflow: hidden;
   border: 1px solid var(--portfolio-rule);
   border-radius: 21px;
-  background: var(--portfolio-surface);
+  background: linear-gradient(180deg, rgba(244,247,252,.98), rgba(251,252,255,.98));
 }
 
 .award-story__index span {
@@ -2524,7 +2528,8 @@ html[data-theme="dark"] .award-story {
   display: block;
   width: 100%;
   max-height: 245px;
-  object-fit: cover;
+  padding: 0 1rem 1rem;
+  object-fit: contain;
 }
 
 .award-story__body {
@@ -2625,7 +2630,8 @@ html[data-theme="dark"] .award-story {
 .credential-card__art img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: .5rem;
   border-radius: inherit;
 }
 
@@ -2684,8 +2690,11 @@ html[data-theme="dark"] .award-story {
 .credential-mini img {
   width: 76px;
   height: 76px;
+  padding: .5rem;
   border-radius: 14px;
-  object-fit: cover;
+  object-fit: contain;
+  background: linear-gradient(180deg, rgba(244,247,252,.92), rgba(251,252,255,.96));
+  border: 1px solid var(--portfolio-rule);
 }
 
 .credential-mini h3 {
@@ -2721,6 +2730,7 @@ html[data-theme="dark"] .award-story {
 }
 
 .publication-entry__media {
+  aspect-ratio: 1.28 / 1;
   background:
     linear-gradient(180deg, rgba(244,247,252,.96), rgba(255,255,255,.96));
 }
@@ -2740,6 +2750,38 @@ html[data-theme="dark"] .publication-entry__media {
 
 .publication-note {
   margin-top: 6rem;
+}
+
+@keyframes portfolio-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero__copy,
+  .home-portrait,
+  .academic-page-hero,
+  .home-section,
+  .publication-entry--card,
+  .award-card,
+  .page-link-card,
+  .home-quicklink {
+    animation: portfolio-rise .55s ease both;
+  }
+
+  .home-portrait { animation-delay: .08s; }
+  .page-link-card:nth-child(2),
+  .home-quicklink:nth-child(2) { animation-delay: .04s; }
+  .page-link-card:nth-child(3),
+  .home-quicklink:nth-child(3) { animation-delay: .08s; }
+  .page-link-card:nth-child(4),
+  .home-quicklink:nth-child(4) { animation-delay: .12s; }
 }
 
 /* Responsive ------------------------------------------------------------ */
@@ -2778,6 +2820,10 @@ html[data-theme="dark"] .publication-entry__media {
 }
 
 @media (max-width: 760px) {
+  .home-quicklinks {
+    grid-template-columns: 1fr;
+  }
+
   .research-home::after {
     opacity: .42;
     background-size: min(980px, 120vw) auto;
