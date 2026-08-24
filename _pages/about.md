@@ -11,7 +11,7 @@ redirect_from:
 
 <section class="home-hero" aria-labelledby="home-title">
   <div class="hero-academic-motif" aria-hidden="true">
-    <img src="{{ base_path }}/images/visuals/section-spectrum.svg" alt="">
+    <img src="{{ base_path }}/images/visuals/pattern-constellation.svg" alt="">
   </div>
 
   <div class="home-hero__copy">

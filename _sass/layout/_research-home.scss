@@ -2912,3 +2912,217 @@ html[data-theme="dark"] .publication-entry__media {
     height: 58px;
   }
 }
+
+
+/* V10 refinement: distributed vector patterns, cleaner module wayfinding -------- */
+.home-hero::before {
+  top: 1.5rem;
+  right: -1rem;
+  width: min(50vw, 640px);
+  height: 420px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(76,127,212,.08), transparent 26%),
+    radial-gradient(circle at 78% 18%, rgba(216,184,102,.08), transparent 18%),
+    url('/images/visuals/pattern-topography.svg') center / cover no-repeat;
+  opacity: .92;
+  filter: none;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.75) 72%, transparent 100%);
+}
+
+.hero-academic-motif {
+  top: 1.6rem;
+  right: .5rem;
+  width: min(30vw, 360px);
+  opacity: .42;
+  mix-blend-mode: normal;
+}
+
+.home-section::before {
+  inset: 1.2rem 0 auto auto;
+  width: min(36vw, 320px);
+  height: 120px;
+  opacity: .74;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(36,87,166,.06), transparent 18%),
+    radial-gradient(circle at 82% 72%, rgba(226,191,98,.07), transparent 16%),
+    url('/images/visuals/pattern-plus.svg') right top / contain no-repeat;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,0));
+}
+
+.home-section:nth-of-type(2)::before,
+.research-page__section:nth-of-type(2)::before {
+  background:
+    radial-gradient(circle at 10% 24%, rgba(36,87,166,.06), transparent 20%),
+    url('/images/visuals/pattern-constellation.svg') right top / contain no-repeat;
+}
+
+.home-section:nth-of-type(3)::before,
+.research-page__section:nth-of-type(3)::before {
+  background:
+    radial-gradient(circle at 90% 24%, rgba(226,191,98,.08), transparent 18%),
+    url('/images/visuals/pattern-arches.svg') right top / contain no-repeat;
+}
+
+.home-section:nth-of-type(4)::before,
+.research-page__section:nth-of-type(4)::before {
+  background:
+    radial-gradient(circle at 20% 24%, rgba(36,87,166,.06), transparent 18%),
+    url('/images/visuals/pattern-topography.svg') right top / contain no-repeat;
+}
+
+.research-page__section,
+.academic-page-hero,
+.story-list,
+.home-hero {
+  position: relative;
+}
+
+.academic-page-hero::after,
+.research-page__section::before,
+.story-list::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.academic-page-hero::after {
+  top: 1.4rem;
+  right: 1.2rem;
+  width: min(30vw, 340px);
+  height: 130px;
+  opacity: .72;
+  background: url('/images/visuals/pattern-topography.svg') right top / contain no-repeat;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.95), transparent);
+}
+
+.research-page__section::before {
+  top: 1rem;
+  right: 1.5rem;
+  width: min(28vw, 280px);
+  height: 112px;
+  opacity: .66;
+  background: url('/images/visuals/pattern-plus.svg') right top / contain no-repeat;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.95), transparent);
+}
+
+.story-list::before {
+  top: -1rem;
+  right: 0;
+  width: min(36vw, 360px);
+  height: 120px;
+  opacity: .5;
+  background: url('/images/visuals/pattern-constellation.svg') right top / contain no-repeat;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.95), transparent);
+}
+
+.page-link-card,
+.home-quicklink {
+  overflow: hidden;
+  padding-left: 4.7rem;
+}
+
+.page-link-card::before,
+.home-quicklink::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1rem;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(36, 87, 166, .15);
+  border-radius: 14px;
+  background-color: rgba(255,255,255,.82);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px 22px;
+  box-shadow: var(--portfolio-shadow-soft);
+}
+html[data-theme="dark"] .page-link-card::before,
+html[data-theme="dark"] .home-quicklink::before {
+  background-color: rgba(255,255,255,.05);
+}
+
+/* research icon */
+.home-quicklink:nth-child(1)::before,
+.page-link-card:nth-child(1)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232457a6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='6' r='2'/%3E%3Ccircle cx='19' cy='5' r='2'/%3E%3Ccircle cx='8' cy='18' r='2'/%3E%3Ccircle cx='18' cy='17' r='2'/%3E%3Cpath d='M6.6 7.3l1.8 8.4M7 6.4l10 0M9.7 16.8l6.6-.8M17.6 6.5l-.8 8.6'/%3E%3C/svg%3E");
+}
+/* papers icon */
+.home-quicklink:nth-child(2)::before,
+.page-link-card:nth-child(2)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232457a6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h8l4 4v12H7z'/%3E%3Cpath d='M15 4v4h4M10 12h6M10 16h6'/%3E%3C/svg%3E");
+}
+/* experience icon */
+.home-quicklink:nth-child(3)::before,
+.page-link-card:nth-child(3)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232457a6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5v14M5 8h5M5 15h6M12 8l3 3 4-5M12 15l2 2 5-6'/%3E%3C/svg%3E");
+}
+/* honors icon */
+.home-quicklink:nth-child(4)::before,
+.page-link-card:nth-child(4)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232457a6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v3a4 4 0 0 1-8 0z'/%3E%3Cpath d='M8 7H5a3 3 0 0 0 3 3M16 7h3a3 3 0 0 1-3 3M12 11v5M9 20h6'/%3E%3C/svg%3E");
+}
+
+.page-link-card span,
+.home-quicklink span {
+  margin-bottom: .55rem;
+}
+
+.award-card__art,
+.program-card__art,
+.credential-card__art,
+.credential-mini img,
+.award-story__index {
+  background:
+    linear-gradient(180deg, rgba(248,250,253,.98), rgba(252,253,255,.98));
+}
+
+.award-card__art,
+.program-card__art {
+  aspect-ratio: 16 / 10;
+}
+
+.award-story__index {
+  justify-content: center;
+  align-items: center;
+}
+
+.award-story__index span {
+  align-self: flex-start;
+}
+
+.award-story__index img {
+  max-width: calc(100% - 2rem);
+  max-height: 220px;
+}
+
+.publication-entry__media img {
+  object-fit: contain;
+  padding: .75rem;
+}
+
+@media (max-width: 900px) {
+  .page-link-card,
+  .home-quicklink {
+    padding-left: 4.3rem;
+  }
+  .page-link-card::before,
+  .home-quicklink::before {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-hero::before,
+  .academic-page-hero::after,
+  .research-page__section::before,
+  .story-list::before {
+    opacity: .42;
+  }
+
+  .page-link-card,
+  .home-quicklink {
+    padding-left: 4.1rem;
+  }
+}
