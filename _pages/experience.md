@@ -6,7 +6,6 @@ description: "Research experience of Houji Du across structured machine learning
 ---
 
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
-  <div class="research-page__motif" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
   <header class="academic-page-hero">
     <p class="section-kicker">Research experience</p>
     <h1>A research line built across representations.</h1>

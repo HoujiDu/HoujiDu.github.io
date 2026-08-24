@@ -8,7 +8,6 @@ redirect_from:
 ---
 
 <main class="research-page cv-page research-page--decorated" id="main" role="main">
-  <div class="research-page__motif" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
   <header class="academic-page-hero cv-page__header">
     <p class="section-kicker">Curriculum Vitae</p>
     <h1>Houji Du</h1>

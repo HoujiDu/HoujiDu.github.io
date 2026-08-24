@@ -6,7 +6,6 @@ description: "Selected competition awards, technical programs, and academic dist
 ---
 
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
-  <div class="research-page__motif" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
   <header class="academic-page-hero">
     <p class="section-kicker">Honors & programs</p>
     <h1>Technical work under real constraints.</h1>
@@ -19,7 +18,7 @@ description: "Selected competition awards, technical programs, and academic dist
   <section class="story-list" aria-label="Competition stories">
     {% for item in site.data.home.featured_honors %}
     <article class="award-story">
-      <div class="award-story__index"><span>{{ item.year }}</span><img src="{{ base_path }}{{ item.image }}" alt="" aria-hidden="true"></div>
+      <div class="award-story__index"><span>{{ item.year }}</span><div class="award-story__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></div></div>
       <div class="award-story__body">
         <p class="section-kicker">{{ item.detail }}</p>
         <h2>{{ item.title }}</h2>
@@ -43,7 +42,7 @@ description: "Selected competition awards, technical programs, and academic dist
     <div class="credential-grid">
       {% for item in site.data.home.programs %}
       <article class="credential-card">
-        <div class="credential-card__art"><img src="{{ base_path }}{{ item.image }}" alt="" aria-hidden="true"></div>
+        <div class="credential-card__art credential-card__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></div>
         <p class="credential-card__period">{{ item.period }}</p>
         <h3>{{ item.title }}</h3>
         <p class="credential-card__org">{{ item.organization }}</p>

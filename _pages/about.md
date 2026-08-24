@@ -10,9 +10,6 @@ redirect_from:
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
-  <div class="hero-academic-motif" aria-hidden="true">
-    <img src="{{ base_path }}/images/visuals/pattern-constellation.svg" alt="">
-  </div>
 
   <div class="home-hero__copy">
     <p class="eyebrow">{{ site.data.home.hero.eyebrow }}</p>
@@ -27,13 +24,6 @@ redirect_from:
       <a class="home-button" href="https://www.linkedin.com/in/houji-du" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
       <a class="home-button" href="{{ base_path }}/cv/">CV</a>
     </div>
-
-    <nav class="page-link-grid page-link-grid--hero" aria-label="Quick page links">
-      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/research/"><span>Research</span><strong>Agenda & project map</strong><i>→</i></a>
-      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/publications/"><span>Papers</span><strong>Selected publications</strong><i>→</i></a>
-      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/experience/"><span>Experience</span><strong>Research trajectory</strong><i>→</i></a>
-      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/honors/"><span>Honors</span><strong>Competitions & credentials</strong><i>→</i></a>
-    </nav>
   </div>
 
   <figure class="home-portrait">
@@ -44,6 +34,29 @@ redirect_from:
     <figcaption>Structured ML · Tensor Learning · Scientific Computing</figcaption>
   </figure>
 </section>
+
+<nav class="home-module-nav" aria-label="Explore the site">
+  <a class="home-module-card" href="{{ base_path }}/research/">
+    <span class="home-module-card__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
+    <span class="home-module-card__text"><small>Research</small><strong>Agenda & project map</strong></span>
+    <span class="home-module-card__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-module-card" href="{{ base_path }}/publications/">
+    <span class="home-module-card__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
+    <span class="home-module-card__text"><small>Papers</small><strong>Selected publications</strong></span>
+    <span class="home-module-card__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-module-card" href="{{ base_path }}/experience/">
+    <span class="home-module-card__icon" aria-hidden="true"><i class="fas fa-route"></i></span>
+    <span class="home-module-card__text"><small>Experience</small><strong>Research trajectory</strong></span>
+    <span class="home-module-card__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-module-card" href="{{ base_path }}/honors/">
+    <span class="home-module-card__icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
+    <span class="home-module-card__text"><small>Honors</small><strong>Competitions & credentials</strong></span>
+    <span class="home-module-card__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
 
 <section class="home-section home-about section-with-mark" id="about" aria-labelledby="about-heading">
   <span class="section-margin-mark" aria-hidden="true">01 / PROFILE</span>
@@ -81,7 +94,7 @@ redirect_from:
   </div>
 
   <div class="research-visual-band">
-    <div class="research-visual-band__art" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
+    <div class="research-visual-band__art research-visual-band__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
     <div class="research-visual-band__copy">
       <p class="section-kicker">A recurring idea</p>
       <p class="research-visual-band__statement">Store global structure compactly; let variation happen where the problem actually varies.</p>
@@ -142,7 +155,7 @@ redirect_from:
   <div class="award-grid award-grid--home">
     {% for item in site.data.home.featured_honors %}
     <article class="award-card">
-      <div class="award-card__art"><img src="{{ base_path }}{{ item.image }}" alt="Visual for {{ item.title }}" loading="lazy"></div>
+      <div class="award-card__art award-card__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></div>
       <div class="award-card__body">
         <p class="award-card__year">{{ item.year }}</p>
         <h3>{{ item.title }}</h3>
@@ -160,7 +173,7 @@ redirect_from:
     <div class="section-heading"><p class="section-kicker">Technical formation</p><h2>Selective programs.</h2></div>
     <div class="credential-mini-list">
       {% for item in site.data.home.programs %}
-      <article class="credential-mini"><img src="{{ base_path }}{{ item.image }}" alt="" aria-hidden="true"><div><p>{{ item.period }}</p><h3>{{ item.title }}</h3><span>{{ item.organization }}</span></div></article>
+      <article class="credential-mini"><span class="credential-mini__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></span><div><p>{{ item.period }}</p><h3>{{ item.title }}</h3><span>{{ item.organization }}</span></div></article>
       {% endfor %}
     </div>
     <p class="section-intro-link"><a href="{{ base_path }}/honors/">View honors & programs <span aria-hidden="true">→</span></a></p>

@@ -6,7 +6,6 @@ description: "Research agenda of Houji Du in structured representation learning,
 ---
 
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
-  <div class="research-page__motif" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
   <header class="academic-page-hero">
     <p class="section-kicker">Research</p>
     <h1>Structure as an inductive bias.</h1>
@@ -42,7 +41,7 @@ description: "Research agenda of Houji Du in structured representation learning,
   </section>
 
   <section class="research-page__section research-principle-panel">
-    <div class="research-principle-panel__art"><img src="{{ base_path }}/images/visuals/tensor-grid.svg" alt="" aria-hidden="true"></div>
+    <div class="research-principle-panel__art research-principle-panel__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
     <div><p class="section-kicker">Working principle</p><h2>Compact global structure; controlled local flexibility.</h2><p>This is the recurring design pattern behind my tensor, implicit-representation, subspace, and temporal-modeling work. Rather than asking a model to learn every dependency from scratch, I try to identify the structure that is stable enough to encode and the variation that must remain learnable.</p></div>
   </section>
 

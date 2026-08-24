@@ -1,0 +1,566 @@
+/*
+ * Final visual polish layer for Houji Du's academic portfolio.
+ * Loaded AFTER main.css to intentionally override legacy Academic Pages styles.
+ * Background pattern source — Hero Patterns: Connections by Steve Schoger,
+ * consumed from the MIT-licensed hero-patterns project by lowmess.
+ * https://github.com/lowmess/hero-patterns/blob/master/src/patterns/connections.js
+ */
+
+:root {
+  --polish-ink: #172033;
+  --polish-muted: #69768b;
+  --polish-accent: #255eb2;
+  --polish-accent-soft: #eaf1fb;
+  --polish-line: #dfe6ef;
+  --polish-surface: rgba(255, 255, 255, 0.82);
+  --polish-shadow: 0 16px 42px rgba(28, 45, 74, 0.075);
+  --polish-shadow-hover: 0 22px 56px rgba(28, 45, 74, 0.12);
+  --hp-connections: url("data:image/svg+xml,%3Csvg%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctitle%3Econnections%3C%2Ftitle%3E%3Cpath%20d%3D%22M36%200H0v36h36V0zM15.126%202H2v13.126c.367.094.714.24%201.032.428L15.554%203.032c-.188-.318-.334-.665-.428-1.032zM18%204.874V18H4.874c-.094-.367-.24-.714-.428-1.032L16.968%204.446c.318.188.665.334%201.032.428zM22.874%202h11.712L20%2016.586V4.874c1.406-.362%202.512-1.468%202.874-2.874zm10.252%2018H20v13.126c.367.094.714.24%201.032.428l12.522-12.522c-.188-.318-.334-.665-.428-1.032zM36%2022.874V36H22.874c-.094-.367-.24-.714-.428-1.032l12.522-12.522c.318.188.665.334%201.032.428zm0-7.748V3.414L21.414%2018h11.712c.362-1.406%201.468-2.512%202.874-2.874zm-18%2018V21.414L3.414%2036h11.712c.362-1.406%201.468-2.512%202.874-2.874zM4.874%2020h11.712L2%2034.586V22.874c1.406-.362%202.512-1.468%202.874-2.874z%22%20fill%3D%22%232457a6%22%20fill-opacity%3D%220.055%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="dark"] {
+  --polish-ink: #e8eef8;
+  --polish-muted: #a4b0c3;
+  --polish-accent: #8db6ff;
+  --polish-accent-soft: rgba(141, 182, 255, 0.09);
+  --polish-line: #27354b;
+  --polish-surface: rgba(17, 26, 39, 0.84);
+  --polish-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+  --polish-shadow-hover: 0 22px 58px rgba(0, 0, 0, 0.3);
+}
+
+/* ----------------------------------------------------------------------
+   Disable legacy decorative layers that caused visual stacking/collision.
+   ---------------------------------------------------------------------- */
+.hero-academic-motif,
+.research-page__motif,
+.hero-note,
+.hero-tag-list {
+  display: none !important;
+}
+
+.research-home::after,
+.home-hero::before,
+.home-hero::after,
+.home-section::before,
+.section-with-mark::after,
+.academic-page-hero::before,
+.academic-page-hero::after,
+.research-page__section::before,
+.story-list::before,
+.award-story::after,
+.publication-entry--card::after {
+  content: none !important;
+  display: none !important;
+}
+
+.home-hero,
+.home-section,
+.research-page,
+.research-page__section,
+.award-story,
+.publication-entry--card,
+.page-link-card,
+.home-module-card {
+  animation: none !important;
+}
+
+/* ----------------------------------------------------------------------
+   Distributed academic background. One consistent open-source pattern,
+   positioned differently across the site rather than as a single artwork.
+   ---------------------------------------------------------------------- */
+.research-home,
+.research-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.research-home::before,
+.research-page::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed;
+  inset: 68px 0 0;
+  z-index: -4;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 84% 6%, rgba(37, 94, 178, 0.075), transparent 24%),
+    radial-gradient(circle at 8% 42%, rgba(188, 154, 76, 0.045), transparent 20%),
+    var(--hp-connections);
+  background-size: auto, auto, 72px 72px;
+  background-position: center, center, 0 0;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,.32) 54%, rgba(0,0,0,.10));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,.32) 54%, rgba(0,0,0,.10));
+}
+
+html[data-theme="dark"] .research-home::before,
+html[data-theme="dark"] .research-page::before {
+  opacity: .32;
+}
+
+.home-section,
+.research-page__section {
+  overflow: hidden;
+}
+
+.home-section:nth-of-type(odd),
+.research-page__section:nth-of-type(odd) {
+  background-image:
+    linear-gradient(180deg, rgba(248, 250, 253, .58), rgba(255,255,255,0)),
+    var(--hp-connections);
+  background-size: auto, 108px 108px;
+  background-position: center, calc(100% + 14px) 18px;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.home-section:nth-of-type(even),
+.research-page__section:nth-of-type(even) {
+  background-image:
+    linear-gradient(180deg, rgba(248, 250, 253, .34), rgba(255,255,255,0)),
+    var(--hp-connections);
+  background-size: auto, 92px 92px;
+  background-position: center, -18px 26px;
+  background-repeat: no-repeat, no-repeat;
+}
+
+html[data-theme="dark"] .home-section:nth-of-type(odd),
+html[data-theme="dark"] .home-section:nth-of-type(even),
+html[data-theme="dark"] .research-page__section:nth-of-type(odd),
+html[data-theme="dark"] .research-page__section:nth-of-type(even) {
+  background-image: none;
+}
+
+/* ----------------------------------------------------------------------
+   Hero: deliberately quiet. No extra navigation or floating badge artwork.
+   ---------------------------------------------------------------------- */
+.home-hero {
+  min-height: auto !important;
+  padding-top: clamp(5.5rem, 9vw, 7.7rem) !important;
+  padding-bottom: clamp(3.4rem, 6vw, 5.1rem) !important;
+  gap: clamp(3.4rem, 7vw, 6.4rem) !important;
+}
+
+.home-hero__copy {
+  max-width: 735px !important;
+}
+
+.home-hero h1 {
+  margin-bottom: 1.2rem !important;
+}
+
+.home-hero__lead {
+  max-width: 710px !important;
+  font-size: clamp(1.48rem, 2.85vw, 2.28rem) !important;
+  line-height: 1.25 !important;
+}
+
+.home-hero__sublead {
+  max-width: 690px !important;
+  line-height: 1.72 !important;
+}
+
+.home-actions {
+  gap: .65rem !important;
+  margin-top: 1.65rem !important;
+}
+
+.home-button {
+  min-height: 42px !important;
+  padding: .68rem .95rem !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+.home-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 18px rgba(28,45,74,.06) !important;
+}
+
+.home-portrait {
+  width: min(100%, 340px) !important;
+}
+
+.home-portrait__halo {
+  inset: -12px !important;
+  opacity: .65;
+}
+
+.home-portrait__frame {
+  border-radius: 22px !important;
+  box-shadow: 0 18px 44px rgba(25,42,69,.12) !important;
+}
+
+.home-portrait figcaption {
+  margin-top: .8rem !important;
+  font-size: .68rem !important;
+  letter-spacing: .095em !important;
+}
+
+/* ----------------------------------------------------------------------
+   Separate module navigation. This is intentionally OUTSIDE the hero.
+   ---------------------------------------------------------------------- */
+.home-module-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .9rem;
+  max-width: 1180px;
+  margin: 0 auto 4.4rem;
+  padding: 0 2rem;
+}
+
+.home-module-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 20px;
+  gap: .9rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 104px;
+  padding: 1rem 1rem;
+  border: 1px solid var(--polish-line);
+  border-radius: 18px;
+  background: var(--polish-surface);
+  box-shadow: 0 8px 26px rgba(26, 44, 72, .045);
+  color: var(--polish-ink) !important;
+  text-decoration: none !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.home-module-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37,94,178,.32);
+  box-shadow: var(--polish-shadow-hover);
+  text-decoration: none !important;
+}
+
+.home-module-card__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(37, 94, 178, .16);
+  border-radius: 14px;
+  background: var(--polish-accent-soft);
+  color: var(--polish-accent);
+  font-size: 1.05rem;
+}
+
+.home-module-card__text {
+  display: block;
+  min-width: 0;
+}
+
+.home-module-card__text small,
+.home-module-card__text strong {
+  display: block;
+}
+
+.home-module-card__text small {
+  margin-bottom: .38rem;
+  color: var(--polish-accent);
+  font-size: .65rem;
+  font-weight: 760;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.home-module-card__text strong {
+  color: var(--polish-ink);
+  font-size: .88rem;
+  font-weight: 665;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.home-module-card__arrow {
+  color: var(--polish-accent);
+  font-size: 1.05rem;
+  transition: transform .18s ease;
+}
+
+.home-module-card:hover .home-module-card__arrow {
+  transform: translateX(4px);
+}
+
+/* ----------------------------------------------------------------------
+   Reusable page navigation cards: standard Font Awesome icon logic only.
+   ---------------------------------------------------------------------- */
+.page-link-grid {
+  gap: 1rem !important;
+}
+
+.page-link-card {
+  min-height: 132px !important;
+  padding: 1.3rem 3.1rem 1.3rem 1.35rem !important;
+  border: 1px solid var(--polish-line) !important;
+  border-radius: 18px !important;
+  background: var(--polish-surface) !important;
+  box-shadow: none !important;
+}
+
+.page-link-card::before {
+  display: none !important;
+  content: none !important;
+}
+
+.page-link-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--polish-shadow) !important;
+}
+
+.page-link-card span {
+  margin-bottom: 1.8rem !important;
+}
+
+/* ----------------------------------------------------------------------
+   Research visual callouts: use a mature library icon, not custom math art.
+   ---------------------------------------------------------------------- */
+.research-visual-band__art,
+.research-principle-panel__art {
+  background-image: none !important;
+}
+
+.research-visual-band__icon,
+.research-principle-panel__icon {
+  display: grid !important;
+  place-items: center !important;
+  min-height: 180px;
+  color: var(--polish-accent);
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  background:
+    radial-gradient(circle at center, rgba(37,94,178,.08), transparent 58%),
+    var(--hp-connections) !important;
+  background-size: auto, 72px 72px !important;
+  border: 1px solid var(--polish-line) !important;
+  border-radius: 20px !important;
+}
+
+/* ----------------------------------------------------------------------
+   Honors/programs: icon-only visual system. No generated scene artwork.
+   ---------------------------------------------------------------------- */
+.award-card,
+.award-story,
+.credential-card {
+  border-color: var(--polish-line) !important;
+}
+
+.award-card__art,
+.credential-card__art,
+.award-story__index {
+  background-image: none !important;
+}
+
+.award-card__icon,
+.credential-card__icon {
+  display: grid !important;
+  place-items: center !important;
+  aspect-ratio: 16 / 9;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background:
+    radial-gradient(circle at center, rgba(37,94,178,.08), transparent 56%),
+    var(--hp-connections) !important;
+  background-size: auto, 72px 72px !important;
+  color: var(--polish-accent);
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  border: 1px solid var(--polish-line) !important;
+}
+
+.award-story__index {
+  min-height: 230px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+  background:
+    radial-gradient(circle at center, rgba(37,94,178,.08), transparent 58%),
+    var(--hp-connections) !important;
+  background-size: auto, 72px 72px !important;
+}
+
+.award-story__index > span {
+  align-self: flex-start;
+}
+
+.award-story__icon {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: auto;
+  border: 1px solid rgba(37,94,178,.16);
+  border-radius: 28px;
+  background: rgba(255,255,255,.7);
+  color: var(--polish-accent);
+  font-size: 2.6rem;
+  box-shadow: 0 12px 30px rgba(26,44,72,.06);
+}
+
+html[data-theme="dark"] .award-story__icon {
+  background: rgba(255,255,255,.035);
+}
+
+.credential-mini {
+  align-items: center !important;
+}
+
+.credential-mini__icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  border: 1px solid rgba(37,94,178,.16);
+  border-radius: 16px;
+  background: var(--polish-accent-soft);
+  color: var(--polish-accent);
+  font-size: 1.35rem;
+}
+
+/* ----------------------------------------------------------------------
+   Publications: real paper figures stay the visual focus.
+   ---------------------------------------------------------------------- */
+.publication-entry--card {
+  border-color: var(--polish-line) !important;
+  box-shadow: 0 10px 30px rgba(24, 41, 68, .055) !important;
+}
+
+.publication-entry--card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--polish-shadow-hover) !important;
+}
+
+.publication-entry__media {
+  aspect-ratio: 1.3 / 1;
+  padding: .7rem;
+  background: rgba(250,252,255,.92) !important;
+}
+
+.publication-entry__media::before,
+.publication-entry__media::after {
+  content: none !important;
+  display: none !important;
+}
+
+.publication-entry__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
+
+/* ----------------------------------------------------------------------
+   Reveal transitions. They activate only when JS adds .polish-reveal.
+   ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .polish-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .52s ease, transform .52s cubic-bezier(.22,.61,.36,1);
+  }
+
+  .js .polish-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ----------------------------------------------------------------------
+   Responsive cleanup.
+   ---------------------------------------------------------------------- */
+@media (max-width: 1020px) {
+  .home-module-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    padding-top: 4.5rem !important;
+    gap: 3rem !important;
+  }
+
+  .home-actions {
+    gap: .55rem !important;
+  }
+
+  .home-module-nav {
+    grid-template-columns: 1fr;
+    margin-bottom: 3.6rem;
+    padding: 0 1.2rem;
+  }
+
+  .home-module-card {
+    min-height: 90px;
+  }
+
+  .publication-entry__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .award-story__index {
+    min-height: 190px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-actions .home-button {
+    flex: 0 0 auto;
+  }
+
+  .home-module-card {
+    grid-template-columns: 42px minmax(0, 1fr) 18px;
+    padding: .9rem;
+  }
+
+  .home-module-card__icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Icon-led navigation on all secondary page cards. Uses bundled Font Awesome 6. */
+.page-link-card {
+  padding-left: 4.8rem !important;
+}
+
+.page-link-card::before {
+  display: grid !important;
+  content: "\f35a" !important;
+  position: absolute;
+  left: 1.25rem;
+  top: 1.25rem;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(37,94,178,.16);
+  border-radius: 13px;
+  background: var(--polish-accent-soft);
+  color: var(--polish-accent);
+  font-family: "Font Awesome 6 Free";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.page-link-card[href*="/research/"]::before { content: "\f542" !important; }
+.page-link-card[href*="/publications/"]::before { content: "\f518" !important; }
+.page-link-card[href*="/experience/"]::before { content: "\f4d7" !important; }
+.page-link-card[href*="/teaching/"]::before { content: "\f51c" !important; }
+.page-link-card[href*="/honors/"]::before { content: "\f091" !important; }
+.page-link-card[href*="/cv/"]::before { content: "\f15c" !important; }
+
+@media (max-width: 520px) {
+  .page-link-card {
+    padding-left: 4.45rem !important;
+  }
+
+  .page-link-card::before {
+    left: 1rem;
+    width: 38px;
+    height: 38px;
+  }
+}
