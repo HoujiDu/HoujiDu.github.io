@@ -213,6 +213,7 @@ exclude:
   - _pages/terms.md
   - _pages/year-archive.html
   - vendor
+  - files/mrs_tsl_icme2026.pdf
 keep_files:
   - .git
   - .svn

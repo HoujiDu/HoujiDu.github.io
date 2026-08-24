@@ -1,21 +1,21 @@
 main:
-  - title: "About"
-    url: /#about
+  - title: "Home"
+    url: /
 
   - title: "Research"
-    url: /#research
+    url: /research/
 
   - title: "Publications"
     url: /publications/
 
   - title: "Experience"
-    url: /#experience
+    url: /experience/
 
   - title: "Teaching"
-    url: /#teaching
+    url: /teaching/
 
   - title: "Honors"
-    url: /#honors
+    url: /honors/
 
   - title: "CV"
     url: /cv/
