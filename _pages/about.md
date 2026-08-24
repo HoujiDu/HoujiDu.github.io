@@ -28,12 +28,12 @@ redirect_from:
       <a class="home-button" href="{{ base_path }}/cv/">CV</a>
     </div>
 
-    <div class="home-quicklinks" aria-label="Quick page links">
-      <a class="home-quicklink" href="{{ base_path }}/research/"><span>Research</span><strong>Agenda & project map</strong><i aria-hidden="true">→</i></a>
-      <a class="home-quicklink" href="{{ base_path }}/publications/"><span>Papers</span><strong>Selected publications</strong><i aria-hidden="true">→</i></a>
-      <a class="home-quicklink" href="{{ base_path }}/experience/"><span>Experience</span><strong>Research trajectory</strong><i aria-hidden="true">→</i></a>
-      <a class="home-quicklink" href="{{ base_path }}/honors/"><span>Honors</span><strong>Competitions & credentials</strong><i aria-hidden="true">→</i></a>
-    </div>
+    <nav class="page-link-grid page-link-grid--hero" aria-label="Quick page links">
+      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/research/"><span>Research</span><strong>Agenda & project map</strong><i>→</i></a>
+      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/publications/"><span>Papers</span><strong>Selected publications</strong><i>→</i></a>
+      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/experience/"><span>Experience</span><strong>Research trajectory</strong><i>→</i></a>
+      <a class="page-link-card page-link-card--compact" href="{{ base_path }}/honors/"><span>Honors</span><strong>Competitions & credentials</strong><i>→</i></a>
+    </nav>
   </div>
 
   <figure class="home-portrait">
@@ -81,7 +81,7 @@ redirect_from:
   </div>
 
   <div class="research-visual-band">
-    <div class="research-visual-band__art" aria-hidden="true"><img src="{{ base_path }}/images/visuals/tensor-grid.svg" alt=""></div>
+    <div class="research-visual-band__art" aria-hidden="true"><img src="{{ base_path }}/images/visuals/academic-motif.svg" alt=""></div>
     <div class="research-visual-band__copy">
       <p class="section-kicker">A recurring idea</p>
       <p class="research-visual-band__statement">Store global structure compactly; let variation happen where the problem actually varies.</p>

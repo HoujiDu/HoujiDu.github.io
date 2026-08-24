@@ -3126,3 +3126,93 @@ html[data-theme="dark"] .home-quicklink::before {
     padding-left: 4.1rem;
   }
 }
+
+
+/* V11 tightening -------------------------------------------------------- */
+.page-link-grid--hero {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+  margin-top: 1.35rem;
+}
+
+.page-link-card--compact {
+  min-height: 112px;
+  padding: 1rem 3rem 1rem 4.45rem;
+  border-radius: 18px;
+}
+
+.page-link-card--compact span {
+  margin-bottom: .55rem;
+}
+
+.page-link-card--compact strong {
+  max-width: 230px;
+  font-size: .95rem;
+  line-height: 1.35;
+}
+
+.page-link-card--compact i {
+  right: 1rem;
+  bottom: .9rem;
+}
+
+/* hero should not inherit home-quicklink rules after quicklink removal */
+.home-hero .page-link-card::before {
+  top: .95rem;
+  left: 1rem;
+}
+
+.home-hero .page-link-card,
+.home-hero .page-link-card strong,
+.home-hero .page-link-card span {
+  text-decoration: none !important;
+}
+
+.award-card__art,
+.program-card__art,
+.credential-card__art,
+.credential-mini img,
+.award-story__index {
+  background: linear-gradient(180deg, rgba(248,250,253,.98), rgba(253,254,255,.98));
+}
+
+.award-card__art,
+.program-card__art,
+.credential-card__art {
+  padding: 1rem;
+}
+
+.award-card__art img,
+.program-card__art img,
+.credential-card__art img,
+.credential-mini img,
+.award-story__index img {
+  object-fit: contain;
+}
+
+.award-story__index {
+  min-height: 230px;
+}
+
+.award-story__index img {
+  max-height: 140px;
+}
+
+.credential-mini img {
+  width: 68px;
+  height: 68px;
+  padding: .65rem;
+}
+
+.research-visual-band__art img,
+.research-principle-panel__art img,
+.research-page__motif img,
+.hero-academic-motif img {
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .page-link-grid--hero {
+    grid-template-columns: 1fr;
+  }
+}
