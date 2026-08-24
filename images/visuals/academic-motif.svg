@@ -1,28 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680">
   <defs>
-    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M44 0H0V44" fill="none" stroke="#59739b" stroke-opacity=".09" stroke-width="1"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#2457a6" stroke-opacity=".07" stroke-width="1"/>
     </pattern>
-    <linearGradient id="fade" x1="0" x2="1">
-      <stop offset="0" stop-color="#2457a6" stop-opacity=".14"/>
+    <linearGradient id="bluefade" x1="0" x2="1">
+      <stop offset="0" stop-color="#2457a6" stop-opacity=".16"/>
       <stop offset="1" stop-color="#2457a6" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="goldfade" x1="1" x2="0">
+      <stop offset="0" stop-color="#d8b866" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d8b866" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="520" fill="url(#grid)"/>
+  <rect width="1440" height="680" fill="url(#grid)"/>
   <g fill="none" stroke="#2457a6" stroke-opacity=".15" stroke-width="2">
-    <path d="M75 350C210 190 333 410 480 245S736 86 862 232s167 91 264 5" stroke-dasharray="6 10"/>
-    <path d="M160 88h170v118H160z"/>
-    <path d="M196 58h170v118H196z"/>
-    <path d="M160 88l36-30m134 30l36-30m-36 148l36-30"/>
+    <path d="M96 482C232 292 338 528 520 334S860 114 1038 256s180 108 306 28" stroke-dasharray="7 12"/>
+    <path d="M162 120h164v118H162z"/>
+    <path d="M196 90h164v118H196z"/>
+    <path d="M162 120l34-30m130 30l34-30m-34 148l34-30"/>
+    <path d="M1124 136c0 56-44 100-100 100s-100-44-100-100 44-100 100-100 100 44 100 100z"/>
+    <circle cx="1024" cy="136" r="42" stroke-dasharray="5 10"/>
+    <path d="M928 374h266v152H928z"/>
+    <path d="M968 334h266v152H968z"/>
+    <path d="M928 374l40-40m226 40l40-40m-40 152l40-40"/>
   </g>
-  <g fill="#2457a6" fill-opacity=".23">
-    <circle cx="75" cy="350" r="6"/><circle cx="265" cy="277" r="6"/><circle cx="480" cy="245" r="6"/>
-    <circle cx="690" cy="138" r="6"/><circle cx="862" cy="232" r="6"/><circle cx="1126" cy="237" r="6"/>
+  <g fill="#2457a6" fill-opacity=".22">
+    <circle cx="96" cy="482" r="6"/><circle cx="280" cy="378" r="6"/><circle cx="520" cy="334" r="6"/>
+    <circle cx="782" cy="176" r="6"/><circle cx="1038" cy="256" r="6"/><circle cx="1344" cy="284" r="6"/>
   </g>
-  <g font-family="Georgia,serif" font-style="italic" fill="#2457a6" fill-opacity=".18">
-    <text x="760" y="95" font-size="39">X ≈ G ×₁ U₁ ×₂ U₂ ×₃ U₃</text>
-    <text x="880" y="390" font-size="32">fθ : 𝒟 → ℝᶜ</text>
-    <text x="110" y="430" font-size="28">rank · geometry · continuity</text>
+  <g fill="none" stroke="#d8b866" stroke-opacity=".24" stroke-width="2">
+    <path d="M742 432h248"/>
+    <path d="M866 308v248"/>
+    <path d="M642 534c82-62 180-96 294-96" stroke-dasharray="5 9"/>
   </g>
-  <rect x="0" y="0" width="1200" height="520" fill="url(#fade)" opacity=".18"/>
+  <g font-family="Georgia,serif" font-style="italic" fill="#2457a6" fill-opacity=".2">
+    <text x="790" y="72" font-size="40">X ≈ G ×₁ U₁ ×₂ U₂ ×₃ U₃</text>
+    <text x="882" y="610" font-size="34">f<tspan baseline-shift="sub" font-size="24">θ</tspan> : 𝒟 → ℝ<tspan baseline-shift="super" font-size="22">c</tspan></text>
+    <text x="108" y="590" font-size="30">rank · geometry · continuity</text>
+    <text x="110" y="630" font-size="24">low-rank structure · temporal context · representation</text>
+  </g>
+  <g font-family="Times New Roman, serif" fill="#59739b" fill-opacity=".42">
+    <text x="934" y="432" font-size="28">U<tspan baseline-shift="sub" font-size="20">1</tspan></text>
+    <text x="1046" y="432" font-size="28">U<tspan baseline-shift="sub" font-size="20">2</tspan></text>
+    <text x="1158" y="432" font-size="28">U<tspan baseline-shift="sub" font-size="20">3</tspan></text>
+  </g>
+  <rect x="0" y="0" width="1440" height="680" fill="url(#bluefade)" opacity=".16"/>
+  <rect x="0" y="0" width="1440" height="680" fill="url(#goldfade)" opacity=".12"/>
 </svg>

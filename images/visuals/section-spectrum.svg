@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520">
+  <defs>
+    <pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#2457a6" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="blue" x1="0" x2="1">
+      <stop offset="0" stop-color="#2457a6" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#2457a6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="520" rx="28" fill="#fbfcff"/>
+  <rect width="920" height="520" rx="28" fill="url(#mesh)"/>
+  <g fill="none" stroke="#2457a6" stroke-opacity=".14" stroke-width="2">
+    <path d="M74 332C158 170 258 132 350 178s172 126 292 112c78-10 132-40 202-106" stroke-dasharray="6 10"/>
+    <path d="M116 108h132v88H116z"/><path d="M142 84h132v88H142z"/><path d="M116 108l26-24m106 24l26-24m-26 88l26-24"/>
+    <path d="M476 122h38v214h-38zM550 146h38v190h-38zM624 178h38v158h-38z"/>
+    <path d="M698 112c42 0 72 30 72 72s-30 72-72 72-72-30-72-72 30-72 72-72z"/>
+    <circle cx="698" cy="184" r="28" stroke-dasharray="4 8"/>
+  </g>
+  <g fill="#2457a6" fill-opacity=".12">
+    <rect x="484" y="180" width="22" height="74" rx="8"/>
+    <rect x="558" y="208" width="22" height="94" rx="8"/>
+    <rect x="632" y="158" width="22" height="108" rx="8"/>
+  </g>
+  <g font-family="Georgia,serif" font-style="italic" fill="#4d678f" fill-opacity=".72">
+    <text x="86" y="438" font-size="24">multilinear geometry</text>
+    <text x="470" y="438" font-size="24">mode-wise structure</text>
+    <text x="668" y="438" font-size="24">spectral field</text>
+  </g>
+  <rect width="920" height="520" rx="28" fill="url(#blue)" opacity=".10"/>
+</svg>

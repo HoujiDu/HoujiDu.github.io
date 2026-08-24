@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#2457a6" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="grad" x1="0" x2="1">
+      <stop offset="0" stop-color="#2457a6" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#2457a6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="720" fill="url(#grid)"/>
+  <g font-family="Georgia,serif" font-style="italic" fill="#2457a6" fill-opacity=".18">
+    <text x="92" y="130" font-size="44">min <tspan font-size="30">₍G,{Uₙ}₎</tspan>  ½‖X − [⟦G; U₁,U₂,U₃⟧]‖<tspan baseline-shift="sub" font-size="28">F</tspan><tspan baseline-shift="super" font-size="26">2</tspan></text>
+    <text x="126" y="192" font-size="32">+ Σ α<tspan baseline-shift="sub" font-size="22">n</tspan> Tr(U<tspan baseline-shift="sub" font-size="22">n</tspan><tspan baseline-shift="super" font-size="22">T</tspan>Q<tspan baseline-shift="sub" font-size="22">n</tspan>U<tspan baseline-shift="sub" font-size="22">n</tspan>)</text>
+    <text x="832" y="136" font-size="40">z<tspan baseline-shift="sub" font-size="28">t</tspan> = f<tspan baseline-shift="sub" font-size="28">θ</tspan>(x<tspan baseline-shift="sub" font-size="28">1:t</tspan>)</text>
+    <text x="920" y="194" font-size="32">Δ logit = h(x<tspan baseline-shift="sub" font-size="22">t</tspan>, m<tspan baseline-shift="sub" font-size="22">t-1</tspan>, Δt)</text>
+  </g>
+  <g fill="none" stroke="#2457a6" stroke-opacity=".14" stroke-width="2">
+    <path d="M110 416h170v116H110z"/><path d="M146 386h170v116H146z"/><path d="M110 416l36-30m134 30l36-30m-36 116l36-30"/>
+    <path d="M406 416c44-32 92-48 144-48s98 16 142 48"/>
+    <path d="M410 480c42 34 86 50 140 50s106-18 158-56" stroke-dasharray="5 10"/>
+    <circle cx="450" cy="448" r="6"/><circle cx="516" cy="412" r="6"/><circle cx="590" cy="404" r="6"/><circle cx="664" cy="430" r="6"/>
+    <path d="M830 386h102v54H830zM984 386h102v54H984zM1138 386h102v54H1138z"/>
+    <path d="M932 412h52m102 0h52" stroke-dasharray="6 8"/>
+    <path d="M918 524c76-66 158-94 262-94" stroke-dasharray="7 10"/>
+  </g>
+  <g fill="#d8b866" fill-opacity=".15">
+    <circle cx="1240" cy="156" r="82"/>
+    <circle cx="232" cy="596" r="66"/>
+  </g>
+  <rect width="1440" height="720" fill="url(#grad)" opacity=".12"/>
+</svg>
