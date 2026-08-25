@@ -8,6 +8,7 @@ redirect_from:
 ---
 
 <main class="research-page cv-page research-page--decorated research-page--cv" id="main" role="main">
+  <div class="library-icon-motif" aria-hidden="true"><i class="fas fa-file-alt"></i><i class="fas fa-graduation-cap"></i><i class="fas fa-briefcase"></i><i class="fas fa-book-open"></i></div>
   <header class="academic-page-hero cv-page__header">
     <p class="section-kicker"><i class="fas fa-file-alt" aria-hidden="true"></i> Curriculum Vitae</p>
     <h1>Houji Du</h1>
@@ -16,10 +17,10 @@ redirect_from:
       <p>This web CV summarizes my research, teaching, publications, technical programs, and competition achievements, with dedicated pages providing deeper project context.</p>
     </div>
     <div class="home-actions">
-      <a class="home-button home-button--primary" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-      <a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a class="home-button" href="https://www.linkedin.com/in/houji-du" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a class="home-button" href="{{ base_path }}/publications/">Publications</a>
+      <a class="home-button home-button--primary" href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> {{ site.author.email }}</a>
+      <a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub ↗</a>
+      <a class="home-button" href="https://www.linkedin.com/in/houji-du" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn ↗</a>
+      <a class="home-button" href="{{ base_path }}/publications/"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</a>
     </div>
   </header>
 
@@ -52,6 +53,6 @@ redirect_from:
     {% for item in site.data.home.honors %}<div class="cv-row"><div class="cv-row__date">{{ item.year }}</div><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>{% endfor %}
   </section>
 
-  <section class="cv-section"><h2><i class="fas fa-layer-group" aria-hidden="true"></i> Selected Academic Foundations</h2>{% for item in site.data.home.foundations %}<div class="cv-row"><div class="cv-row__date">{{ item.label }}</div><div><p>{{ item.value }}</p></div></div>{% endfor %}</section>
+  <section class="cv-section"><h2><i class="fas fa-cubes" aria-hidden="true"></i> Selected Academic Foundations</h2>{% for item in site.data.home.foundations %}<div class="cv-row"><div class="cv-row__date">{{ item.label }}</div><div><p>{{ item.value }}</p></div></div>{% endfor %}</section>
   <section class="cv-section"><h2><i class="fas fa-code" aria-hidden="true"></i> Technical Toolkit</h2>{% for item in site.data.home.skills %}<div class="cv-row"><div class="cv-row__date">{{ item.group }}</div><div><p>{{ item.items }}</p></div></div>{% endfor %}</section>
 </main>

@@ -1529,3 +1529,307 @@ html[data-theme="dark"] .award-story__icon {
   .research-project-list--expanded .research-project > div,
   .research-project-list--expanded .research-project > p:last-child { grid-column:2 !important; }
 }
+
+
+/* V16 — V13 background restored, library-icon enrichment ---------------- */
+:root {
+  --v16-blue: #255eb2;
+  --v16-teal: #2f7777;
+  --v16-indigo: #5d66a4;
+  --v16-gold: #9a702c;
+  --v16-slate: #596d89;
+}
+
+/* V13 background system: calm topographic waves + node constellation. */
+.research-home::before,
+.research-page::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 68px 0 0 !important;
+  z-index: -4 !important;
+  pointer-events: none !important;
+  background-image:
+    radial-gradient(circle at 82% 7%, rgba(37, 94, 178, 0.075), transparent 20%),
+    radial-gradient(circle at 12% 42%, rgba(188, 154, 76, 0.05), transparent 17%),
+    url('/images/visuals/pattern-topography.svg'),
+    url('/images/visuals/pattern-constellation.svg') !important;
+  background-size: auto, auto, 1200px auto, 500px auto !important;
+  background-position: right -180px top 24px, left -60px center, right -140px top 58px, left 7% top 108px !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat !important;
+  opacity: 1 !important;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.88), rgba(0,0,0,.4) 52%, rgba(0,0,0,.08)) !important;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.88), rgba(0,0,0,.4) 52%, rgba(0,0,0,.08)) !important;
+}
+
+/* Completely suppress the V15 repeat-pattern background. */
+.home-section,
+.research-page__section,
+.home-section:nth-of-type(odd),
+.home-section:nth-of-type(even),
+.research-page__section:nth-of-type(odd),
+.research-page__section:nth-of-type(even) {
+  background-image: none !important;
+}
+
+.home-section,
+.research-page__section,
+.academic-page-hero,
+.home-module-nav,
+.home-hero {
+  position: relative;
+}
+
+.home-section > *,
+.research-page__section > *,
+.academic-page-hero > *,
+.home-module-nav > *,
+.home-hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* V13-style light local background accents, always in predictable positions. */
+.home-section::before,
+.research-page__section::before,
+.academic-page-hero::before,
+.home-module-nav::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: .40 !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}
+
+.academic-page-hero::before {
+  top: .9rem !important;
+  right: 0 !important;
+  width: min(34vw, 350px) !important;
+  height: 118px !important;
+  background-image: url('/images/visuals/pattern-topography.svg') !important;
+}
+
+.home-module-nav::before {
+  top: -2rem !important;
+  left: 2rem !important;
+  width: min(27vw, 250px) !important;
+  height: 82px !important;
+  background-image: url('/images/visuals/pattern-constellation.svg') !important;
+  opacity: .22 !important;
+}
+
+.home-section:nth-of-type(1)::before,
+.research-page__section:nth-of-type(1)::before {
+  top: 1.15rem !important;
+  right: 1.2rem !important;
+  width: min(31vw, 270px) !important;
+  height: 90px !important;
+  background-image: url('/images/visuals/pattern-topography.svg') !important;
+}
+
+.home-section:nth-of-type(2)::before,
+.research-page__section:nth-of-type(2)::before {
+  top: 1.3rem !important;
+  left: 1rem !important;
+  width: min(26vw, 220px) !important;
+  height: 86px !important;
+  background-image: url('/images/visuals/pattern-constellation.svg') !important;
+  opacity: .30 !important;
+}
+
+.home-section:nth-of-type(3)::before,
+.research-page__section:nth-of-type(3)::before {
+  top: 1rem !important;
+  right: 1rem !important;
+  width: min(26vw, 220px) !important;
+  height: 78px !important;
+  background-image: url('/images/visuals/pattern-topography.svg') !important;
+  opacity: .26 !important;
+}
+
+.home-section:nth-of-type(n+4)::before,
+.research-page__section:nth-of-type(n+4)::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Slight accent changes across pages without changing the V13 background. */
+.research-page--research { --page-accent: var(--v16-blue); }
+.research-page--publications { --page-accent: var(--v16-teal); }
+.research-page--experience { --page-accent: var(--v16-indigo); }
+.research-page--teaching { --page-accent: #715d9d; }
+.research-page--honors { --page-accent: var(--v16-gold); }
+.research-page--cv { --page-accent: var(--v16-slate); }
+
+.research-page--research .section-kicker i,
+.research-page--publications .section-kicker i,
+.research-page--experience .section-kicker i,
+.research-page--teaching .section-kicker i,
+.research-page--honors .section-kicker i,
+.research-page--cv .section-kicker i {
+  color: var(--page-accent) !important;
+}
+
+/* Actual Font Awesome elements used as subtle academic motifs. */
+.library-icon-motif,
+.hero-library-icons,
+.section-library-icons {
+  pointer-events: none;
+  user-select: none;
+}
+
+.library-icon-motif {
+  position: absolute;
+  top: 5.4rem;
+  right: 2.2rem;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 42px);
+  gap: 13px;
+  opacity: .075;
+  transform: rotate(-4deg);
+}
+
+.library-icon-motif i {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 13px;
+  color: var(--page-accent, var(--v16-blue));
+  font-size: 1rem;
+}
+
+.hero-library-icons {
+  position: absolute !important;
+  top: 4.1rem;
+  right: 32%;
+  z-index: 1 !important;
+  display: flex;
+  gap: 1.05rem;
+  color: var(--v16-blue);
+  opacity: .075;
+  font-size: 1.25rem;
+  transform: rotate(-6deg);
+}
+
+.hero-library-icons i:nth-child(2) { transform: translateY(18px); }
+.hero-library-icons i:nth-child(3) { transform: translateY(-8px); }
+.hero-library-icons i:nth-child(4) { transform: translateY(12px); }
+
+.section-library-icons {
+  position: absolute !important;
+  top: 1.35rem;
+  right: 1.5rem;
+  z-index: 1 !important;
+  display: flex;
+  gap: .7rem;
+  color: var(--v16-blue);
+  opacity: .09;
+  font-size: .9rem;
+}
+
+#publications .section-library-icons { color: var(--v16-teal); }
+#experience .section-library-icons { color: var(--v16-indigo); }
+#honors .section-library-icons { color: var(--v16-gold); }
+#education .section-library-icons { color: var(--v16-slate); }
+#contact .section-library-icons { color: var(--v16-teal); }
+
+/* Make library icons clearly present inside real components, never blank placeholders. */
+.home-button i,
+.home-module-card__icon i,
+.research-theme__icon i,
+.experience-preview-card__icon i,
+.experience-focus-card__icon i,
+.teaching-card__icon i,
+.award-story__icon i,
+.credential-card__icon i,
+.compact-item__icon i,
+.page-link-card__icon i,
+.publication-entry__insight-label i,
+.publication-entry__actions i,
+.cv-section h2 i,
+.section-kicker i {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  line-height: 1 !important;
+}
+
+.home-module-card__icon,
+.research-theme__icon,
+.experience-preview-card__icon,
+.experience-focus-card__icon,
+.teaching-card__icon,
+.award-story__icon,
+.credential-card__icon,
+.compact-item__icon,
+.page-link-card__icon {
+  color: var(--page-accent, var(--polish-accent)) !important;
+}
+
+/* Preserve the corrected Teaching geometry from V15. */
+.research-page--teaching .teaching-page-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1.2rem !important;
+  align-items: stretch !important;
+}
+
+.research-page--teaching .teaching-card--large,
+.research-page--teaching .teaching-card--large:first-child {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  display: flex !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  flex-direction: column !important;
+}
+
+/* Remove any visible sitemap affordance. XML sitemap remains available to crawlers. */
+a[href="/sitemap/"],
+a[href$="/sitemap/"] {
+  display: none !important;
+}
+
+@media (max-width: 980px) {
+  .research-page--teaching .teaching-page-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .research-home::before,
+  .research-page::before {
+    background-size: auto, auto, 760px auto, 360px auto !important;
+    background-position: right -200px top 18px, left -30px center, right -120px top 48px, left 0 top 100px !important;
+  }
+  .library-icon-motif {
+    top: 4.8rem;
+    right: 1rem;
+    grid-template-columns: repeat(2, 34px);
+    gap: 9px;
+    opacity: .05;
+  }
+  .library-icon-motif i {
+    width: 34px;
+    height: 34px;
+    font-size: .82rem;
+  }
+  .hero-library-icons {
+    display: none;
+  }
+  .section-library-icons {
+    opacity: .055;
+  }
+  .home-module-nav::before,
+  .academic-page-hero::before,
+  .home-section::before,
+  .research-page__section::before {
+    opacity: .20 !important;
+  }
+}

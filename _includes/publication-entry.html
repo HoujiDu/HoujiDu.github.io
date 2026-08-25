@@ -27,14 +27,14 @@
 
     {% if include.pub.summary %}
     <div class="publication-entry__insight">
-      <p class="publication-entry__insight-label">{{ include.pub.highlight | default: "Highlight" }}</p>
+      <p class="publication-entry__insight-label"><i class="fas fa-lightbulb" aria-hidden="true"></i> {{ include.pub.highlight | default: "Highlight" }}</p>
       <p>{{ include.pub.summary }}</p>
     </div>
     {% endif %}
 
     <div class="publication-entry__actions publication-entry__actions--multi">
-      <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i> {{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span></a>
-      {% if include.pub.source_url %}<a class="text-link text-link--source" href="{{ include.pub.source_url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-link" aria-hidden="true"></i> {{ include.pub.source_label | default: "Publication record" }} <span aria-hidden="true">↗</span></a>{% endif %}
+      <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i> <i class="fas fa-link" aria-hidden="true"></i> {{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span></a>
+      {% if include.pub.source_url %}<a class="text-link text-link--source" href="{{ include.pub.source_url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-link" aria-hidden="true"></i> <i class="fas fa-book-open" aria-hidden="true"></i> {{ include.pub.source_label | default: "Publication record" }} <span aria-hidden="true">↗</span></a>{% endif %}
     </div>
   </div>
 </article>

@@ -6,6 +6,7 @@ description: "Teaching and academic mentorship by Houji Du in artificial intelli
 ---
 
 <main class="research-page research-page--wide research-page--decorated research-page--teaching" id="main" role="main">
+  <div class="library-icon-motif" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i><i class="fas fa-users"></i><i class="fas fa-brain"></i><i class="fas fa-cog"></i></div>
   <header class="academic-page-hero">
     <p class="section-kicker"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching & mentorship</p>
     <h1>Turning methods into technical practice.</h1>

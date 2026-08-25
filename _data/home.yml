@@ -25,18 +25,18 @@ about:
     and data efficiency.
 research_themes:
 - number: '01'
-  icon: fa-layer-group
+  icon: fa-cubes
   title: Structured Representation Learning
   text: How should low-rank, orthogonality, non-negativity, subspaces, and other structural priors be encoded when they carry
     real semantic meaning? I am interested in constraints that shape representations without turning them into rigid engineering
     heuristics.
 - number: '02'
-  icon: fa-code
+  icon: fa-microchip
   title: Tensor, Continuous & Scientific ML
   text: I study high-order and irregular data through compact multilinear structure, coordinate-conditioned representations,
     and continuous factor fields—connecting classical tensor models with modern implicit neural representations.
 - number: '03'
-  icon: fa-stream
+  icon: fa-clock
   title: Temporal & Multimodal Learning
   text: 'For longitudinal decisions and cross-subject signals, I focus on continuity, shared latent structure, and context-dependent
     change: what should remain stable, what should adapt, and how structure should evolve across time or modalities.'
@@ -47,21 +47,21 @@ research_projects:
     values continuously over coordinates. The underlying question is how to preserve tensor-style inductive bias without assuming
     a perfectly regular grid.
   status: Ongoing research
-  icon: fa-code
+  icon: fa-database
 - label: Tensor Learning
   title: From rigid constraints to adaptive structural priors
   text: Across incremental, flexible, and subset-based tensor learning, I study when structure should be imposed gradually,
     softened, or estimated from representative data so that the learned subspace reflects signal rather than optimization
     artifacts.
   status: Published line of work
-  icon: fa-layer-group
+  icon: fa-cubes
 - label: Temporal Learning
   title: Prescription transitions as structured state change
   text: For longitudinal medication recommendation, I investigate models that reason about how a treatment state changes over
     time rather than regenerating each visit independently—separating persistence from revision and making temporal continuity
     explicit.
   status: Ongoing research
-  icon: fa-stream
+  icon: fa-clock
 - label: Multimodal Learning
   title: Shared subspaces under subject and modality shift
   text: In EEG and other multimodal settings, I study representations that preserve shared structure across subjects while
@@ -114,7 +114,7 @@ selected_publications:
     representation room to adapt while retaining an interpretable multilinear prior.
 experience:
 - period: 2026 — Present
-  icon: fa-stream
+  icon: fa-clock
   role: Research Assistant · MCIA Lab
   organization: Xi'an Jiaotong University
   location: Xi'an, China
@@ -122,7 +122,7 @@ experience:
     modeling, treatment continuity, temporal context, and structured revision decisions across visits.
   emphasis: Sequential recommendation · temporal modeling · EHR
 - period: Sep 2024 — Present
-  icon: fa-code
+  icon: fa-microchip
   role: Research Assistant · Mathematical Modeling & High-Performance Computing Lab
   organization: University of Electronic Science and Technology of China
   location: Chengdu, China
@@ -130,7 +130,7 @@ experience:
     and learning from irregular multidimensional observations.
   emphasis: Scientific ML · implicit representations
 - period: Sep 2023 — Present
-  icon: fa-layer-group
+  icon: fa-cubes
   role: Research Assistant · Lab of Advanced Visual Communication & Computing
   organization: University of Electronic Science and Technology of China
   location: Chengdu, China
@@ -153,7 +153,7 @@ teaching:
     for team-based engineering work.
   tag: Project design
 - period: Feb 2026 — Present
-  icon: fa-project-diagram
+  icon: fa-cog
   role: 'Teaching Assistant · UESTC3001: Dynamics and Control'
   organization: University of Electronic Science and Technology of China
   text: Supported problem-solving sessions and student consultations with an emphasis on mathematical reasoning, modeling,
@@ -209,15 +209,19 @@ honors:
 - year: 3×
   title: Leadership Scholarship
   detail: Top 1%
+  icon: fa-trophy
 - year: 2×
   title: Comprehensive Merit Scholarship
   detail: Top 5%
+  icon: fa-medal
 - year: 1×
   title: Technology Innovation Scholarship
   detail: Top 5%
+  icon: fa-lightbulb
 - year: 3×
   title: Outstanding Student Award
   detail: Top 30%
+  icon: fa-award
 honors_all:
 - year: '2025'
   title: China International College Students’ Innovation Competition
@@ -247,12 +251,12 @@ education:
   institution: University of Electronic Science and Technology of China
   degree: B.Eng. in Electrical Information Engineering · Joint Engineering Program with the University of Glasgow
   location: Chengdu, China
-  icon: fa-building-columns
+  icon: fa-university
 - period: Sep 2022 — Jun 2026
   institution: University of Glasgow
   degree: B.Eng. in Electrical and Electronic Engineering
   location: Glasgow, UK
-  icon: fa-building-columns
+  icon: fa-university
 foundations:
 - label: Graduate-level Mathematics
   value: Engineering Differential Geometry · 100

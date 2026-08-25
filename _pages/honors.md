@@ -6,6 +6,7 @@ description: "Selected competition awards, technical programs, and academic dist
 ---
 
 <main class="research-page research-page--wide research-page--decorated research-page--honors" id="main" role="main">
+  <div class="library-icon-motif" aria-hidden="true"><i class="fas fa-trophy"></i><i class="fas fa-medal"></i><i class="fas fa-award"></i><i class="fas fa-certificate"></i></div>
   <header class="academic-page-hero">
     <p class="section-kicker"><i class="fas fa-award" aria-hidden="true"></i> Honors & programs</p>
     <h1>Technical work under real constraints.</h1>
@@ -56,13 +57,13 @@ description: "Selected competition awards, technical programs, and academic dist
     <div class="section-heading"><p class="section-kicker"><i class="fas fa-medal" aria-hidden="true"></i> Academic distinctions</p><h2>Repeated academic recognition.</h2></div>
     <div class="compact-list compact-list--wide">
       {% for item in site.data.home.honors %}
-      <article class="compact-item compact-item--icon"><span class="compact-item__icon" aria-hidden="true"><i class="fas fa-medal"></i></span><span>{{ item.year }}</span><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></article>
+      <article class="compact-item compact-item--icon"><span class="compact-item__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></span><span>{{ item.year }}</span><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></article>
       {% endfor %}
     </div>
   </section>
 
   <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span><span>Research</span><strong>Research agenda</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Research</span><strong>Research agenda</strong><i>→</i></a>
     <a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Research focus across roles</strong><i>→</i></a>
     <a class="page-link-card" href="{{ base_path }}/cv/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span><span>CV</span><strong>Full compact record</strong><i>→</i></a>
   </nav>
