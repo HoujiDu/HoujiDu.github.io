@@ -16,8 +16,8 @@ redirect_from:
     <p class="home-hero__lead">{{ site.data.home.hero.lead }}</p>
     <p class="home-hero__sublead">{{ site.data.home.hero.sublead }}</p>
     <div class="home-actions" aria-label="Primary links">
-      <a class="home-button home-button--primary" href="{{ base_path }}/research/">Explore research</a>
-      <a class="home-button" href="{{ base_path }}/publications/">Publications</a>
+      <a class="home-button home-button--primary" href="{{ base_path }}/research/"><i class="fas fa-flask" aria-hidden="true"></i> Explore research</a>
+      <a class="home-button" href="{{ base_path }}/publications/"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</a>
       <a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
       <a class="home-button" href="https://www.linkedin.com/in/houji-du" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
       <a class="home-button" href="{{ base_path }}/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i> CV</a>
@@ -54,7 +54,7 @@ redirect_from:
     <article class="research-theme"><span class="research-theme__icon" aria-hidden="true"><i class="fas {{ theme.icon }}"></i></span><span class="research-theme__number">{{ theme.number }}</span><h3>{{ theme.title }}</h3><p>{{ theme.text }}</p></article>
     {% endfor %}
   </div>
-  <div class="research-visual-band"><div class="research-visual-band__art research-visual-band__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div><div class="research-visual-band__copy"><p class="section-kicker">Research perspective</p><p class="research-visual-band__statement">Encode the structure that should stay stable; learn the variation that should remain flexible.</p><p>This perspective connects my work on constrained tensors, continuous representations, representative subspaces, and longitudinal state transitions.</p></div></div>
+  <div class="research-visual-band"><div class="research-visual-band__art research-visual-band__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div><div class="research-visual-band__copy"><p class="section-kicker"><i class="fas fa-project-diagram" aria-hidden="true"></i> Research perspective</p><p class="research-visual-band__statement">Encode the structure that should stay stable; learn the variation that should remain flexible.</p><p>This perspective connects my work on constrained tensors, continuous representations, representative subspaces, and longitudinal state transitions.</p></div></div>
 </section>
 
 <section class="home-section" id="publications" aria-labelledby="publications-heading">
@@ -77,7 +77,7 @@ redirect_from:
 
 <section class="home-section home-dual" id="education" aria-label="Education and credentials">
   <div class="home-dual__column"><div class="section-heading"><p class="section-kicker"><i class="fas fa-cogs" aria-hidden="true"></i> Technical formation</p><h2>Selective programs.</h2></div><div class="credential-mini-list">{% for item in site.data.home.programs %}<article class="credential-mini"><span class="credential-mini__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></span><div><p>{{ item.period }}</p><h3>{{ item.title }}</h3><span>{{ item.organization }}</span></div></article>{% endfor %}</div><p class="section-intro-link"><a href="{{ base_path }}/honors/">View honors & programs <span aria-hidden="true">→</span></a></p></div>
-  <div class="home-dual__column"><div class="section-heading"><p class="section-kicker"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</p><h2>Academic path.</h2></div><div class="compact-list">{% for item in site.data.home.education %}<article class="compact-item"><span>{{ item.period }}</span><div><h3>{{ item.institution }}</h3><p>{{ item.degree }}</p><p class="compact-item__muted">{{ item.location }}</p></div></article>{% endfor %}</div></div>
+  <div class="home-dual__column"><div class="section-heading"><p class="section-kicker"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</p><h2>Academic path.</h2></div><div class="compact-list">{% for item in site.data.home.education %}<article class="compact-item compact-item--icon"><span class="compact-item__icon" aria-hidden="true"><i class="fas {% if forloop.first %}fa-graduation-cap{% else %}fa-building-columns{% endif %}"></i></span><span>{{ item.period }}</span><div><h3>{{ item.institution }}</h3><p>{{ item.degree }}</p><p class="compact-item__muted">{{ item.location }}</p></div></article>{% endfor %}</div></div>
 </section>
 
 <section class="home-section home-contact" id="contact" aria-labelledby="contact-heading"><p class="section-kicker"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</p><h2 id="contact-heading">Interested in structured learning problems?</h2><p>I welcome conversations around representation learning, tensor and scientific ML, multimodal learning, temporal modeling, and adjacent machine-learning problems.</p><div class="home-actions"><a class="home-button home-button--primary" href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> {{ site.author.email }}</a><a class="home-button" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a><a class="home-button" href="https://www.linkedin.com/in/houji-du" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a><a class="home-button" href="{{ base_path }}/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i> CV</a></div></section>

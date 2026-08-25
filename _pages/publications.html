@@ -5,7 +5,7 @@ permalink: /publications/
 description: "Publications by Houji Du in structured machine learning, tensor methods, representation learning, and scientific ML."
 ---
 
-<main class="research-page research-page--wide research-page--decorated" id="main" role="main">
+<main class="research-page research-page--wide research-page--decorated research-page--publications" id="main" role="main">
   <header class="academic-page-hero">
     <p class="section-kicker"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</p>
     <h1>Published work.</h1>
@@ -14,7 +14,7 @@ description: "Publications by Houji Du in structured machine learning, tensor me
       <p>The entries foreground the conceptual result behind each method and link directly to publisher, conference, or bibliographic records.</p>
     </div>
     <div class="record-links" aria-label="Public research records">
-      {% for item in site.data.home.public_records %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      {% for item in site.data.home.public_records %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i> {{ item.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
     </div>
   </header>
 
@@ -26,6 +26,6 @@ description: "Publications by Houji Du in structured machine learning, tensor me
 
   <nav class="page-link-grid" aria-label="Related pages">
     <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span><span>Research</span><strong>How the papers fit into a broader agenda</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/experience/"><span>Experience</span><strong>Where the research developed</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Where the research developed</strong><i>→</i></a>
   </nav>
 </main>

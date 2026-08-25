@@ -5,7 +5,7 @@ permalink: /teaching/
 description: "Teaching and academic mentorship by Houji Du in artificial intelligence, machine learning, engineering design, dynamics, and control."
 ---
 
-<main class="research-page research-page--wide research-page--decorated" id="main" role="main">
+<main class="research-page research-page--wide research-page--decorated research-page--teaching" id="main" role="main">
   <header class="academic-page-hero">
     <p class="section-kicker"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching & mentorship</p>
     <h1>Turning methods into technical practice.</h1>
@@ -28,7 +28,7 @@ description: "Teaching and academic mentorship by Houji Du in artificial intelli
   </section>
 
   <section class="research-page__section page-callout">
-    <p class="section-kicker">Mentorship style</p>
+    <p class="section-kicker"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Mentorship style</p>
     <h2>Explain the model, reproduce the result, then improve it.</h2>
     <p>I value technical explanations that survive implementation. In lab and project settings, I therefore emphasize experiment design, debugging discipline, clear reporting, and the connection between mathematical assumptions and observed behavior.</p>
   </section>

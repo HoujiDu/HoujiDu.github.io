@@ -1148,3 +1148,384 @@ html[data-theme="dark"] .award-story__icon {
 .publication-entry__media--pair .publication-entry__figure:nth-child(2) {
   width: 100% !important;
 }
+
+
+/* V15: page-aware academic visual system ---------------------------------
+   Background motif source: Hero Patterns "Wiggle" by Steve Schoger,
+   via the MIT-licensed lowmess/hero-patterns implementation. */
+:root {
+  --hp-wiggle-blue: url("data:image/svg+xml,%3Csvg%20width%3D%2252%22%20height%3D%2226%22%20viewBox%3D%220%200%2052%2026%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10%2010c0-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6h2c0%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204v2c-3.314%200-6-2.686-6-6%200-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6zm25.464-1.95l8.486%208.486-1.414%201.414-8.486-8.486%201.414-1.414z%22%20fill%3D%22%232457a6%22%20fill-opacity%3D%220.070%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --hp-wiggle-teal: url("data:image/svg+xml,%3Csvg%20width%3D%2252%22%20height%3D%2226%22%20viewBox%3D%220%200%2052%2026%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10%2010c0-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6h2c0%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204v2c-3.314%200-6-2.686-6-6%200-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6zm25.464-1.95l8.486%208.486-1.414%201.414-8.486-8.486%201.414-1.414z%22%20fill%3D%22%23257b78%22%20fill-opacity%3D%220.070%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --hp-wiggle-violet: url("data:image/svg+xml,%3Csvg%20width%3D%2252%22%20height%3D%2226%22%20viewBox%3D%220%200%2052%2026%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10%2010c0-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6h2c0%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204v2c-3.314%200-6-2.686-6-6%200-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6zm25.464-1.95l8.486%208.486-1.414%201.414-8.486-8.486%201.414-1.414z%22%20fill%3D%22%237056a8%22%20fill-opacity%3D%220.070%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --hp-wiggle-amber: url("data:image/svg+xml,%3Csvg%20width%3D%2252%22%20height%3D%2226%22%20viewBox%3D%220%200%2052%2026%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10%2010c0-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6h2c0%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204v2c-3.314%200-6-2.686-6-6%200-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6zm25.464-1.95l8.486%208.486-1.414%201.414-8.486-8.486%201.414-1.414z%22%20fill%3D%22%23a17428%22%20fill-opacity%3D%220.065%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --hp-wiggle-slate: url("data:image/svg+xml,%3Csvg%20width%3D%2252%22%20height%3D%2226%22%20viewBox%3D%220%200%2052%2026%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10%2010c0-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6h2c0%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204%203.314%200%206%202.686%206%206%200%202.21%201.79%204%204%204v2c-3.314%200-6-2.686-6-6%200-2.21-1.79-4-4-4-3.314%200-6-2.686-6-6zm25.464-1.95l8.486%208.486-1.414%201.414-8.486-8.486%201.414-1.414z%22%20fill%3D%22%23526a86%22%20fill-opacity%3D%220.065%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --page-accent: #2457a6;
+  --page-accent-rgb: 36, 87, 166;
+  --page-pattern: var(--hp-wiggle-blue);
+  --page-tint: rgba(36,87,166,.045);
+}
+
+.research-home--home {
+  --page-accent: #2457a6;
+  --page-accent-rgb: 36,87,166;
+  --page-pattern: var(--hp-wiggle-blue);
+  --page-tint: rgba(36,87,166,.045);
+}
+.research-page--research {
+  --page-accent: #315fa9;
+  --page-accent-rgb: 49,95,169;
+  --page-pattern: var(--hp-wiggle-blue);
+  --page-tint: rgba(49,95,169,.050);
+}
+.research-page--publications {
+  --page-accent: #257b78;
+  --page-accent-rgb: 37,123,120;
+  --page-pattern: var(--hp-wiggle-teal);
+  --page-tint: rgba(37,123,120,.048);
+}
+.research-page--experience {
+  --page-accent: #4d68ad;
+  --page-accent-rgb: 77,104,173;
+  --page-pattern: var(--hp-wiggle-slate);
+  --page-tint: rgba(77,104,173,.045);
+}
+.research-page--teaching {
+  --page-accent: #7056a8;
+  --page-accent-rgb: 112,86,168;
+  --page-pattern: var(--hp-wiggle-violet);
+  --page-tint: rgba(112,86,168,.048);
+}
+.research-page--honors {
+  --page-accent: #9b6b20;
+  --page-accent-rgb: 155,107,32;
+  --page-pattern: var(--hp-wiggle-amber);
+  --page-tint: rgba(155,107,32,.050);
+}
+.research-page--cv {
+  --page-accent: #526a86;
+  --page-accent-rgb: 82,106,134;
+  --page-pattern: var(--hp-wiggle-slate);
+  --page-tint: rgba(82,106,134,.045);
+}
+
+/* Remove the box-like Connections texture and replace it with gentle wave lines. */
+.research-home::before,
+.research-page::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 68px 0 0 !important;
+  z-index: -4 !important;
+  pointer-events: none !important;
+  background-image:
+    radial-gradient(circle at 82% 4%, rgba(var(--page-accent-rgb),.10), transparent 25%),
+    radial-gradient(circle at 8% 46%, rgba(var(--page-accent-rgb),.045), transparent 22%),
+    var(--page-pattern) !important;
+  background-size: auto, auto, 104px 52px !important;
+  background-position: center, center, 0 0 !important;
+  background-repeat: no-repeat, no-repeat, repeat !important;
+  opacity: .90 !important;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.78), rgba(0,0,0,.36) 55%, rgba(0,0,0,.12)) !important;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.78), rgba(0,0,0,.36) 55%, rgba(0,0,0,.12)) !important;
+}
+
+/* Distributed texture across sections, with a restrained tint shift. */
+.home-section,
+.research-page__section,
+.academic-page-hero,
+.home-module-nav,
+.teaching-page-grid,
+.experience-card-grid,
+.story-list {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-section::before,
+.research-page__section::before,
+.academic-page-hero::before,
+.home-module-nav::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  opacity: .55 !important;
+  background-image: var(--page-pattern) !important;
+  background-size: 104px 52px !important;
+  background-repeat: repeat !important;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.14), transparent) !important;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.14), transparent) !important;
+}
+
+.home-section::before,
+.research-page__section::before {
+  inset: 0 auto 0 0 !important;
+  width: min(38vw, 420px) !important;
+  height: 100% !important;
+}
+
+.home-section:nth-of-type(even)::before,
+.research-page__section:nth-of-type(even)::before {
+  left: auto !important;
+  right: 0 !important;
+  transform: scaleX(-1);
+}
+
+.academic-page-hero::before {
+  inset: .4rem 0 auto auto !important;
+  width: min(46vw, 500px) !important;
+  height: 150px !important;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.80), transparent) !important;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.80), transparent) !important;
+}
+
+.home-module-nav::before {
+  inset: -1.3rem 2rem auto auto !important;
+  width: min(42vw, 410px) !important;
+  height: 100px !important;
+  opacity: .36 !important;
+}
+
+/* Page accent propagates through icon anchors without changing typography. */
+.research-page .section-kicker i,
+.research-home .section-kicker i,
+.research-axis__mark,
+.research-theme__icon,
+.experience-preview-card__icon,
+.experience-focus-card__icon,
+.teaching-card__icon,
+.page-link-card__icon,
+.credential-mini__icon,
+.credential-card__icon,
+.award-card__icon,
+.award-story__icon,
+.compact-item__icon {
+  color: var(--page-accent) !important;
+}
+
+.research-theme__icon,
+.experience-preview-card__icon,
+.experience-focus-card__icon,
+.teaching-card__icon,
+.page-link-card__icon,
+.credential-mini__icon,
+.credential-card__icon,
+.award-card__icon,
+.award-story__icon,
+.compact-item__icon {
+  border-color: rgba(var(--page-accent-rgb), .17) !important;
+  background: rgba(var(--page-accent-rgb), .075) !important;
+}
+
+/* Section-heading icons should be visible visual anchors, not bare glyphs. */
+.section-kicker i {
+  display: inline-grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  margin-right: .48rem;
+  border: 1px solid rgba(var(--page-accent-rgb), .14);
+  border-radius: 7px;
+  background: rgba(var(--page-accent-rgb), .065);
+  font-size: .72rem;
+  vertical-align: -.2rem;
+}
+
+/* Compact rows can now carry real Font Awesome icons. */
+.compact-item--icon {
+  grid-template-columns: 42px 102px minmax(0,1fr) !important;
+  gap: 1rem !important;
+  align-items: start !important;
+}
+.compact-item__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(var(--page-accent-rgb), .16);
+  border-radius: 11px;
+  font-size: .82rem;
+}
+
+/* Teaching: remove every legacy first-card exception and use three equal cards. */
+.research-page--teaching .teaching-page-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+  gap: 1.15rem !important;
+  align-items: stretch !important;
+  margin-bottom: 5rem !important;
+}
+
+.research-page--teaching .teaching-card--large,
+.research-page--teaching .teaching-card--large:first-child {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  min-height: 360px !important;
+  padding: 1.45rem !important;
+  border: 1px solid var(--polish-line) !important;
+  border-radius: 20px !important;
+  background: var(--polish-surface) !important;
+  box-shadow: 0 10px 28px rgba(27,42,69,.055) !important;
+}
+
+.research-page--teaching .teaching-card--large:nth-child(1) { background: linear-gradient(180deg, rgba(112,86,168,.050), rgba(255,255,255,.78)) !important; }
+.research-page--teaching .teaching-card--large:nth-child(2) { background: linear-gradient(180deg, rgba(67,117,158,.045), rgba(255,255,255,.78)) !important; }
+.research-page--teaching .teaching-card--large:nth-child(3) { background: linear-gradient(180deg, rgba(69,130,117,.045), rgba(255,255,255,.78)) !important; }
+
+.research-page--teaching .teaching-card--large:first-child .teaching-card__meta,
+.research-page--teaching .teaching-card--large:first-child h2,
+.research-page--teaching .teaching-card--large:first-child .teaching-card__org,
+.research-page--teaching .teaching-card--large:first-child > p:last-child {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: auto !important;
+}
+
+.research-page--teaching .teaching-card__meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: .55rem !important;
+  width: 100% !important;
+}
+
+.research-page--teaching .teaching-card--large h2 {
+  min-height: 5.1em;
+  margin: .8rem 0 .55rem !important;
+  font-size: 1.12rem !important;
+  line-height: 1.42 !important;
+}
+
+.research-page--teaching .teaching-card__org {
+  min-height: 3.2em;
+  margin-bottom: .75rem !important;
+}
+
+.research-page--teaching .teaching-card--large > p:last-child {
+  margin: auto 0 0 !important;
+  font-size: .91rem !important;
+  line-height: 1.72 !important;
+}
+
+/* Related navigation: every card reserves icon space consistently. */
+.page-link-card {
+  display: grid !important;
+  grid-template-columns: 44px minmax(0,1fr) 22px !important;
+  grid-template-rows: auto auto !important;
+  column-gap: .9rem !important;
+  align-items: center !important;
+  padding: 1rem 1.05rem !important;
+}
+.page-link-card__icon {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  display: grid !important;
+  width: 42px !important;
+  height: 42px !important;
+  place-items: center !important;
+  margin: 0 !important;
+  border: 1px solid rgba(var(--page-accent-rgb),.16);
+  border-radius: 12px;
+}
+.page-link-card > span:not(.page-link-card__icon) { grid-column: 2 !important; grid-row: 1 !important; }
+.page-link-card > strong { grid-column: 2 !important; grid-row: 2 !important; }
+.page-link-card > i { grid-column: 3 !important; grid-row: 1 / span 2 !important; justify-self: end !important; }
+
+/* CV gets denser icon-led section labels without changing document structure. */
+.cv-section > h2 i {
+  margin-right: .45rem;
+  color: var(--page-accent);
+  font-size: .78rem;
+}
+
+@media (max-width: 980px) {
+  .research-page--teaching .teaching-page-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .research-page--teaching .teaching-card--large,
+  .research-page--teaching .teaching-card--large:first-child {
+    min-height: auto !important;
+  }
+  .research-page--teaching .teaching-card--large h2,
+  .research-page--teaching .teaching-card__org {
+    min-height: 0 !important;
+  }
+  .research-page--teaching .teaching-card--large > p:last-child {
+    margin-top: .25rem !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .compact-item--icon {
+    grid-template-columns: 38px minmax(0,1fr) !important;
+  }
+  .compact-item--icon > span:nth-child(2) {
+    grid-column: 2 !important;
+    color: var(--polish-muted) !important;
+  }
+  .compact-item--icon > div { grid-column: 2 !important; }
+  .home-section::before,
+  .research-page__section::before { opacity: .30 !important; width: 58vw !important; }
+}
+
+
+/* V15 section-level chromatic variation ---------------------------------- */
+.research-home--home #about { --page-accent:#526a86; --page-accent-rgb:82,106,134; --page-pattern:var(--hp-wiggle-slate); }
+.research-home--home #research { --page-accent:#315fa9; --page-accent-rgb:49,95,169; --page-pattern:var(--hp-wiggle-blue); }
+.research-home--home #publications { --page-accent:#257b78; --page-accent-rgb:37,123,120; --page-pattern:var(--hp-wiggle-teal); }
+.research-home--home #experience { --page-accent:#5f67a9; --page-accent-rgb:95,103,169; --page-pattern:var(--hp-wiggle-violet); }
+.research-home--home #honors { --page-accent:#9b6b20; --page-accent-rgb:155,107,32; --page-pattern:var(--hp-wiggle-amber); }
+.research-home--home #education { --page-accent:#526a86; --page-accent-rgb:82,106,134; --page-pattern:var(--hp-wiggle-slate); }
+.research-home--home #contact { --page-accent:#257b78; --page-accent-rgb:37,123,120; --page-pattern:var(--hp-wiggle-teal); }
+
+.research-project__icon {
+  display:grid;
+  width:40px;
+  height:40px;
+  place-items:center;
+  border:1px solid rgba(var(--page-accent-rgb),.16);
+  border-radius:12px;
+  background:rgba(var(--page-accent-rgb),.07);
+  color:var(--page-accent);
+  font-size:.88rem;
+}
+
+.research-project-list--expanded .research-project {
+  grid-template-columns: 46px 135px minmax(220px,.82fr) minmax(0,1.18fr) !important;
+  align-items:start !important;
+}
+
+.award-story__grid h3 i {
+  display:inline-grid;
+  width:1.7rem;
+  height:1.7rem;
+  place-items:center;
+  margin-right:.42rem;
+  border-radius:8px;
+  background:rgba(var(--page-accent-rgb),.075);
+  color:var(--page-accent);
+  font-size:.72rem;
+  vertical-align:-.2rem;
+}
+
+.record-links a i,
+.publication-entry__actions i,
+.home-button i {
+  margin-right:.35rem;
+  color:inherit;
+}
+
+.research-page--publications .publication-entry--card:nth-child(1) { background:linear-gradient(180deg, rgba(37,123,120,.035), rgba(255,255,255,.82)) !important; }
+.research-page--publications .publication-entry--card:nth-child(2) { background:linear-gradient(180deg, rgba(49,95,169,.035), rgba(255,255,255,.82)) !important; }
+.research-page--publications .publication-entry--card:nth-child(3) { background:linear-gradient(180deg, rgba(112,86,168,.030), rgba(255,255,255,.82)) !important; }
+
+@media (max-width:760px) {
+  .research-project-list--expanded .research-project { grid-template-columns:40px minmax(0,1fr) !important; }
+  .research-project-list--expanded .research-project__label,
+  .research-project-list--expanded .research-project > div,
+  .research-project-list--expanded .research-project > p:last-child { grid-column:2 !important; }
+}
