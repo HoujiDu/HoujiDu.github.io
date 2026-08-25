@@ -122,9 +122,9 @@ redirect_from:
   <div class="section-heading section-heading--split">
     <div>
       <p class="section-kicker">Research trajectory</p>
-      <h2 id="trajectory-heading">Three environments, one technical thread.</h2>
+      <h2 id="trajectory-heading">An expanding research focus across multiple settings.</h2>
     </div>
-    <p class="section-intro">My research has moved from constrained tensor representations, to continuous scientific representations, to temporal recommendation and state-transition modeling.</p>
+    <p class="section-intro">The experiences shown here are representative rather than exhaustive. Together they illustrate my current focus on structured representation learning, scientific ML, and temporal decision modeling across multiple research settings.</p>
   </div>
   <div class="preview-stack">
     {% for item in site.data.home.experience %}

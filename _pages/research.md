@@ -26,8 +26,8 @@ description: "Research agenda of Houji Du in structured representation learning,
 
   <section class="research-page__section research-narrative">
     <div class="section-heading section-heading--split">
-      <div><p class="section-kicker">Selected threads</p><h2>Different methods, a shared argument.</h2></div>
-      <p class="section-intro">My projects are not organized around one dataset family. They are organized around how representation choices control stability, flexibility, and data efficiency.</p>
+      <div><p class="section-kicker">Current focus</p><h2>Representative projects within a broader research program.</h2></div>
+      <p class="section-intro">The projects shown here are representative rather than exhaustive. What unifies them is a focus on how representation choices control stability, flexibility, and data efficiency across different kinds of structured data.</p>
     </div>
     <div class="research-project-list research-project-list--expanded">
       {% for project in site.data.home.research_projects %}
