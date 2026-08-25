@@ -63,8 +63,8 @@ description: "Selected competition awards, technical programs, and academic dist
   </section>
 
   <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Research</span><strong>Research agenda</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Research focus across roles</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/cv/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span><span>CV</span><strong>Full compact record</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Research</span><strong>Research agenda</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
+    <a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Research focus across roles</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
+    <a class="page-link-card" href="{{ base_path }}/cv/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span><span>CV</span><strong>Full compact record</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
   </nav>
 </main>

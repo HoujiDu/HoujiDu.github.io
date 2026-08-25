@@ -1833,3 +1833,83 @@ a[href$="/sitemap/"] {
     opacity: .20 !important;
   }
 }
+
+
+/* V17: link-card icon/arrow separation and richer library motifs ---------- */
+.page-link-card {
+  grid-template-columns: 52px minmax(0,1fr) 24px !important;
+  column-gap: 1rem !important;
+}
+
+.page-link-card__icon {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(var(--page-accent-rgb, 37,94,178), .18) !important;
+  border-radius: 14px !important;
+  background: rgba(var(--page-accent-rgb, 37,94,178), .075) !important;
+  color: var(--page-accent, var(--polish-accent)) !important;
+  font-size: 1.08rem !important;
+}
+
+.page-link-card__icon i {
+  position: static !important;
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  color: inherit !important;
+  font-size: 1.08rem !important;
+  line-height: 1 !important;
+}
+
+.page-link-card__arrow {
+  grid-column: 3 !important;
+  grid-row: 1 / span 2 !important;
+  align-self: center !important;
+  justify-self: end !important;
+  color: var(--page-accent, var(--polish-accent)) !important;
+  font-size: 1.18rem !important;
+  line-height: 1 !important;
+  transition: transform .18s ease;
+}
+
+.page-link-card:hover .page-link-card__arrow {
+  transform: translateX(4px);
+}
+
+/* Make the faint library-icon field richer without competing with content. */
+.section-library-icons {
+  gap: .78rem !important;
+  opacity: .105 !important;
+  font-size: .94rem !important;
+  max-width: 230px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.section-library-icons i:nth-child(2n) { transform: translateY(7px); }
+.section-library-icons i:nth-child(3n) { transform: translateY(-4px); }
+.section-library-icons i:nth-child(5n) { transform: translateX(-3px); }
+
+.library-icon-motif {
+  gap: 1rem !important;
+  opacity: .085 !important;
+}
+
+/* Course affiliation correction: keep organization line visually consistent. */
+.research-page--teaching .teaching-card__org {
+  min-height: 2.6em;
+}
+
+@media (max-width: 760px) {
+  .section-library-icons {
+    opacity: .07 !important;
+    max-width: 170px;
+  }
+}
