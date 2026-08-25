@@ -1,9 +1,13 @@
 <article class="publication-entry publication-entry--card">
-  <figure class="publication-entry__media">
-    {% if include.pub.image %}
-    <img src="{{ base_path }}{{ include.pub.image }}" alt="Visual summary for {{ include.pub.title }}" loading="lazy">
-    {% endif %}
-    {% if include.pub.image_note %}<figcaption>{{ include.pub.image_note }}</figcaption>{% endif %}
+  <figure class="publication-entry__media{% if include.pub.image_secondary %} publication-entry__media--pair{% endif %}">
+    <div class="publication-entry__media-grid">
+      {% if include.pub.image %}
+      <img class="publication-entry__figure" src="{{ base_path }}{{ include.pub.image }}" alt="Figure from {{ include.pub.title }}" loading="lazy">
+      {% endif %}
+      {% if include.pub.image_secondary %}
+      <img class="publication-entry__figure" src="{{ base_path }}{{ include.pub.image_secondary }}" alt="Additional figure from {{ include.pub.title }}" loading="lazy">
+      {% endif %}
+    </div>
   </figure>
 
   <div class="publication-entry__body">
@@ -17,13 +21,8 @@
       <a href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer">{{ include.pub.title }}</a>
     </h3>
 
-    {% if include.pub.authors_html %}
-    <p class="publication-entry__authors">{{ include.pub.authors_html }}</p>
-    {% endif %}
-    {% if include.pub.author_note %}
-    <p class="publication-entry__author-note">{{ include.pub.author_note }}</p>
-    {% endif %}
-
+    {% if include.pub.authors_html %}<p class="publication-entry__authors">{{ include.pub.authors_html }}</p>{% endif %}
+    {% if include.pub.author_note %}<p class="publication-entry__author-note">{{ include.pub.author_note }}</p>{% endif %}
     <p class="publication-entry__venue">{{ include.pub.venue }}</p>
 
     {% if include.pub.summary %}
@@ -34,14 +33,8 @@
     {% endif %}
 
     <div class="publication-entry__actions publication-entry__actions--multi">
-      <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ include.pub.link_label | default: 'paper' }} for {{ include.pub.title }}">
-        {{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span>
-      </a>
-      {% if include.pub.source_url %}
-      <a class="text-link text-link--source" href="{{ include.pub.source_url }}" target="_blank" rel="noopener noreferrer">
-        {{ include.pub.source_label | default: "Publication record" }} <span aria-hidden="true">↗</span>
-      </a>
-      {% endif %}
+      <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer">{{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span></a>
+      {% if include.pub.source_url %}<a class="text-link text-link--source" href="{{ include.pub.source_url }}" target="_blank" rel="noopener noreferrer">{{ include.pub.source_label | default: "Publication record" }} <span aria-hidden="true">↗</span></a>{% endif %}
     </div>
   </div>
 </article>

@@ -7,11 +7,11 @@ description: "Publications by Houji Du in structured machine learning, tensor me
 
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
   <header class="academic-page-hero">
-    <p class="section-kicker">Publications</p>
+    <p class="section-kicker"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</p>
     <h1>Published work.</h1>
     <div class="academic-page-hero__grid">
-      <p class="academic-page-hero__lead">My published work develops structured representations for high-order and scientific data, with an emphasis on what the representation learns—not only the downstream score.</p>
-      <p>The entries foreground the conceptual result behind each method. Publisher and bibliographic records are linked where available; the ICME 2026 entry links to the conference rather than serving a local manuscript PDF.</p>
+      <p class="academic-page-hero__lead">My published work develops structured representations for high-order and scientific data, emphasizing representation design, structural priors, stability, and downstream behavior.</p>
+      <p>The entries foreground the conceptual result behind each method and link directly to publisher, conference, or bibliographic records.</p>
     </div>
     <div class="record-links" aria-label="Public research records">
       {% for item in site.data.home.public_records %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
@@ -25,7 +25,7 @@ description: "Publications by Houji Du in structured machine learning, tensor me
   </section>
 
   <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span>Research</span><strong>How the papers fit into a broader agenda</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span><span>Research</span><strong>How the papers fit into a broader agenda</strong><i>→</i></a>
     <a class="page-link-card" href="{{ base_path }}/experience/"><span>Experience</span><strong>Where the research developed</strong><i>→</i></a>
   </nav>
 </main>

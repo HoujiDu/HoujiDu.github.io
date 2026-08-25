@@ -7,11 +7,11 @@ description: "Selected competition awards, technical programs, and academic dist
 
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
   <header class="academic-page-hero">
-    <p class="section-kicker">Honors & programs</p>
+    <p class="section-kicker"><i class="fas fa-award" aria-hidden="true"></i> Honors & programs</p>
     <h1>Technical work under real constraints.</h1>
     <div class="academic-page-hero__grid">
-      <p class="academic-page-hero__lead">The competition results I value most are not isolated medals. They are evidence that I can carry a technical idea through sensing, modeling, implementation, debugging, and system-level evaluation.</p>
-      <p>The two projects below test very different capabilities—multimodal AI and autonomous robotics—but both required the model to survive outside a clean offline experiment.</p>
+      <p class="academic-page-hero__lead">My competition achievements demonstrate end-to-end technical execution across sensing, modeling, implementation, debugging, and system-level evaluation.</p>
+      <p>Featured competition work spans multimodal AI and autonomous robotics, combining representation learning with deployment-oriented engineering under real constraints.</p>
     </div>
   </header>
 
@@ -62,8 +62,8 @@ description: "Selected competition awards, technical programs, and academic dist
   </section>
 
   <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span>Research</span><strong>Research agenda</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/experience/"><span>Experience</span><strong>Research trajectory</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/cv/"><span>CV</span><strong>Full compact record</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span><span>Research</span><strong>Research agenda</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/experience/"><span>Experience</span><strong>Research focus across roles</strong><i>→</i></a>
+    <a class="page-link-card" href="{{ base_path }}/cv/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span><span>CV</span><strong>Full compact record</strong><i>→</i></a>
   </nav>
 </main>

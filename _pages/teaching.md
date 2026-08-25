@@ -7,7 +7,7 @@ description: "Teaching and academic mentorship by Houji Du in artificial intelli
 
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
   <header class="academic-page-hero">
-    <p class="section-kicker">Teaching & mentorship</p>
+    <p class="section-kicker"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching & mentorship</p>
     <h1>Turning methods into technical practice.</h1>
     <div class="academic-page-hero__grid">
       <p class="academic-page-hero__lead">My teaching work ranges from machine-learning laboratories to team engineering projects and mathematical problem solving.</p>
@@ -18,6 +18,7 @@ description: "Teaching and academic mentorship by Houji Du in artificial intelli
   <section class="teaching-page-grid">
     {% for item in site.data.home.teaching %}
     <article class="teaching-card teaching-card--large">
+      <span class="teaching-card__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></span>
       <div class="teaching-card__meta"><span>{{ item.period }}</span><span class="status-chip">{{ item.tag }}</span></div>
       <h2>{{ item.role }}</h2>
       <p class="teaching-card__org">{{ item.organization }}</p>

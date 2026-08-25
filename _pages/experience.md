@@ -4,40 +4,9 @@ title: "Research Experience"
 permalink: /experience/
 description: "Research experience of Houji Du across structured machine learning, scientific ML, tensor representations, and temporal recommendation."
 ---
-
 <main class="research-page research-page--wide research-page--decorated" id="main" role="main">
-  <header class="academic-page-hero">
-    <p class="section-kicker">Research experience</p>
-    <h1>A research line built across representations.</h1>
-    <div class="academic-page-hero__grid">
-      <p class="academic-page-hero__lead">My research experience has moved from constrained tensor factorization, to continuous representations for irregular data, to temporal recommendation and prescription-transition modeling.</p>
-      <p>I present these roles as a trajectory rather than a list of affiliations: each one changed the way I think about what a representation should preserve.</p>
-    </div>
-  </header>
-
-  <section class="experience-matrix">
-    {% for item in site.data.home.experience %}
-    <article class="experience-entry">
-      <div class="experience-entry__side"><span>{{ item.period }}</span><em>{{ item.emphasis }}</em></div>
-      <div class="experience-entry__main">
-        <p class="section-kicker">{{ item.organization }}</p>
-        <h2>{{ item.role }}</h2>
-        <p class="experience-entry__location">{{ item.location }}</p>
-        <p>{{ item.text }}</p>
-      </div>
-    </article>
-    {% endfor %}
-  </section>
-
-  <section class="research-page__section page-callout">
-    <p class="section-kicker">What connects the roles</p>
-    <h2>Representation before prediction.</h2>
-    <p>Across these projects, I repeatedly found that the hardest question is often not the final classifier or decoder. It is how the state, signal, cohort, or coordinate domain should be represented before prediction begins.</p>
-  </section>
-
-  <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span>Research</span><strong>The ideas behind the projects</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/publications/"><span>Publications</span><strong>Published results</strong><i>→</i></a>
-    <a class="page-link-card" href="{{ base_path }}/teaching/"><span>Teaching</span><strong>Academic mentorship and instruction</strong><i>→</i></a>
-  </nav>
+  <header class="academic-page-hero"><p class="section-kicker"><i class="fas fa-flask" aria-hidden="true"></i> Research experience</p><h1>Research focus across roles.</h1><div class="academic-page-hero__grid"><p class="academic-page-hero__lead">My research roles span structured representation learning, scientific ML, tensor methods, and temporal recommendation across multiple technical settings.</p><p>Across these roles, I work on how high-dimensional, irregular, multimodal, and longitudinal data should be represented before prediction or decision making.</p></div></header>
+  <section class="experience-card-grid">{% for item in site.data.home.experience %}<article class="experience-focus-card"><span class="experience-focus-card__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></span><div class="experience-focus-card__meta"><span>{{ item.period }}</span><em>{{ item.emphasis }}</em></div><p class="section-kicker">{{ item.organization }}</p><h2>{{ item.role }}</h2><p class="experience-focus-card__location">{{ item.location }}</p><p>{{ item.text }}</p></article>{% endfor %}</section>
+  <section class="research-page__section page-callout"><p class="section-kicker"><i class="fas fa-project-diagram" aria-hidden="true"></i> Technical focus</p><h2>Representation before prediction.</h2><p>Across my research work, I repeatedly return to how a state, signal, cohort, or coordinate domain should be represented so that downstream learning inherits useful structure instead of discovering every dependency from scratch.</p></section>
+  <nav class="page-link-grid" aria-label="Related pages"><a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span><span>Research</span><strong>Research agenda</strong><i>→</i></a><a class="page-link-card" href="{{ base_path }}/publications/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span><span>Publications</span><strong>Published results</strong><i>→</i></a><a class="page-link-card" href="{{ base_path }}/teaching/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></span><span>Teaching</span><strong>Academic mentorship and instruction</strong><i>→</i></a></nav>
 </main>

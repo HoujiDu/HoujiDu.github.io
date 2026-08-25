@@ -521,51 +521,6 @@ html[data-theme="dark"] .award-story__icon {
   }
 }
 
-/* Icon-led navigation on all secondary page cards. Uses bundled Font Awesome 6. */
-.page-link-card {
-  padding-left: 4.8rem !important;
-}
-
-.page-link-card::before {
-  display: grid !important;
-  content: "\f35a" !important;
-  position: absolute;
-  left: 1.25rem;
-  top: 1.25rem;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid rgba(37,94,178,.16);
-  border-radius: 13px;
-  background: var(--polish-accent-soft);
-  color: var(--polish-accent);
-  font-family: "Font Awesome 6 Free";
-  font-size: 1rem;
-  font-style: normal;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.page-link-card[href*="/research/"]::before { content: "\f542" !important; }
-.page-link-card[href*="/publications/"]::before { content: "\f518" !important; }
-.page-link-card[href*="/experience/"]::before { content: "\f4d7" !important; }
-.page-link-card[href*="/teaching/"]::before { content: "\f51c" !important; }
-.page-link-card[href*="/honors/"]::before { content: "\f091" !important; }
-.page-link-card[href*="/cv/"]::before { content: "\f15c" !important; }
-
-@media (max-width: 520px) {
-  .page-link-card {
-    padding-left: 4.45rem !important;
-  }
-
-  .page-link-card::before {
-    left: 1rem;
-    width: 38px;
-    height: 38px;
-  }
-}
-
-
 /* V13 refinement -------------------------------------------------------- */
 :root {
   --polish-paper: #fbfcfe;
@@ -577,8 +532,8 @@ html[data-theme="dark"] .award-story__icon {
   background-image:
     radial-gradient(circle at 82% 7%, rgba(37, 94, 178, 0.075), transparent 20%),
     radial-gradient(circle at 12% 42%, rgba(188, 154, 76, 0.05), transparent 17%),
-    url('/images/visuals/pattern-topography.svg'),
-    url('/images/visuals/pattern-constellation.svg');
+    var(--hp-connections),
+    var(--hp-connections);
   background-size: auto, auto, 1200px auto, 500px auto;
   background-position: right -180px top 24px, left -60px center, right -140px top 58px, left 7% top 108px;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
@@ -628,7 +583,7 @@ html[data-theme="dark"] .award-story__icon {
   right: 0;
   width: min(34vw, 360px);
   height: 120px;
-  background-image: url('/images/visuals/pattern-topography.svg');
+  background-image: var(--hp-connections);
 }
 
 .home-module-nav::before {
@@ -636,7 +591,7 @@ html[data-theme="dark"] .award-story__icon {
   left: 2rem;
   width: min(28vw, 260px);
   height: 84px;
-  background-image: url('/images/visuals/pattern-constellation.svg');
+  background-image: var(--hp-connections);
   opacity: .24;
 }
 
@@ -646,7 +601,7 @@ html[data-theme="dark"] .award-story__icon {
   right: 1.4rem;
   width: min(32vw, 280px);
   height: 92px;
-  background-image: url('/images/visuals/pattern-topography.svg');
+  background-image: var(--hp-connections);
 }
 
 .home-section:nth-of-type(2)::before,
@@ -655,7 +610,7 @@ html[data-theme="dark"] .award-story__icon {
   left: 1rem;
   width: min(26vw, 220px);
   height: 88px;
-  background-image: url('/images/visuals/pattern-constellation.svg');
+  background-image: var(--hp-connections);
   opacity: .32;
 }
 
@@ -665,7 +620,7 @@ html[data-theme="dark"] .award-story__icon {
   right: 1rem;
   width: min(26vw, 220px);
   height: 78px;
-  background-image: url('/images/visuals/pattern-topography.svg');
+  background-image: var(--hp-connections);
   opacity: .28;
 }
 
@@ -742,4 +697,454 @@ html[data-theme="dark"] .award-story__icon {
   .research-page__section::before {
     opacity: .22;
   }
+}
+
+/* ==========================================================================
+   V14 — symmetric academic layout + natural publication media
+   ========================================================================== */
+
+:root {
+  --v14-gap: clamp(1.2rem, 2vw, 1.7rem);
+  --v14-section-y: clamp(4.5rem, 7vw, 6.2rem);
+  --v14-card-radius: 20px;
+}
+
+/* Keep every major section on the same visual rhythm. */
+.home-section,
+.research-page__section {
+  padding-top: var(--v14-section-y) !important;
+  padding-bottom: var(--v14-section-y) !important;
+}
+
+.section-margin-mark {
+  display: none !important;
+}
+
+.section-heading,
+.section-heading--split {
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: clamp(2rem, 5vw, 4.5rem) !important;
+  margin-bottom: clamp(2.2rem, 4vw, 3.2rem) !important;
+}
+
+.section-heading > div,
+.section-heading--split > div,
+.section-heading__action {
+  min-width: 0;
+}
+
+.section-heading__action {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: 100%;
+}
+
+.section-kicker i {
+  width: 1.15rem;
+  margin-right: .42rem;
+  color: var(--polish-accent);
+  text-align: center;
+}
+
+/* One consistent background position across sections; no alternating left/right. */
+.home-section::before,
+.research-page__section::before {
+  top: 1rem !important;
+  right: 1rem !important;
+  left: auto !important;
+  width: min(24vw, 220px) !important;
+  height: 82px !important;
+  opacity: .24 !important;
+  background-image: var(--hp-connections) !important;
+  background-position: right top !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+}
+
+.home-section:nth-of-type(n)::before,
+.research-page__section:nth-of-type(n)::before {
+  background-image: var(--hp-connections) !important;
+}
+
+/* Hero and top navigation stay dense and symmetric. */
+.home-hero {
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, .62fr) !important;
+  max-width: 1180px !important;
+}
+
+.home-module-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  margin-bottom: 4.2rem !important;
+}
+
+.home-module-card {
+  min-height: 102px !important;
+  grid-template-columns: 46px minmax(0,1fr) 18px !important;
+}
+
+.home-module-card:last-child {
+  grid-template-columns: 46px minmax(0,1fr) !important;
+}
+
+.home-module-card:last-child .home-module-card__arrow {
+  display: none !important;
+}
+
+/* About: true 50/50 composition, no extra nested offset. */
+.home-about {
+  display: block !important;
+}
+
+.home-about .section-heading {
+  margin-bottom: 0 !important;
+}
+
+.home-about__copy {
+  padding-top: 0 !important;
+}
+
+/* Research cards: equal widths, no symbolic pseudo-art. */
+.research-theme-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  border: 0 !important;
+}
+
+.research-theme {
+  min-height: 310px !important;
+  padding: 1.4rem !important;
+  border: 1px solid var(--polish-line) !important;
+  border-radius: var(--v14-card-radius) !important;
+  background: var(--polish-surface) !important;
+  box-shadow: 0 8px 26px rgba(26,44,72,.045) !important;
+}
+
+.research-theme + .research-theme {
+  padding-left: 1.4rem !important;
+  border-left: 1px solid var(--polish-line) !important;
+}
+
+.research-theme__icon,
+.experience-preview-card__icon,
+.experience-focus-card__icon,
+.teaching-card__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 1.1rem;
+  border: 1px solid rgba(37,94,178,.16);
+  border-radius: 13px;
+  background: var(--polish-accent-soft);
+  color: var(--polish-accent);
+  font-size: 1rem;
+}
+
+.research-theme__number {
+  margin-bottom: 1.2rem !important;
+}
+
+.research-visual-band {
+  grid-template-columns: 88px minmax(0,1fr) !important;
+  gap: 1.5rem !important;
+  margin-top: 1.2rem !important;
+}
+
+/* Publications: no fixed aspect ratio, no pre-rendered white canvas behavior. */
+.publication-list--cards {
+  gap: 1.25rem !important;
+}
+
+.publication-entry--card {
+  display: grid !important;
+  grid-template-columns: minmax(360px, .92fr) minmax(0, 1.08fr) !important;
+  align-items: center !important;
+  gap: clamp(1.4rem, 3vw, 2.2rem) !important;
+  padding: 1.15rem !important;
+  border-radius: 22px !important;
+}
+
+.publication-entry__media {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.publication-entry__media-grid {
+  display: grid !important;
+  width: 100% !important;
+  gap: .75rem !important;
+  align-items: center !important;
+}
+
+.publication-entry__media--pair .publication-entry__media-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.publication-entry__figure {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid var(--polish-line) !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.publication-entry__media--pair .publication-entry__figure:nth-child(2) {
+  width: 88% !important;
+  justify-self: center !important;
+}
+
+.publication-entry__media figcaption {
+  display: none !important;
+}
+
+.publication-entry__body {
+  padding: .15rem .2rem !important;
+}
+
+/* Current research roles: equal cards instead of a pseudo-timeline. */
+.experience-preview-grid,
+.experience-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+}
+
+.experience-preview-card,
+.experience-focus-card {
+  min-width: 0;
+  padding: 1.4rem !important;
+  border: 1px solid var(--polish-line) !important;
+  border-radius: var(--v14-card-radius) !important;
+  background: var(--polish-surface) !important;
+  box-shadow: 0 8px 26px rgba(26,44,72,.045) !important;
+}
+
+.experience-preview-card__meta,
+.experience-focus-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .7rem;
+  align-items: center;
+  margin-bottom: .85rem;
+  color: var(--polish-muted);
+  font-size: .72rem;
+}
+
+.experience-preview-card__meta em,
+.experience-focus-card__meta em {
+  font-style: normal;
+  color: var(--polish-accent);
+  font-weight: 650;
+}
+
+.experience-preview-card h3,
+.experience-focus-card h2 {
+  margin: 0 0 .45rem !important;
+  color: var(--polish-ink) !important;
+  line-height: 1.28 !important;
+  letter-spacing: -.025em !important;
+}
+
+.experience-preview-card h3 {
+  font-size: 1.08rem !important;
+}
+
+.experience-focus-card h2 {
+  font-size: 1.28rem !important;
+}
+
+.experience-preview-card__role,
+.experience-focus-card__location {
+  margin: 0 0 .8rem !important;
+  color: var(--polish-accent) !important;
+  font-size: .82rem !important;
+  font-weight: 650 !important;
+}
+
+.experience-preview-card > p:last-child,
+.experience-focus-card > p:last-child {
+  margin-bottom: 0 !important;
+  color: var(--polish-muted) !important;
+  line-height: 1.68 !important;
+  font-size: .9rem !important;
+}
+
+/* Equal card systems throughout. */
+.award-grid--home,
+.credential-grid,
+.teaching-page-grid {
+  display: grid !important;
+  gap: 1rem !important;
+}
+
+.award-grid--home,
+.credential-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+}
+
+.teaching-page-grid {
+  grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+}
+
+.award-card,
+.credential-card,
+.teaching-card--large {
+  height: 100% !important;
+}
+
+.home-dual {
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: clamp(3rem, 6vw, 5.5rem) !important;
+}
+
+/* Related navigation should read as balanced cards, not loose link text. */
+.page-link-grid {
+  gap: 1rem !important;
+}
+
+.page-link-card {
+  min-height: 112px !important;
+  padding: 1.15rem 3rem 1.15rem 1.25rem !important;
+}
+
+/* Maintain icon density without bespoke graphics. */
+.home-button i,
+.record-links i,
+.source-links i {
+  margin-right: .35rem;
+}
+
+@media (max-width: 1040px) {
+  .publication-entry--card {
+    grid-template-columns: minmax(300px, .9fr) minmax(0,1.1fr) !important;
+  }
+
+  .experience-preview-grid,
+  .experience-card-grid,
+  .teaching-page-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-heading,
+  .section-heading--split,
+  .home-dual {
+    grid-template-columns: 1fr !important;
+    gap: 1.4rem !important;
+  }
+
+  .research-theme-grid,
+  .experience-preview-grid,
+  .experience-card-grid,
+  .award-grid--home,
+  .credential-grid,
+  .teaching-page-grid,
+  .home-module-nav {
+    grid-template-columns: 1fr !important;
+  }
+
+  .publication-entry--card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .publication-entry__media--pair .publication-entry__figure:nth-child(2) {
+    width: 100% !important;
+  }
+
+  .research-theme {
+    min-height: auto !important;
+  }
+}
+
+/* V14 source hygiene: all visible decorative patterning comes from the
+   Hero Patterns connection pattern embedded above, not bespoke SVG art. */
+.research-home::before,
+.research-page::before {
+  background-image:
+    radial-gradient(circle at 82% 7%, rgba(37, 94, 178, 0.075), transparent 20%),
+    radial-gradient(circle at 12% 42%, rgba(188, 154, 76, 0.05), transparent 17%),
+    var(--hp-connections) !important;
+  background-size: auto, auto, 76px 76px !important;
+  background-position: center, center, 0 0 !important;
+  background-repeat: no-repeat, no-repeat, repeat !important;
+}
+
+.home-section::before,
+.research-page__section::before,
+.academic-page-hero::before,
+.home-module-nav::before {
+  background-image: var(--hp-connections) !important;
+  background-size: 72px 72px !important;
+  background-repeat: repeat !important;
+  border-radius: 18px;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,.65), transparent);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.65), transparent);
+}
+
+/* V14 icon hygiene: actual Font Awesome elements replace legacy Unicode
+   pseudo-icons, avoiding version-dependent glyph rendering. */
+.page-link-card::before {
+  content: none !important;
+  display: none !important;
+}
+
+.page-link-card {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr) 18px !important;
+  column-gap: .9rem !important;
+  align-items: center !important;
+  padding: 1.05rem 1rem !important;
+}
+
+.page-link-card__icon {
+  grid-row: 1 / span 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(37,94,178,.16);
+  border-radius: 13px;
+  background: var(--polish-accent-soft);
+  color: var(--polish-accent);
+  font-size: 1rem;
+}
+
+.page-link-card > span:not(.page-link-card__icon),
+.page-link-card > strong {
+  grid-column: 2;
+}
+
+.page-link-card > i {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+}
+
+/* Plain section headings stay full-width; only explicitly split headings use two columns. */
+.section-heading:not(.section-heading--split) {
+  display: block !important;
+}
+
+.publication-entry__media--pair .publication-entry__figure:nth-child(2) {
+  width: 100% !important;
 }
