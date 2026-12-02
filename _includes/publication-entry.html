@@ -11,8 +11,7 @@
     <p class="paper-authors">{{ paper.authors_html }}{% if paper.author_note %}<small>{{ paper.author_note }}</small>{% endif %}</p>
     <footer class="paper-actions">
       <button type="button" data-plate="0" hidden>View figures <span aria-hidden="true">↗</span></button>
-      {% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.link_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
-      {% if paper.source_url %}<a href="{{ paper.source_url | escape }}">{{ paper.source_label | replace: "Coauthor publication list", "Coauthor index" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.link_label | default: "Paper" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
     </footer>
     {% if paper.figures %}
     <div class="paper-methods" role="group" aria-label="Original figures">

@@ -11,11 +11,6 @@ description: "Publications by Houji Du in structured machine learning, tensor me
     <p>Research in structured representation learning, scientific ML, and temporal modeling.</p>
     <nav class="profile-actions" aria-label="Related research">
       <a href="{{ '/research/' | relative_url }}">Research &amp; projects <span aria-hidden="true">→</span></a>
-      {% for item in site.data.home.public_records %}
-      {% if item.label == "Researchr publication index" %}
-      <a href="{{ item.url | escape }}">{{ item.label | escape }} <span aria-hidden="true">↗</span></a>
-      {% endif %}
-      {% endfor %}
     </nav>
   </header>
 

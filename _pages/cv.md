@@ -43,8 +43,7 @@ redirect_from:
       {% if pub.author_note %}<p>{{ pub.author_note }}</p>{% endif %}
       <p>
         <em>{{ pub.venue | escape }}</em>, {{ pub.year }}
-        {% if pub.url %} · <a href="{{ pub.url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.link_label | default: "Record" | escape }} ↗</a>{% endif %}
-        {% if pub.source_url %} · <a href="{{ pub.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.source_label | escape }} ↗</a>{% endif %}
+        {% if pub.url %} · <a href="{{ pub.url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.link_label | default: "Paper" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
       </p>
     </div>
     {% endfor %}

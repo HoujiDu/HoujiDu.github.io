@@ -95,10 +95,6 @@ selected_publications:
   venue: International Conference on Signal Processing Systems (ICSPS)
   venue_short: ICSPS 2026
   note: Conference Paper
-  url: https://www.icsps.org/2026.html
-  link_label: Conference
-  source_url: https://yipengliu.github.io/#publications
-  source_label: Coauthor publication list
   summary: Uses band-metric EEG tensor decomposition to distinguish multiple imagined speech classes.
   id: eeg
   short_title: Band-metric EEG
@@ -113,8 +109,6 @@ selected_publications:
   venue: IEEE International Conference on Multimedia and Expo (ICME)
   venue_short: ICME 2026
   note: Conference Paper
-  url: https://2026.ieeeicme.org/
-  link_label: ICME 2026
   highlight: Finding
   summary: A compact representative subset can preserve the dominant structural subspace of a high-dimensional cohort. The
     work reframes sample reduction as a structural choice when additional heterogeneous observations can destabilize non-convex
@@ -137,9 +131,7 @@ selected_publications:
   venue_short: ICME 2025
   note: Conference Paper
   url: https://doi.org/10.1109/ICME59968.2025.11210044
-  link_label: IEEE / DOI
-  source_url: https://dblp.org/rec/conf/icmcs/HeDZLZ25
-  source_label: DBLP
+  link_label: IEEE
   highlight: Finding
   summary: ICTD progressively imposes orthogonality and non-negativity on Tucker factors for structural diffusion imaging and uses entanglement entropy to evaluate the extracted features.
   id: diffusion
@@ -162,9 +154,7 @@ selected_publications:
   venue_short: MMSP 2025
   note: Conference Paper
   url: https://doi.org/10.1109/MMSP64401.2025.11324423
-  link_label: IEEE / DOI
-  source_url: https://dblp.org/rec/conf/mmsp/HeDTLZ25
-  source_label: DBLP
+  link_label: IEEE
   highlight: Finding
   summary: Rigid orthogonality can hide useful structure. Relaxing constraint strength independently across modes gives the
     representation room to adapt while retaining an interpretable multilinear prior.
@@ -340,13 +330,6 @@ foundations:
   value: Matrix Theory · A
 - label: Core technical thread
   value: Low-rank modeling · optimization · representation learning
-public_records:
-- label: LinkedIn
-  url: https://www.linkedin.com/in/houji-du
-- label: Researchr publication index
-  url: https://researchr.org/alias/houji-du
-- label: GitHub
-  url: https://github.com/HoujiDu
 skills:
 - group: Programming
   items: Python · MATLAB · C++ · C · Java · JavaScript (basic)
