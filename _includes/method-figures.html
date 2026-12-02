@@ -1,0 +1,20 @@
+<section class="profile-section methods" aria-labelledby="methods-heading">
+  <header class="profile-section__heading">
+    <h2 id="methods-heading">Inside the papers</h2>
+    <div class="rail-controls" hidden>
+      <button type="button" data-shift="-1" aria-label="Scroll to previous figures">←</button>
+      <button type="button" data-shift="1" aria-label="Scroll to next figures">→</button>
+    </div>
+  </header>
+  <div class="method-rail" tabindex="0" role="region" aria-label="Original paper figures">
+    {% assign papers = site.data.home.selected_publications %}
+    {% for pass in (0..1) %}{% for paper in papers %}{% for fig in paper.figures %}
+    {% if pass == 0 %}{% unless forloop.first %}{% continue %}{% endunless %}{% elsif forloop.first %}{% continue %}{% endif %}
+    <a class="method-tile" data-paper="{{ paper.id }}" data-plate="{{ forloop.index }}" href="{{ fig.image | relative_url }}" aria-label="View {{ paper.short_title | escape }}, {{ fig.label | escape }}">
+      <span class="method-frame"><img src="{{ fig.image | relative_url }}" loading="lazy" alt="{{ fig.caption | escape }}"></span>
+      <span class="method-meta">{{ paper.venue_short | escape }} · {{ paper.short_title | escape }}</span>
+      <strong>{{ fig.label | escape }} <span aria-hidden="true">↗</span></strong>
+    </a>
+    {% endfor %}{% endfor %}{% endfor %}
+  </div>
+</section>

@@ -55,24 +55,40 @@ selected_publications:
   venue: AAAI Conference on Artificial Intelligence
   venue_short: AAAI 2027
   note: Accepted
-  image: /images/visuals/pub-aaai2027-edit-med.webp
-  image_alt: Original EDIT-Med cartoon showing treatment history, cohort memory, and keep, remove, or add decisions
-  image_secondary: /images/visuals/pub-aaai2027-edit-med-concept.webp
-  image_secondary_alt: Concept illustration of changes across successive prescriptions
-  image_secondary_label: Concept illustration
   summary: Models longitudinal medication recommendation as edits to a patient’s previous prescription.
+  id: edit
+  short_title: EDIT-Med
+  topic: Medical AI
+  cover: /images/visuals/plate-edit.webp
+  cover_caption: Previous prescription → next regimen
+  cover_alt: Two successive prescriptions show which medications are retained, removed, or added.
+  figures:
+    - image: /images/visuals/pub-aaai2027-edit-med.webp
+      label: Clinical example
+      caption: The EDIT-Med cartoon follows a patient’s prior regimen, individual context, and cohort memory to illustrate keep, remove, and add decisions.
+    - image: /images/visuals/edit-method.webp
+      label: Model architecture
+      caption: EDIT-Med scores candidate edits using patient evidence and cohort transitions, then selects the next regimen.
 - year: '2027'
   title: 'Trade Item- and Sequence-level Interactions: Adaptive Compression with Memory-guided Cross-attention for Group-level Ultra-sequence CTR Prediction'
   authors_html: Qidong Liu, Gengnan Wang, Zhichen Liu, Yejing Wang, <strong>Houji Du</strong>, Tao Qin, Chen Li
   venue: AAAI Conference on Artificial Intelligence
   venue_short: AAAI 2027
   note: Accepted
-  image: /images/visuals/pub-aaai2027-acm.webp
-  image_alt: Original ACM diagram comparing item-, sequence-, and group-level interaction
-  image_secondary: /images/visuals/pub-aaai2027-acm-concept.webp
-  image_secondary_alt: Concept illustration of sequence tokens compressed into groups with memory-guided interactions
-  image_secondary_label: Concept illustration
   summary: Uses adaptive compression and memory-guided cross-attention to model long user histories for click-through rate prediction.
+  id: ctr
+  short_title: ACM
+  topic: Sequence modeling
+  cover: /images/visuals/plate-ctr.webp
+  cover_caption: Click history → interest groups
+  cover_alt: Individual events in a long behavior sequence are compressed into interest groups that interact with a memory token.
+  figures:
+    - image: /images/visuals/acm-method.webp
+      label: Model architecture
+      caption: ACM groups neighboring behaviors, compresses complementary interests, and applies memory-guided target interaction.
+    - image: /images/visuals/pub-aaai2027-acm.webp
+      label: Interaction scales
+      caption: The paper compares item-level, sequence-level, and group-level interactions in click-through rate prediction.
 - year: '2026'
   title: Multi-Class Imagined Speech Decoding by Band-Metric EEG Tensor Decomposition
   authors_html: Fei He, <strong>Houji Du</strong>, Da Shen, Qun Wan, Chao Zhang, Yipeng Liu
@@ -83,22 +99,36 @@ selected_publications:
   link_label: Conference
   source_url: https://yipengliu.github.io/#publications
   source_label: Coauthor publication list
-  image: /images/visuals/pub-icsps2026-eeg-concept.webp
-  image_alt: Concept illustration of EEG waveforms organized into tensor slices
   summary: Uses band-metric EEG tensor decomposition to distinguish multiple imagined speech classes.
+  id: eeg
+  short_title: Band-metric EEG
+  topic: Neural signals
+  cover: /images/visuals/plate-eeg.webp
+  cover_caption: EEG bands → imagined speech classes
+  cover_alt: Electrode recordings and frequency bands represent the inputs to imagined speech decoding.
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
-  authors_html: <strong>Houji Du</strong>, Fei He, Bo Liu, Ce Zhu, Yipeng Liu*
+  authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*
+  author_note: '&dagger; Equal contribution'
   venue: IEEE International Conference on Multimedia and Expo (ICME)
   venue_short: ICME 2026
   note: Conference Paper
   url: https://2026.ieeeicme.org/
   link_label: ICME 2026
-  image: /images/visuals/pub-icme2026-mrs-tsl.png
   highlight: Finding
   summary: A compact representative subset can preserve the dominant structural subspace of a high-dimensional cohort. The
     work reframes sample reduction as a structural choice when additional heterogeneous observations can destabilize non-convex
     factorization.
+  id: subset
+  short_title: MRS-TSL
+  topic: Neuroimaging
+  cover: /images/visuals/plate-subset.webp
+  cover_caption: Brain cohort → representative subset
+  cover_alt: Highlighted brain scans are selected from a cohort to represent its shared structure.
+  figures:
+    - image: /images/visuals/pub-icme2026-mrs-tsl.png
+      label: Subset selection
+      caption: The paper’s overview connects cohort slices, representative subset selection, tensor subspace learning, and downstream evaluation.
 - year: '2025'
   title: Incrementally Constrained Tucker Decomposition for Feature Extraction of Structural Diffusion Tensor Imaging Data
   authors_html: Fei He&dagger;, <strong>Houji Du</strong>&dagger;, Fan Zhang, Yipeng Liu, Ce Zhu
@@ -110,10 +140,18 @@ selected_publications:
   link_label: IEEE / DOI
   source_url: https://dblp.org/rec/conf/icmcs/HeDZLZ25
   source_label: DBLP
-  image: /images/visuals/pub-icme2025-ictd.png
   highlight: Finding
-  summary: Structural constraints need not be imposed all at once. Introducing them progressively can guide Tucker decomposition
-    toward representations that are better aligned with the intended geometry of the data.
+  summary: ICTD progressively imposes orthogonality and non-negativity on Tucker factors for structural diffusion imaging and uses entanglement entropy to evaluate the extracted features.
+  id: diffusion
+  short_title: Incremental Tucker
+  topic: Diffusion imaging
+  cover: /images/visuals/plate-diffusion.webp
+  cover_caption: Feature spectrum → entanglement entropy
+  cover_alt: An illustrative Schmidt spectrum and entropy curve show how more evenly distributed weights increase the entanglement entropy across a partition.
+  figures:
+    - image: /images/visuals/pub-icme2025-ictd.png
+      label: Incremental constraints
+      caption: The diagram shows Tucker factors as constraints are introduced in stages for diffusion tensor imaging.
 - year: '2025'
   title: Flexibly Constrained Tucker Decomposition for High-Order Spectral Analysis
   authors_html: Fei He, <strong>Houji Du</strong>, Nipon Theera-Umpon, Yipeng Liu, Ce Zhu
@@ -124,11 +162,22 @@ selected_publications:
   link_label: IEEE / DOI
   source_url: https://dblp.org/rec/conf/mmsp/HeDTLZ25
   source_label: DBLP
-  image: /images/visuals/pub-mmsp2025-fctd-fig1.png
-  image_secondary: /images/visuals/pub-mmsp2025-fctd-fig2.png
   highlight: Finding
   summary: Rigid orthogonality can hide useful structure. Relaxing constraint strength independently across modes gives the
     representation room to adapt while retaining an interpretable multilinear prior.
+  id: spectral
+  short_title: Flexible Tucker
+  topic: Spectral analysis
+  cover: /images/visuals/plate-spectral.webp
+  cover_caption: Per-mode constraints → basis geometry
+  cover_alt: Three illustrative pairs of basis vectors have independent angles. The off-diagonal Gram entries vanish for an orthogonal pair.
+  figures:
+    - image: /images/visuals/pub-mmsp2025-fctd-fig1.png
+      label: Spectral tensors
+      caption: EEG and speech signals are organized into high-order spectral tensors.
+    - image: /images/visuals/pub-mmsp2025-fctd-fig2.png
+      label: Constrained bases
+      caption: The Tucker representation separates a compressed spectral tensor and basis matrices with constraints.
 experience:
 - period: 2026 — Present
   icon: fa-clock

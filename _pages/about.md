@@ -11,7 +11,7 @@ redirect_from:
 
 <section class="profile-intro" id="about" aria-labelledby="home-title">
   <div class="profile-intro__copy">
-    <p class="profile-affiliation">{{ site.data.home.hero.eyebrow }}</p>
+    <div class="profile-identity"><img class="profile-portrait" src="{{ '/images/myphoto.jpg' | relative_url }}" width="70" height="70" alt="Portrait of Houji Du"><p class="profile-affiliation">{{ site.data.home.hero.eyebrow }}</p></div>
     <h1 id="home-title">{{ site.data.home.hero.title }}</h1>
     <p class="profile-intro__lead">{{ site.data.home.hero.lead }}</p>
     <p class="profile-intro__description">{{ site.data.home.hero.sublead }}</p>
@@ -22,7 +22,19 @@ redirect_from:
       <a href="https://www.linkedin.com/in/houji-du">LinkedIn</a>
     </nav>
   </div>
-  <img class="profile-portrait" src="{{ '/images/myphoto.jpg' | relative_url }}" width="1200" height="1500" alt="Houji Du" fetchpriority="high">
+  <section class="field-board" aria-labelledby="field-title">
+    <div class="study-tabs" role="group" aria-label="Choose a research illustration"><button type="button" data-study="entropy" aria-pressed="true">ICTD</button><button type="button" data-study="modes" aria-pressed="false">FCTD</button></div>
+    <h2 id="field-title">Entanglement entropy</h2>
+    <p class="field-description">ICTD evaluates entanglement in extracted DTI features.</p>
+    <div class="field-interactive" hidden>
+      <canvas role="img" aria-label="Illustrative Schmidt spectrum"></canvas>
+      <div class="field-controls">
+        <div class="spectrum-controls"><label>Spectral spread<input type="range" min="0" max="100" value="36"></label><button type="button" data-field-toggle aria-label="Play spectrum animation">▷</button></div>
+        <div class="mode-controls" hidden><label>Mode 1<input type="range" min="15" max="90" value="32"></label><label>Mode 2<input type="range" min="15" max="90" value="61"></label><label>Mode 3<input type="range" min="15" max="90" value="90"></label></div>
+      </div>
+    </div>
+    <div class="field-footer"><a class="field-paper" data-paper="diffusion" data-plate="0" href="#paper-diffusion">ICTD · ICME 2025 ↘</a><output class="field-readout"></output></div>
+  </section>
 </section>
 
 <section class="profile-section" id="publications" aria-labelledby="publications-heading">
@@ -30,12 +42,10 @@ redirect_from:
     <h2 id="publications-heading">Publications</h2>
     <a href="{{ '/publications/' | relative_url }}">Publication page <span aria-hidden="true">→</span></a>
   </header>
-  <div class="profile-paper-list">
-    {% for pub in site.data.home.selected_publications %}
-    {% include publication-entry.html pub=pub %}
-    {% endfor %}
-  </div>
+  {% include paper-gallery.html %}
 </section>
+
+{% include method-figures.html %}
 
 <section class="profile-section" id="research" aria-labelledby="research-heading">
   <header class="profile-section__heading">
@@ -121,3 +131,4 @@ redirect_from:
 </section>
 
 {% include profile-figure-viewer.html %}
+<script type="module" src="{{ '/assets/js/profile-field.js' | relative_url }}"></script>

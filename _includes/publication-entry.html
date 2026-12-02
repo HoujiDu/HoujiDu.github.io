@@ -1,47 +1,18 @@
 {% assign paper = include.pub %}
-<article class="profile-paper{% if paper.image %} profile-paper--illustrated{% endif %}">
-  <div class="profile-paper__meta">
-    <span class="profile-paper__venue">{{ paper.venue_short | escape }}</span>
+<article class="profile-paper" id="paper-{{ paper.id }}" data-paper="{{ paper.id }}" data-year="{{ paper.year }}">
+  <a class="paper-cover" href="{{ paper.cover | relative_url }}" data-plate="0" aria-label="Explore {{ paper.short_title | escape }} and its illustrations">
+    <img src="{{ paper.cover | relative_url }}" width="960" height="640" loading="lazy" alt="{{ paper.cover_alt | escape }}">
+    <span class="cover-open" aria-hidden="true">↗</span>
+  </a>
+  <div class="paper-copy">
+    <p class="paper-caption">{{ paper.cover_caption | escape }}</p>
+    <p class="paper-meta"><strong>{{ paper.venue_short | escape }}</strong><span>{{ paper.topic | escape }}</span></p>
+    <h3>{{ paper.title | escape }}</h3>
+    <p class="paper-authors">{{ paper.authors_html }}{% if paper.author_note %}<small>{{ paper.author_note }}</small>{% endif %}</p>
+    <footer class="paper-actions">
+      <button type="button" data-plate="0" hidden>Explore paper <span aria-hidden="true">↗</span></button>
+      {% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.link_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if paper.source_url %}<a href="{{ paper.source_url | escape }}">{{ paper.source_label | replace: "Coauthor publication list", "Coauthor index" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </footer>
   </div>
-
-  <div class="profile-paper__body">
-    <h3>
-      {% if paper.url %}
-      <a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a>
-      {% else %}
-      {{ paper.title | escape }}
-      {% endif %}
-    </h3>
-    <p class="profile-paper__authors">{{ paper.authors_html }}</p>
-    {% if paper.author_note %}<p class="profile-paper__author-note">{{ paper.author_note }}</p>{% endif %}
-    {% if paper.summary %}<p>{{ paper.summary | escape }}</p>{% endif %}
-
-    {% if paper.url or paper.source_url %}
-    <div class="profile-paper__links">
-      {% if paper.url %}
-      <a href="{{ paper.url | escape }}">{{ paper.link_label | default: "Paper" | escape }} <span aria-hidden="true">↗</span></a>
-      {% endif %}
-      {% if paper.source_url %}
-      <a href="{{ paper.source_url | escape }}">{{ paper.source_label | default: "Publication record" | escape }} <span aria-hidden="true">↗</span></a>
-      {% endif %}
-    </div>
-    {% endif %}
-  </div>
-
-  {% if paper.image %}
-  {% assign image_alt = paper.image_alt | default: paper.title %}
-  <figure class="profile-paper__figures">
-    <a class="profile-figure-link" href="{{ paper.image | relative_url }}" data-profile-figure="{{ image_alt | escape }}">
-      <img src="{{ paper.image | relative_url }}" alt="{{ image_alt | escape }}" loading="lazy">
-      <span aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
-    </a>
-    {% if paper.image_secondary %}
-    {% assign secondary_alt = paper.image_secondary_alt | default: paper.title %}
-    <a class="profile-figure-secondary" href="{{ paper.image_secondary | relative_url }}" data-profile-figure="{{ secondary_alt | escape }}">
-      <img src="{{ paper.image_secondary | relative_url }}" alt="" loading="lazy">
-      {{ paper.image_secondary_label | default: "Another figure" | escape }} <span aria-hidden="true">↗</span>
-    </a>
-    {% endif %}
-  </figure>
-  {% endif %}
 </article>

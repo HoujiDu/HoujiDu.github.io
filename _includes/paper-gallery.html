@@ -1,0 +1,10 @@
+{% assign papers = site.data.home.selected_publications %}
+<div class="paper-filters" role="group" aria-label="Filter papers by year" hidden>
+  <button type="button" data-year-filter="all" aria-pressed="true">All years</button>
+  {% assign years = papers | map: "year" | uniq %}
+  {% for year in years %}<button type="button" data-year-filter="{{ year }}" aria-pressed="false">{{ year }}</button>{% endfor %}
+  <span class="paper-count" aria-live="polite">{{ papers.size }} papers</span>
+</div>
+<div class="profile-paper-list">
+  {% for pub in papers %}{% include publication-entry.html pub=pub %}{% endfor %}
+</div>

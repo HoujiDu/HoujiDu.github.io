@@ -1,10 +1,21 @@
-<dialog class="profile-figure-dialog" id="profile-figure-viewer" aria-label="Publication figure">
-  <form method="dialog">
-    <button type="submit" autofocus aria-label="Close figure">×</button>
-  </form>
-  <figure>
-    <img alt="">
-    <figcaption></figcaption>
+<dialog class="profile-figure-dialog" id="profile-figure-viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <div><p class="paper-meta" data-viewer-meta></p><h2 id="viewer-title"></h2></div>
+    <form method="dialog"><button type="submit" class="round-control" autofocus aria-label="Close paper viewer">×</button></form>
+  </div>
+  <p class="viewer-summary"></p>
+  <figure class="viewer-figure">
+    <div class="viewer-stage"><img alt=""></div>
+    <figcaption aria-live="polite"></figcaption>
   </figure>
+  <div class="viewer-tools">
+    <div class="viewer-thumbs" role="group" aria-label="Choose an illustration"></div>
+    <a class="viewer-full" target="_blank" rel="noopener">Full size ↗</a>
+    <div class="viewer-navigation" role="group" aria-label="Browse figures">
+      <button type="button" class="round-control" data-step="-1" aria-label="Previous illustration">←</button>
+      <button type="button" class="round-control" data-step="1" aria-label="Next illustration">→</button>
+    </div>
+  </div>
 </dialog>
+<script type="application/json" id="paper-data">{{ site.data.home.selected_publications | jsonify }}</script>
 <script src="{{ '/assets/js/profile-figures.js' | relative_url }}" defer></script>
