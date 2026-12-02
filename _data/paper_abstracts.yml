@@ -1,0 +1,32 @@
+edit: >-
+  EDIT-Med models medication recommendation across visits as a series of decisions about which drugs to keep, remove, or add to
+  the previous prescription. It scores candidate edits using evidence from the patient’s current visit and clinical history, then
+  adjusts those scores using patterns from similar transitions across the cohort, accounting for how much evidence supports each
+  pattern. The model selects specific medications and estimates how extensive the revision should be. Evaluations on MIMIC-III
+  and MIMIC-IV report consistent improvements over the comparison methods.
+ctr: >-
+  Long behavior histories contain signals for click-through rate prediction, but modeling interactions across all events can be
+  expensive. ACM groups events using their proximity in time and similarity of interests. It compresses each group into a token
+  that retains its main interest and complementary information. Cross-attention uses a memory token to bring context from across
+  the groups into the prediction for the target item. Experiments on two public datasets report improvements in prediction and
+  computational efficiency over the methods evaluated.
+subset: >-
+  Brain scans share many anatomical patterns, and noise can still shift the subspace estimated from the full cohort. MRS-TSL
+  learns a low-rank tensor basis from a small, representative subset of scans and uses it to extract features for the larger
+  cohort. On data from the Alzheimer’s Disease Neuroimaging Initiative, the subset-derived bases aligned closely with full-cohort
+  solutions and supported downstream classification. The analysis suggests that selecting representative scans can also limit
+  noise-driven shifts during factorization.
+eeg: >-
+  Imagined speech decoding aims to infer what a person silently imagines saying from their brain activity. This study applies
+  band-metric EEG tensor decomposition to distinguish among multiple imagined speech classes.
+diffusion: >-
+  Diffusion tensor imaging produces three-dimensional maps, such as fractional anisotropy, whose spatial structure informs feature
+  extraction. Incrementally Constrained Tucker Decomposition learns features directly from these maps and progressively imposes
+  orthogonality and non-negativity on the factors. The study uses entanglement entropy to examine dependencies among the extracted
+  features. Classification experiments on two public datasets show that Tucker decomposition can capture useful structure and
+  that the choice of constraints affects the resulting features.
+spectral: >-
+  Flexibly Constrained Tucker Decomposition organizes spectra as high-order tensors to extract features across multiple signal
+  dimensions. Strict orthogonality can obscure structure in complex signals, so the method lets each tensor mode have its own
+  degree of orthogonality and can accommodate mixed constraints. The authors tested the approach on public datasets for epilepsy
+  detection and emotional speech classification and report that it outperformed the fixed-constraint models they evaluated.

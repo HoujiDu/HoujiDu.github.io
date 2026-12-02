@@ -1,27 +1,28 @@
 hero:
   eyebrow: M.S.E. Scientific Computing · University of Pennsylvania
   title: Houji Du
-  lead: Machine learning with structured representations.
-  sublead: I study what models should preserve when they compress observations or make predictions over time. My recent work models medication changes across visits and compresses long behavior histories.
+  lead: Machine learning for structured data and long sequences.
+  sublead: I study which relationships matter for prediction over time and how compact representations can preserve shared
+    structure in scientific and multimodal data.
 research_themes:
 - number: '01'
   icon: fa-clock
   id: temporal
-  title: Sequence Modeling
-  text: For long histories and longitudinal decisions, I study which interactions to retain under compression and which parts
-    of a state should change over time.
+  title: Relational and Temporal Modeling
+  text: I study which interactions to retain when compressing long histories and how past observations inform updates to an
+    evolving state.
 - number: '02'
   icon: fa-cubes
   id: representation
   title: Structured Representation Learning
-  text: Shared subspaces and representative subsets can preserve patterns across heterogeneous observations. I study what these
-    representations retain for downstream tasks in brain imaging and neural signals.
+  text: I use shared subspaces and representative subsets to study which patterns carry across people and modalities in
+    scientific data, including brain imaging and neural signals.
 - number: '03'
   icon: fa-microchip
   id: tensor
   title: Structural Priors and Optimization
-  text: Low rank, orthogonality, and non-negativity encode assumptions about a representation. I use tensor factorization and
-    coordinate-based models to study how structural priors shape the geometry of learned factors and how we optimize them.
+  text: I use tensor factorization and coordinate-based models to study how assumptions such as low rank, orthogonality,
+    and non-negativity shape learned representations and their optimization.
 research_projects:
 - label: Representation Learning
   title: Continuous tensor representations for irregular data

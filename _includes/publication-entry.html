@@ -1,18 +1,23 @@
 {% assign paper = include.pub %}
+{% assign abstract = site.data.paper_abstracts[paper.id] %}
 <article class="profile-paper" id="paper-{{ paper.id }}" data-paper="{{ paper.id }}" data-year="{{ paper.year }}">
-  <a class="paper-cover" href="{{ paper.cover | relative_url }}" data-plate="0" aria-label="Explore {{ paper.short_title | escape }} and its illustrations">
+  <header class="paper-heading">
+    <p class="paper-meta"><strong>{{ paper.venue_short | escape }}</strong><span>{{ paper.topic | escape }}</span></p>
+    <h3>{{ paper.title | escape }}</h3>
+    <p class="paper-authors">{{ paper.authors_html }}{% if paper.author_note %}<small>{{ paper.author_note }}</small>{% endif %}</p>
+  </header>
+  <a class="paper-cover" href="{{ paper.cover | relative_url }}" data-plate="0" aria-label="View illustrations for {{ paper.short_title | escape }}">
     <img src="{{ paper.cover | relative_url }}" width="1200" height="800" loading="lazy" alt="{{ paper.cover_alt | escape }}">
     <span class="cover-open" aria-hidden="true">↗</span>
   </a>
   <div class="paper-copy">
-    <p class="paper-caption">{{ paper.cover_caption | escape }}</p>
-    <p class="paper-meta"><strong>{{ paper.venue_short | escape }}</strong><span>{{ paper.topic | escape }}</span></p>
-    <h3>{{ paper.title | escape }}</h3>
-    <p class="paper-authors">{{ paper.authors_html }}{% if paper.author_note %}<small>{{ paper.author_note }}</small>{% endif %}</p>
-    <footer class="paper-actions">
-      <button type="button" data-plate="0" hidden>View figures <span aria-hidden="true">↗</span></button>
-      {% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.link_label | default: "Paper" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
-    </footer>
+    <p class="paper-summary">{{ paper.summary | escape }}</p>
+    {% if abstract %}
+    <details class="paper-abstract">
+      <summary>Abstract summary</summary>
+      <p>{{ abstract | escape }}</p>
+    </details>
+    {% endif %}
     {% if paper.figures %}
     <div class="paper-methods" role="group" aria-label="Original figures">
       {% for fig in paper.figures %}
@@ -22,6 +27,11 @@
       </a>
       {% endfor %}
     </div>
+    {% endif %}
+    {% if paper.url %}
+    <footer class="paper-actions">
+      <a href="{{ paper.url | escape }}">{{ paper.link_label | default: "Paper" | escape }} <span aria-hidden="true">↗</span></a>
+    </footer>
     {% endif %}
   </div>
 </article>

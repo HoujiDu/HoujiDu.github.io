@@ -2,7 +2,7 @@
 layout: default
 title: "Research"
 permalink: /research/
-description: "Research by Houji Du on sequence modeling, structured representations, structural priors, robotics, and wearable sensing."
+description: "Research by Houji Du on relational and temporal modeling, long sequences, and structured representations for scientific and multimodal data."
 ---
 {% assign research = site.data.research %}
 {% assign publications_url = '/publications/' | relative_url %}
@@ -10,8 +10,9 @@ description: "Research by Houji Du on sequence modeling, structured representati
 <main class="profile-inner profile-research" id="main" data-research>
   <header class="profile-publications__header">
     <h1>Research</h1>
-    <p class="profile-research__lead">What structure should a model preserve when it compresses data or predicts change?</p>
-    <p>My recent work studies prescription transitions and long behavior histories, with two papers accepted to AAAI 2027. For scientific measurements and neural signals, I use methods such as tensor factorization to study shared subspaces and how structural constraints shape optimization.</p>
+    <p class="profile-research__lead">Which relationships should a model preserve when it compresses data or predicts change?</p>
+    <p>I study how to model interactions across long histories efficiently and how to predict updates to an evolving state. Recommendation is one setting where user–item interactions, item co-occurrence, and event order can inform predictions. My two papers accepted to AAAI 2027 examine click prediction from long behavior histories and prescription transitions across visits.</p>
+    <p>For scientific and multimodal data, I use tensor methods to learn shared subspaces and study how structural constraints affect the learned factors.</p>
     <div class="profile-actions">
       <a href="#applied-systems">Robotics and physical systems <span aria-hidden="true">↓</span></a>
     </div>
