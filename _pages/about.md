@@ -125,4 +125,3 @@ redirect_from:
 </section>
 
 {% include profile-figure-viewer.html %}
-</script>
