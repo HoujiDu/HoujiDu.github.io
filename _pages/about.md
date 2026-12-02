@@ -17,24 +17,18 @@ redirect_from:
     <p class="profile-intro__description">{{ site.data.home.hero.sublead }}</p>
     <nav class="profile-actions" aria-label="Profile links">
       <a class="profile-action" href="#publications">Publications <span aria-hidden="true">↓</span></a>
-      <a href="{{ '/cv/' | relative_url }}">CV</a>
+      <a href="{{ '/cv/' | relative_url }}">CV <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/{{ site.author.github }}">GitHub</a>
       <a href="https://www.linkedin.com/in/houji-du">LinkedIn</a>
     </nav>
   </div>
-  <section class="field-board" aria-labelledby="field-title">
-    <div class="study-tabs" role="group" aria-label="Choose a research illustration"><button type="button" data-study="entropy" aria-pressed="true">ICTD</button><button type="button" data-study="modes" aria-pressed="false">FCTD</button></div>
-    <h2 id="field-title">Entanglement entropy</h2>
-    <p class="field-description">ICTD evaluates entanglement in extracted DTI features.</p>
-    <div class="field-interactive" hidden>
-      <canvas role="img" aria-label="Illustrative Schmidt spectrum"></canvas>
-      <div class="field-controls">
-        <div class="spectrum-controls"><label>Spectral spread<input type="range" min="0" max="100" value="36"></label><button type="button" data-field-toggle aria-label="Play spectrum animation">▷</button></div>
-        <div class="mode-controls" hidden><label>Mode 1<input type="range" min="15" max="90" value="32"></label><label>Mode 2<input type="range" min="15" max="90" value="61"></label><label>Mode 3<input type="range" min="15" max="90" value="90"></label></div>
-      </div>
+  <figure class="profile-visual">
+    <div class="profile-visual__header">
+      <span>Feature projection</span><span>PCA · 2D</span>
     </div>
-    <div class="field-footer"><a class="field-paper" data-paper="diffusion" data-plate="0" href="#paper-diffusion">ICTD · ICME 2025 ↘</a><output class="field-readout"></output></div>
-  </section>
+    <img src="{{ '/images/visuals/digits-pca.webp' | relative_url }}" width="1200" height="760" fetchpriority="high" alt="Scatter plot of the first two principal components for samples of the digits 0, 1, 5, and 6. Colors identify the digit classes.">
+    <figcaption><span>Handwritten digits · 723 samples</span><span><a href="https://doi.org/10.24432/C50P49">Alpaydin &amp; Kaynak, 1998</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+  </figure>
 </section>
 
 <section class="profile-section" id="publications" aria-labelledby="publications-heading">
@@ -131,4 +125,4 @@ redirect_from:
 </section>
 
 {% include profile-figure-viewer.html %}
-<script type="module" src="{{ '/assets/js/profile-field.js' | relative_url }}"></script>
+</script>

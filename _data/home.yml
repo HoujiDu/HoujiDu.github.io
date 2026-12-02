@@ -1,8 +1,8 @@
 hero:
   eyebrow: M.S.E. Scientific Computing · University of Pennsylvania
   title: Houji Du
-  lead: Structured machine learning and representation learning for scientific and temporal data.
-  sublead: I study how geometry, low rank, and temporal continuity can help models learn from high-dimensional, irregular, or limited observations.
+  lead: Machine learning for structured data.
+  sublead: I develop models for high-dimensional signals, scientific data, and long sequences, with a focus on tensor methods and representation learning.
 research_themes:
 - number: '01'
   icon: fa-cubes
@@ -104,8 +104,8 @@ selected_publications:
   short_title: Band-metric EEG
   topic: Neural signals
   cover: /images/visuals/plate-eeg.webp
-  cover_caption: EEG bands → imagined speech classes
-  cover_alt: Electrode recordings and frequency bands represent the inputs to imagined speech decoding.
+  cover_caption: EEG signals → band features → imagined speech classes
+  cover_alt: Multichannel EEG is organized into band-metric tensors. The decomposed features are used to distinguish imagined speech classes.
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
   authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*
@@ -128,7 +128,7 @@ selected_publications:
   figures:
     - image: /images/visuals/pub-icme2026-mrs-tsl.png
       label: Subset selection
-      caption: The paper’s overview connects cohort slices, representative subset selection, tensor subspace learning, and downstream evaluation.
+      caption: The paper’s overview connects brain tensors, representative subset sampling, tensor subspace learning, and downstream evaluation.
 - year: '2025'
   title: Incrementally Constrained Tucker Decomposition for Feature Extraction of Structural Diffusion Tensor Imaging Data
   authors_html: Fei He&dagger;, <strong>Houji Du</strong>&dagger;, Fan Zhang, Yipeng Liu, Ce Zhu
@@ -147,11 +147,14 @@ selected_publications:
   topic: Diffusion imaging
   cover: /images/visuals/plate-diffusion.webp
   cover_caption: Feature spectrum → entanglement entropy
-  cover_alt: An illustrative Schmidt spectrum and entropy curve show how more evenly distributed weights increase the entanglement entropy across a partition.
+  cover_alt: ICTD adds constraints progressively, unfolds the Tucker core along one mode, and calculates entanglement entropy from normalized squared singular values.
   figures:
     - image: /images/visuals/pub-icme2025-ictd.png
       label: Incremental constraints
       caption: The diagram shows Tucker factors as constraints are introduced in stages for diffusion tensor imaging.
+    - image: /images/visuals/ictd-entropy.webp
+      label: Entanglement entropy
+      caption: Original ICTD figure comparing entanglement entropy across individuals and constraint settings.
 - year: '2025'
   title: Flexibly Constrained Tucker Decomposition for High-Order Spectral Analysis
   authors_html: Fei He, <strong>Houji Du</strong>, Nipon Theera-Umpon, Yipeng Liu, Ce Zhu
@@ -170,7 +173,7 @@ selected_publications:
   topic: Spectral analysis
   cover: /images/visuals/plate-spectral.webp
   cover_caption: Per-mode constraints → basis geometry
-  cover_alt: Three illustrative pairs of basis vectors have independent angles. The off-diagonal Gram entries vanish for an orthogonal pair.
+  cover_alt: FCTD sets orthogonality strength independently for the basis of each tensor mode.
   figures:
     - image: /images/visuals/pub-mmsp2025-fctd-fig1.png
       label: Spectral tensors
