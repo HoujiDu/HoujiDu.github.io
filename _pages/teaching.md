@@ -6,7 +6,7 @@ description: "Teaching and academic mentorship by Houji Du in artificial intelli
 ---
 
 <main class="profile-inner" id="main" role="main">
-  <header class="profile-publications__header profile-teaching-intro">
+  <header class="profile-publications__header profile-illustrated-intro">
     <div>
       <h1>Teaching</h1>
       <p class="profile-teaching-intro__role">Teaching assistant</p>
