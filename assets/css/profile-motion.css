@@ -2,12 +2,12 @@
   display: none;
 }
 
-:is(.profile-home, .profile-publications) .profile-section__heading {
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading {
   position: relative;
 }
 
-:is(.profile-home, .profile-publications) .profile-section__heading::before,
-:is(.profile-home, .profile-publications) .profile-section__heading::after {
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::before,
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::after {
   content: "";
   position: absolute;
   inset-block-end: -.32rem;
@@ -16,12 +16,12 @@
   pointer-events: none;
 }
 
-:is(.profile-home, .profile-publications) .profile-section__heading::before {
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::before {
   inset-inline-end: 0;
   background: linear-gradient(90deg, var(--rule) 72%, transparent);
 }
 
-:is(.profile-home, .profile-publications) .profile-section__heading::after {
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::after {
   width: clamp(3rem, 8vw, 6rem);
   background:
     linear-gradient(90deg, var(--accent), var(--copper)) left / calc(100% - 1.4rem) 100% no-repeat,

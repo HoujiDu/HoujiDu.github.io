@@ -2,13 +2,88 @@
 layout: default
 title: "Research"
 permalink: /research/
-description: "Research agenda of Houji Du in structured representation learning, tensor methods, scientific ML, and temporal learning."
+description: "Research by Houji Du in structured representation learning, tensor methods, scientific ML, and temporal learning."
 ---
-<main class="research-page research-page--wide research-page--decorated research-page--research" id="main" role="main">
-  <div class="library-icon-motif" aria-hidden="true"><i class="fas fa-cubes"></i><i class="fas fa-microchip"></i><i class="fas fa-database"></i><i class="fas fa-clock"></i></div>
-  <header class="academic-page-hero"><p class="section-kicker"><i class="fas fa-cubes" aria-hidden="true"></i> Research</p><h1>Structure as an inductive bias.</h1><div class="academic-page-hero__grid"><p class="academic-page-hero__lead">I study representations that preserve structure already present in a learning problem—multilinear geometry, low-dimensional subspaces, irregular coordinates, temporal continuity, and shared structure across observations.</p><p>My current research spans structured representation learning, tensor and scientific ML, temporal decision modeling, and multimodal learning.</p></div></header>
-  <section class="research-axis" aria-label="Research directions">{% for theme in site.data.home.research_themes %}<article class="research-axis__item"><div class="research-axis__mark"><i class="fas {{ theme.icon }}" aria-hidden="true"></i></div><div><p class="section-kicker">Research focus</p><h2>{{ theme.title }}</h2><p>{{ theme.text }}</p></div></article>{% endfor %}</section>
-  <section class="research-page__section research-narrative"><div class="section-heading section-heading--split"><div><p class="section-kicker"><i class="fas fa-flask" aria-hidden="true"></i> Current projects</p><h2>Research questions across structured data.</h2></div><p class="section-intro">My projects explore how representation choices control stability, flexibility, and data efficiency across high-dimensional, irregular, multimodal, and longitudinal data.</p></div><div class="research-project-list research-project-list--expanded">{% for project in site.data.home.research_projects %}<article class="research-project"><span class="research-project__icon" aria-hidden="true"><i class="fas {{ project.icon }}"></i></span><p class="research-project__label">{{ project.label }}</p><div><h3>{{ project.title }}</h3><span class="status-chip">{{ project.status }}</span></div><p>{{ project.text }}</p></article>{% endfor %}</div></section>
-  <section class="research-page__section research-principle-panel"><div class="research-principle-panel__art research-principle-panel__icon" aria-hidden="true"><i class="fas fa-flask"></i></div><div><p class="section-kicker">Research perspective</p><h2>Compact global structure; controlled local flexibility.</h2><p>Across tensor, implicit-representation, subspace, and temporal-modeling work, I look for structure that is stable enough to encode and variation that should remain learnable.</p></div></section>
-  <nav class="page-link-grid" aria-label="Related pages"><a class="page-link-card" href="{{ base_path }}/publications/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span><span>Publications</span><strong>Published methods and findings</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a><a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Research roles and technical focus</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a><a class="page-link-card" href="{{ base_path }}/cv/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span><span>CV</span><strong>Academic record</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a></nav>
+{% assign research = site.data.research %}
+{% assign publications_url = '/publications/' | relative_url %}
+<main class="profile-inner profile-research" id="main" data-research>
+  <header class="profile-publications__header">
+    <h1>Research</h1>
+    <p class="profile-research__lead">How can models use the structure already present in the data?</p>
+    <p>I study how low-rank factors, shared subspaces, and temporal continuity can help models learn from scientific measurements, neural signals, and long sequences.</p>
+  </header>
+
+  <section class="profile-section" aria-labelledby="research-directions">
+    <header class="profile-section__heading">
+      <h2 id="research-directions">Research directions</h2>
+    </header>
+    <nav class="research-directions" aria-labelledby="research-directions">
+      {% for direction in research.directions %}
+      <a class="research-direction" href="#{{ direction.id }}" data-research-jump>
+        <img src="{{ direction.image | relative_url }}" width="1200" height="800" alt="">
+        <span class="research-direction__copy">
+          <strong>{{ direction.title | escape }} <span aria-hidden="true">↓</span></strong>
+          <span>{{ direction.question | escape }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </nav>
+  </section>
+
+  <section class="profile-section" id="projects" aria-labelledby="research-projects">
+    <header class="profile-section__heading">
+      <h2 id="research-projects">Projects</h2>
+      <a href="{{ publications_url }}">All publications <span aria-hidden="true">→</span></a>
+    </header>
+
+    <div class="research-keywords" data-research-keywords-panel hidden>
+      <div class="paper-filters" role="group" aria-label="Filter projects by keyword">
+        <button type="button" data-research-filter="all" aria-pressed="true">All projects</button>
+        {% for keyword in research.keywords %}
+        <button type="button" data-research-filter="{{ keyword[0] }}" aria-pressed="false">{{ keyword[1] | escape }}</button>
+        {% endfor %}
+      </div>
+      <p class="research-keywords__count" role="status" data-research-count></p>
+    </div>
+
+    {% for direction in research.directions %}
+    <section class="research-projects" id="{{ direction.id }}" aria-labelledby="{{ direction.id }}-heading" data-research-group>
+      <header class="research-projects__heading">
+        <h3 id="{{ direction.id }}-heading">{{ direction.title | escape }}</h3>
+      </header>
+      <div class="profile-inner-grid research-projects__grid">
+        {% for project in direction.projects %}
+        <article class="profile-inner-card research-project-card" id="{{ project.id }}" data-research-project data-research-keywords="{{ project.keywords | join: ' ' }}">
+          {% if project.status %}<p class="profile-eyebrow">{{ project.status | escape }}</p>{% endif %}
+          <h4>{{ project.title | escape }}</h4>
+          <dl class="research-project-card__notes">
+            <div>
+              <dt>Research question</dt>
+              <dd>{{ project.question | escape }}</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>{{ project.method | escape }}</dd>
+            </div>
+          </dl>
+          <ul class="research-project-card__keywords" aria-label="Keywords">
+            {% for keyword in project.keywords %}<li data-research-tag="{{ keyword }}"><span>{{ research.keywords[keyword] | escape }}</span></li>{% endfor %}
+          </ul>
+          {% if project.papers %}
+          <ul class="research-project-card__papers" aria-label="Related papers">
+            {% for paper_id in project.papers %}
+            {% assign paper = site.data.home.selected_publications | where: "id", paper_id | first %}
+            {% if paper %}
+            <li><a href="{{ publications_url }}#paper-{{ paper.id }}">{{ paper.short_title | escape }} <span>· {{ paper.venue_short | escape }}</span> <span aria-hidden="true">→</span></a></li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </section>
 </main>
+<script defer src="{{ '/assets/js/profile-research.js' | relative_url }}"></script>

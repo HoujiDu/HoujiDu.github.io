@@ -14,11 +14,18 @@
 
 <!-- Final visual polish layer: intentionally loaded after main.css -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/polish.css"/>
-{% if page.layout == "home" or page.permalink == "/publications/" or page.permalink == "/research/" or page.permalink == "/experience/" or page.permalink == "/teaching/" or page.permalink == "/honors/" or page.permalink == "/cv/" %}
+{% assign profile_paths = "/|/publications/|/research/|/experience/|/teaching/|/honors/|/cv/" | split: "|" %}
+{% if profile_paths contains page.permalink %}
 <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}"/>
-{% endif %}
-{% if page.layout == "home" or page.permalink == "/publications/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile-inner.css' | relative_url }}"/>
+<link rel="stylesheet" href="{{ '/assets/css/profile-atmosphere.css' | relative_url }}"/>
 <link rel="stylesheet" href="{{ '/assets/css/profile-motion.css' | relative_url }}"/>
 <script defer src="{{ '/assets/js/profile-motion.js' | relative_url }}"></script>
+{% endif %}
+{% if page.permalink == "/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile-hero.css' | relative_url }}"/>
+{% endif %}
+{% if page.permalink == "/research/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile-research.css' | relative_url }}"/>
 {% endif %}
 <script defer src="{{ base_path }}/assets/js/polish.js"></script>

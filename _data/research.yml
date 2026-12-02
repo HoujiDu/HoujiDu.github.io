@@ -1,0 +1,65 @@
+keywords:
+  low-rank: Low-rank modeling
+  shared-subspaces: Shared subspaces
+  neural-signals: Neural signals
+  irregular-data: Irregular data
+  constraints: Structural constraints
+  temporal-modeling: Temporal modeling
+  health-records: Health records
+  sequence-compression: Sequence compression
+
+directions:
+  - id: representation
+    title: Structured representation learning
+    question: What structure can a model share across observations?
+    image: /images/visuals/plate-subset.webp
+    projects:
+      - id: representative-subsets
+        title: Learning from representative subsets
+        question: How many brain scans do we need to estimate the dominant structure in a heterogeneous cohort?
+        method: We select a compact, representative set of scans, learn a tensor subspace from that subset, and evaluate the resulting representation in downstream tasks.
+        keywords: [low-rank, shared-subspaces]
+        papers: [subset]
+      - id: cross-subject-signals
+        title: Shared structure across subjects and modalities
+        status: Ongoing research
+        question: Which features of EEG and other signals carry across people, and which variations matter for a particular task?
+        method: I study shared subspaces for high-order signals. Our imagined-speech decoding paper uses tensor decomposition on EEG features organized by frequency band and signal metric.
+        keywords: [shared-subspaces, neural-signals]
+        papers: [eeg]
+
+  - id: tensor
+    title: Tensor, continuous & scientific ML
+    question: How can tensor models represent measurements taken off a regular grid?
+    image: /images/visuals/plate-spectral.webp
+    projects:
+      - id: continuous-coordinates
+        title: Continuous tensor representations for irregular observations
+        status: Ongoing research
+        question: How can a model use the structure of multidimensional data when observations arrive at irregular coordinates?
+        method: I explore representations that store global multilinear structure in a compact latent tensor and use a coordinate-conditioned decoder to estimate values at arbitrary locations.
+        keywords: [low-rank, irregular-data]
+      - id: adaptive-tucker
+        title: Adaptive constraints for Tucker factors
+        question: When should constraints such as orthogonality and non-negativity enter a tensor model, and how strongly should they apply?
+        method: In diffusion imaging we introduce constraints in stages. For high-order spectral data, we vary the strength of orthogonality across tensor modes.
+        keywords: [low-rank, constraints, neural-signals]
+        papers: [diffusion, spectral]
+
+  - id: temporal
+    title: Temporal & multimodal learning
+    question: What should stay stable as a sequence changes over time?
+    image: /images/visuals/plate-ctr.webp
+    projects:
+      - id: prescription-transitions
+        title: Prescription transitions across visits
+        question: How can a recommendation model capture both treatment continuity and changes between visits?
+        method: EDIT-Med scores which medications to keep, remove, or add to the previous regimen using the patient’s current context and transition patterns from a cohort.
+        keywords: [temporal-modeling, health-records]
+        papers: [edit]
+      - id: long-behavior-sequences
+        title: Learning from very long behavior histories
+        question: Which details in a long history of clicks matter when predicting a response to a new item?
+        method: ACM groups neighboring behaviors, compresses related interests, and uses memory-guided cross-attention to connect those groups to the target item.
+        keywords: [temporal-modeling, sequence-compression]
+        papers: [ctr]

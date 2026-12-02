@@ -5,7 +5,7 @@
   font-display: swap;
 }
 
-body:has(> :is(.profile-home, .profile-publications)) {
+body:has(> :is(.profile-home, .profile-publications, .profile-inner)) {
   --paper: #f3f7fc;
   --card: #ffffff;
   --ink: #112444;
@@ -16,7 +16,6 @@ body:has(> :is(.profile-home, .profile-publications)) {
   --copper: #16726f;
   --profile-dots: #5279b625;
   --profile-wash: #d2e1fd;
-  --profile-ring: #85a8ef42;
   padding-top: 0 !important;
   color: var(--ink);
   background:
@@ -26,7 +25,7 @@ body:has(> :is(.profile-home, .profile-publications)) {
     var(--paper);
   font-family: "DM Sans", system-ui, sans-serif;
 }
-html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications)) {
+html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications, .profile-inner)) {
   --paper: #0b1425;
   --card: #14233a;
   --ink: #e8f1ff;
@@ -37,9 +36,8 @@ html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications)) {
   --copper: #77d6ce;
   --profile-dots: #a1c5fd2e;
   --profile-wash: #182e52;
-  --profile-ring: #97bafa48;
 }
-#main:is(.profile-home, .profile-publications) {
+#main:is(.profile-home, .profile-publications, .profile-inner) {
   box-sizing: border-box;
   width: min(100%, 1220px);
   max-width: none;
@@ -48,13 +46,13 @@ html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications)) {
   color: var(--ink);
   animation: none;
 }
-:is(.profile-home,.profile-publications) [hidden] { display: none !important; }
-:is(.profile-home,.profile-publications) :is(a,button,summary,[tabindex]):focus-visible {
+:is(.profile-home,.profile-publications,.profile-inner) [hidden] { display: none !important; }
+:is(.profile-home,.profile-publications,.profile-inner) :is(a,button,summary,[tabindex]):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-:is(.profile-home,.profile-publications) a { color: var(--accent); text-underline-offset: .2em; }
-:is(.profile-home,.profile-publications) button { font: inherit; cursor: pointer; }
+:is(.profile-home,.profile-publications,.profile-inner) a { color: var(--accent); text-underline-offset: .2em; }
+:is(.profile-home,.profile-publications,.profile-inner) button { font: inherit; cursor: pointer; }
 .profile-intro, .profile-publications__header {
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -77,20 +75,6 @@ html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications)) {
     radial-gradient(ellipse at right top, color-mix(in srgb, var(--accent) 8%, transparent), transparent 66%),
     linear-gradient(125deg, var(--card), var(--paper));
 }
-.profile-intro::before {
-  position: absolute;
-  z-index: -1;
-  inset: -6rem -6rem auto auto;
-  width: 27rem;
-  aspect-ratio: 1;
-  content: "";
-  pointer-events: none;
-  background: repeating-radial-gradient(circle, transparent 0 24px, var(--profile-ring) 25px 26px, transparent 27px 39px);
-  mask-image: radial-gradient(ellipse, #000 20%, transparent 68%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .profile-intro::before { transform: translateY(calc(var(--profile-scroll-progress, 0) * 36px)); }
-}
 .profile-intro__copy { align-self: center; padding: .4rem 0; }
 .profile-publications__header { padding: clamp(1.4rem,3.5vw,3rem); }
 .profile-identity { display: flex; align-items: center; gap: .7rem; }
@@ -105,20 +89,52 @@ html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications)) {
 .profile-intro h1, .profile-publications__header h1 { margin: .6rem 0 .75rem; font-size: clamp(3.1rem, 6.7vw, 5.45rem); letter-spacing: -.075em; line-height: .99; }
 .profile-intro__lead { max-width: 33ch; margin: 0; font-weight: 580; font-size: clamp(1.18rem, 2.1vw, 1.57rem); line-height: 1.23; }
 .profile-intro__description, .profile-publications__header > p { max-width: 55ch; margin: .6rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.profile-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .88rem;
+}
+.profile-keywords a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: .28rem;
+  padding: .24rem .58rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--card);
+  font-size: .67rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+.profile-keywords a:hover, .profile-keywords a:focus-visible {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.profile-keywords a > span { transition: transform .2s; }
+.profile-keywords a:hover > span, .profile-keywords a:focus-visible > span {
+  transform: translateX(.19em);
+}
 .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .92rem; margin-top: 1rem; font-size: .76rem; }
 .profile-actions a { display: inline-flex; align-items: center; min-height: 40px; gap: .55rem; font-weight: 650; }
 .profile-actions .profile-action { padding: .45rem .9rem; border-radius: 2rem; background: var(--ink); color: var(--paper); text-decoration: none; }
 .profile-action span { transition: transform .2s ease; }
 .profile-action:hover span { transform: translateY(3px); }
 .profile-visual {
-  margin: 0;
-  overflow: hidden;
-  background: #f6faff;
-  border: 1px solid var(--rule);
-  border-radius: .8rem;
-  box-shadow: 0 17px 42px #173a7624;
+  margin: -.65rem -1rem -.65rem -.65rem;
 }
-.profile-visual img { display: block; width: 100%; height: auto; }
+.profile-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 8% 94%, transparent),
+              linear-gradient(180deg, transparent, #000 9% 91%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+}
+html[data-theme="dark"] .profile-visual img { border-radius: .8rem; mask-image: none; mix-blend-mode: normal; }
 .profile-section { margin-top: clamp(2rem, 4.5vw, 3.7rem); scroll-margin-top: 4.5rem; }
 .profile-section__heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-bottom: 1.12rem; }
 .profile-section__heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.07; letter-spacing: -.048em; }
@@ -132,10 +148,11 @@ html[data-theme="dark"] body:has(> :is(.profile-home, .profile-publications)) {
 .paper-count { margin-left: auto; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
 .profile-paper-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 1fr; gap: clamp(.7rem,1.6vw,1.15rem); }
 .profile-paper {
-  display: flex; min-width: 0; flex-direction: column; overflow: hidden;
+  display: flex; min-width: 0; flex-direction: column; overflow: hidden; scroll-margin-top: 5rem;
   border: 1px solid var(--rule); border-radius: .68rem; background: var(--card);
   transition: border-color .22s, box-shadow .22s;
 }
+.profile-paper:target { border-color: var(--accent); }
 .paper-cover { position: relative; display: block; overflow: hidden; flex: none; aspect-ratio: 3 / 2; background: #f6f9ff; border-bottom: 1px solid var(--rule); }
 .paper-cover img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .45s cubic-bezier(.2,.75,.25,1); }
 .cover-open { position: absolute; bottom: .5rem; right: .5rem; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #305d9560; border-radius: 50%; background: #f7faff; color: #204b91; line-height: 1; }
@@ -211,7 +228,7 @@ body:has(.profile-figure-dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   .profile-intro,.profile-columns { grid-template-columns: 1fr; }
   .profile-intro { gap: 1.05rem; }
-  .profile-visual { max-width: 32rem; width: 100%; justify-self: center; }
+  .profile-visual { max-width: 32rem; width: 100%; margin: 0; justify-self: center; }
   .method-rail { grid-auto-columns: 54%; }
   .profile-topic-panel { grid-template-columns: 1fr; }
   .profile-topic-panel__art { min-height: 8rem; background-size: contain; background-repeat: no-repeat; }
@@ -232,7 +249,8 @@ body:has(.profile-figure-dialog[open]) { overflow: hidden; }
   .paper-arriving, .profile-figure-dialog[open] { animation: paper-appear .32s ease-out both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .profile-home *, .profile-publications * { scroll-behavior: auto !important; transition-duration: 0s !important; }
+  html:has(body > :is(.profile-home, .profile-publications, .profile-inner)) { scroll-behavior: auto; }
+  .profile-home *, .profile-publications *, .profile-inner * { scroll-behavior: auto !important; transition-duration: 0s !important; }
 }
 .viewer-full { margin-left: auto; font-size: .7rem; white-space: nowrap; }
 
@@ -244,15 +262,22 @@ body:has(.research-page) {
 .research-page :is(.academic-page-hero h1, .research-page__section > h2, .cv-section > h2) {
   font-family: "DM Sans", system-ui, sans-serif; font-weight: 650; letter-spacing: -.035em;
 }
-body:has(:is(.profile-home,.profile-publications,.research-page)) .masthead__menu-item--lg a {
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .masthead__menu-item--lg a {
   font-family: "DM Sans", system-ui, sans-serif; font-size: .92rem; font-weight: 700; letter-spacing: -.045em;
 }
-body:has(:is(.profile-home,.profile-publications,.research-page)) .greedy-nav > button {
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .greedy-nav > button {
+  width: 2.5rem; padding: 0;
   border: 1px solid var(--portfolio-rule); border-radius: 50%; background: var(--portfolio-white);
 }
-body:has(:is(.profile-home,.profile-publications,.research-page)) .greedy-nav .navicon,
-body:has(:is(.profile-home,.profile-publications,.research-page)) .greedy-nav .navicon::before,
-body:has(:is(.profile-home,.profile-publications,.research-page)) .greedy-nav .navicon::after {
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .greedy-nav .navicon {
+  display: block;
+}
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .greedy-nav .close .navicon {
+  background: transparent;
+}
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .greedy-nav .navicon,
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .greedy-nav .navicon::before,
+body:has(:is(.profile-home,.profile-publications,.profile-inner)) .greedy-nav .navicon::after {
   width: 18px; height: 2px; background: var(--portfolio-ink);
 }
 

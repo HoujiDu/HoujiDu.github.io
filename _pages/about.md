@@ -15,6 +15,11 @@ redirect_from:
     <h1 id="home-title">{{ site.data.home.hero.title }}</h1>
     <p class="profile-intro__lead">{{ site.data.home.hero.lead }}</p>
     <p class="profile-intro__description">{{ site.data.home.hero.sublead }}</p>
+    <nav class="profile-keywords" aria-label="Research topics">
+      <a href="{{ '/research/#representation' | relative_url }}" data-visual-topic="representation">Representation learning <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/research/#tensor' | relative_url }}" data-visual-topic="tensor">Tensor methods <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/research/#temporal' | relative_url }}" data-visual-topic="temporal">Temporal modeling <span aria-hidden="true">↗</span></a>
+    </nav>
     <nav class="profile-actions" aria-label="Profile links">
       <a class="profile-action" href="#publications">Publications <span aria-hidden="true">↓</span></a>
       <a href="{{ '/cv/' | relative_url }}">CV <span aria-hidden="true">↗</span></a>
@@ -23,7 +28,15 @@ redirect_from:
     </nav>
   </div>
   <figure class="profile-visual">
-    <img src="{{ '/images/visuals/research-overview.webp' | relative_url }}" width="1320" height="880" fetchpriority="high" alt="A technology illustration for structured machine learning. Blue and cyan modules gather into one folded form over a pale grid.">
+    <img src="{{ '/images/visuals/structured-ml-hero.webp' | relative_url }}" width="1320" height="880" fetchpriority="high" alt="A technology illustration for structured machine learning. A folded grid of blue cells connects to ordered layers of neural-network nodes.">
+    <div class="profile-visual__overlays" aria-hidden="true">
+      <span class="profile-visual__spot profile-visual__spot--representation"></span>
+      <span class="profile-visual__spot profile-visual__spot--tensor"></span>
+      <span class="profile-visual__spot profile-visual__spot--temporal"></span>
+      <span class="profile-visual__note profile-visual__note--representation">Shared representations</span>
+      <span class="profile-visual__note profile-visual__note--tensor">Low-rank structure</span>
+      <span class="profile-visual__note profile-visual__note--temporal">Interactions across a sequence</span>
+    </div>
   </figure>
 </section>
 

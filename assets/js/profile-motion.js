@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const page = document.querySelector('.profile-home, .profile-publications');
+  const page = document.querySelector('.profile-home, .profile-publications, .profile-inner');
   if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const progress = document.createElement('div');

@@ -5,67 +5,91 @@ permalink: /honors/
 description: "Selected competition awards, technical programs, and academic distinctions of Houji Du."
 ---
 
-<main class="research-page research-page--wide research-page--decorated research-page--honors" id="main" role="main">
-  <div class="library-icon-motif" aria-hidden="true"><i class="fas fa-trophy"></i><i class="fas fa-medal"></i><i class="fas fa-award"></i><i class="fas fa-certificate"></i></div>
-  <header class="academic-page-hero">
-    <p class="section-kicker"><i class="fas fa-award" aria-hidden="true"></i> Honors & programs</p>
-    <h1>Technical work under real constraints.</h1>
-    <div class="academic-page-hero__grid">
-      <p class="academic-page-hero__lead">My competition achievements demonstrate end-to-end technical execution across sensing, modeling, implementation, debugging, and system-level evaluation.</p>
-      <p>Featured competition work spans multimodal AI and autonomous robotics, combining representation learning with deployment-oriented engineering under real constraints.</p>
-    </div>
+<main class="profile-inner" id="main" role="main">
+  <header class="profile-publications__header">
+    <h1>Honors &amp; programs</h1>
+    <p>Competition awards in multimodal AI and autonomous robotics, selected technical programs, and academic distinctions.</p>
+    <nav class="profile-actions" aria-label="Related pages">
+      <a href="{{ '/research/' | relative_url }}">Research &amp; projects <span aria-hidden="true">→</span></a>
+      <a href="{{ '/experience/' | relative_url }}">Research experience <span aria-hidden="true">→</span></a>
+      <a href="{{ '/cv/' | relative_url }}">CV <span aria-hidden="true">→</span></a>
+    </nav>
   </header>
 
-  <section class="story-list" aria-label="Competition stories">
-    {% for item in site.data.home.featured_honors %}
-    <article class="award-story">
-      <div class="award-story__index"><span>{{ item.year }}</span><div class="award-story__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></div></div>
-      <div class="award-story__body">
-        <p class="section-kicker">{{ item.detail }}</p>
-        <h2>{{ item.title }}</h2>
-        <div class="award-story__grid">
-          <div><h3><i class="fas fa-bullseye" aria-hidden="true"></i> Challenge</h3><p>{{ item.challenge }}</p></div>
-          <div><h3><i class="fas fa-user" aria-hidden="true"></i> My role</h3><p>{{ item.my_role }}</p></div>
-          <div><h3><i class="fas fa-code" aria-hidden="true"></i> Technical contribution</h3><p>{{ item.technical_contribution }}</p></div>
-          <div><h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Why it matters</h3><p>{{ item.why_it_matters }}</p></div>
+  <section class="profile-section" aria-labelledby="competition-heading">
+    <header class="profile-section__heading">
+      <h2 id="competition-heading">Competition awards</h2>
+    </header>
+    <div class="profile-inner-grid">
+      {% for item in site.data.home.featured_honors %}
+      <article class="profile-inner-card">
+        <p class="profile-eyebrow">{{ item.year | escape }}</p>
+        <h3>{{ item.title | escape }}</h3>
+        <p><strong>{{ item.detail | escape }}</strong></p>
+        <dl class="profile-inner-facts">
+          <div>
+            <dt>Challenge</dt>
+            <dd>{{ item.challenge | escape }}</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>{{ item.my_role | escape }}</dd>
+          </div>
+          <div>
+            <dt>Technical contribution</dt>
+            <dd>{{ item.technical_contribution | escape }}</dd>
+          </div>
+          <div>
+            <dt>Why it matters</dt>
+            <dd>{{ item.why_it_matters | escape }}</dd>
+          </div>
+        </dl>
+        <div class="profile-actions">
+          <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.source_label | escape }} <span aria-hidden="true">↗</span></a>
+          {% if item.secondary_url %}
+          <a href="{{ item.secondary_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.secondary_label | escape }} <span aria-hidden="true">↗</span></a>
+          {% endif %}
         </div>
-        <div class="source-links source-links--prominent">
-          <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">{{ item.source_label }} <span aria-hidden="true">↗</span></a>
-          {% if item.secondary_url %}<a href="{{ item.secondary_url }}" target="_blank" rel="noopener noreferrer">{{ item.secondary_label }} <span aria-hidden="true">↗</span></a>{% endif %}
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </section>
-
-  <section class="research-page__section">
-    <div class="section-heading"><p class="section-kicker"><i class="fas fa-cogs" aria-hidden="true"></i> Selective technical formation</p><h2>Programs that shaped how I build.</h2></div>
-    <div class="credential-grid">
-      {% for item in site.data.home.programs %}
-      <article class="credential-card">
-        <div class="credential-card__art credential-card__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></div>
-        <p class="credential-card__period">{{ item.period }}</p>
-        <h3>{{ item.title }}</h3>
-        <p class="credential-card__org">{{ item.organization }}</p>
-        <p>{{ item.description }}</p>
-        {% if item.source_url %}<p><a class="text-link" href="{{ item.source_url | escape }}">LinkedIn honors <span aria-hidden="true">↗</span></a></p>{% endif %}
       </article>
       {% endfor %}
     </div>
   </section>
 
-  <section class="research-page__section">
-    <div class="section-heading"><p class="section-kicker"><i class="fas fa-medal" aria-hidden="true"></i> Academic distinctions</p><h2>Repeated academic recognition.</h2></div>
-    <div class="compact-list compact-list--wide">
-      {% for item in site.data.home.honors %}
-      <article class="compact-item compact-item--icon"><span class="compact-item__icon" aria-hidden="true"><i class="fas {{ item.icon }}"></i></span><span>{{ item.year }}</span><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></article>
+  <section class="profile-section" aria-labelledby="programs-heading">
+    <header class="profile-section__heading">
+      <h2 id="programs-heading">Technical programs</h2>
+    </header>
+    <div class="profile-inner-grid">
+      {% for item in site.data.home.programs %}
+      <article class="profile-inner-card">
+        <p class="profile-eyebrow">{{ item.period | escape }}</p>
+        <h3>{{ item.title | escape }}</h3>
+        <p><strong>{{ item.organization | escape }}</strong></p>
+        <p>{{ item.description | escape }}</p>
+        {% if item.source_url %}
+        <div class="profile-actions">
+          <a href="{{ item.source_url | escape }}">LinkedIn honors <span aria-hidden="true">↗</span></a>
+        </div>
+        {% endif %}
+      </article>
       {% endfor %}
     </div>
   </section>
 
-  <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Research</span><strong>Research agenda</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
-    <a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Research focus across roles</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
-    <a class="page-link-card" href="{{ base_path }}/cv/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span><span>CV</span><strong>Full compact record</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
-  </nav>
+  <section class="profile-section" aria-labelledby="distinctions-heading">
+    <header class="profile-section__heading">
+      <h2 id="distinctions-heading">Academic distinctions</h2>
+    </header>
+    <div class="profile-inner-list">
+      {% for item in site.data.home.honors %}
+      <article>
+        <p class="profile-eyebrow">{{ item.year | escape }}</p>
+        <div>
+          <h3>{{ item.title | escape }}</h3>
+          <p>{{ item.detail | escape }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
 </main>
