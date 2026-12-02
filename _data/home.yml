@@ -60,8 +60,8 @@ selected_publications:
   short_title: EDIT-Med
   topic: Medical AI
   cover: /images/visuals/plate-edit.webp
-  cover_caption: Previous prescription → next regimen
-  cover_alt: Two successive prescriptions show which medications are retained, removed, or added.
+  cover_caption: Regimens across visits
+  cover_alt: An illustrated clipboard with a prescription grid, colored tabs, two rows of capsules, and one empty slot.
   figures:
     - image: /images/visuals/pub-aaai2027-edit-med.webp
       label: Clinical example
@@ -80,8 +80,8 @@ selected_publications:
   short_title: ACM
   topic: Sequence modeling
   cover: /images/visuals/plate-ctr.webp
-  cover_caption: Click history → interest groups
-  cover_alt: Individual events in a long behavior sequence are compressed into interest groups that interact with a memory token.
+  cover_caption: Patterns in long click histories
+  cover_alt: A curved ribbon of illustrated content tiles gathers into groups of related items.
   figures:
     - image: /images/visuals/acm-method.webp
       label: Model architecture
@@ -104,8 +104,8 @@ selected_publications:
   short_title: Band-metric EEG
   topic: Neural signals
   cover: /images/visuals/plate-eeg.webp
-  cover_caption: EEG signals → band features → imagined speech classes
-  cover_alt: Multichannel EEG is organized into band-metric tensors. The decomposed features are used to distinguish imagined speech classes.
+  cover_caption: Imagined speech in EEG
+  cover_alt: An illustrated EEG sensor cap and signal traces evoke imagined speech decoding.
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
   authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*
@@ -123,8 +123,8 @@ selected_publications:
   short_title: MRS-TSL
   topic: Neuroimaging
   cover: /images/visuals/plate-subset.webp
-  cover_caption: Brain cohort → representative subset
-  cover_alt: Highlighted brain scans are selected from a cohort to represent its shared structure.
+  cover_caption: Shared structure in brain imaging
+  cover_alt: Two highlighted brain-scan illustrations lift above a repeated grid of scans.
   figures:
     - image: /images/visuals/pub-icme2026-mrs-tsl.png
       label: Subset selection
@@ -146,8 +146,8 @@ selected_publications:
   short_title: Incremental Tucker
   topic: Diffusion imaging
   cover: /images/visuals/plate-diffusion.webp
-  cover_caption: Feature spectrum → entanglement entropy
-  cover_alt: ICTD adds constraints progressively, unfolds the Tucker core along one mode, and calculates entanglement entropy from normalized squared singular values.
+  cover_caption: Structure in diffusion imaging
+  cover_alt: Blue and cyan strands cross over an illustrated brain slice, alongside a small spectrum motif.
   figures:
     - image: /images/visuals/pub-icme2025-ictd.png
       label: Incremental constraints
@@ -172,8 +172,8 @@ selected_publications:
   short_title: Flexible Tucker
   topic: Spectral analysis
   cover: /images/visuals/plate-spectral.webp
-  cover_caption: Per-mode constraints → basis geometry
-  cover_alt: FCTD sets orthogonality strength independently for the basis of each tensor mode.
+  cover_caption: Flexible structure in spectral analysis
+  cover_alt: Three panels with different line patterns sit among sweeping illustrated waves.
   figures:
     - image: /images/visuals/pub-mmsp2025-fctd-fig1.png
       label: Spectral tensors

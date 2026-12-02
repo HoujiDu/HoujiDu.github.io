@@ -74,7 +74,7 @@
     event.preventDefault();
     opener = control;
     const card = document.getElementById('paper-' + paper.id);
-    plates = [{ label: 'Cover', caption: paper.cover_alt, image: card.querySelector('.paper-cover').href }];
+    plates = [{ label: 'Cover illustration', caption: paper.cover_alt, image: card.querySelector('.paper-cover').href }];
     document.querySelectorAll('.method-tile[data-paper="' + paper.id + '"]').forEach(tile => {
       const i = Number(tile.dataset.plate);
       plates[i] = Object.assign({}, paper.figures[i - 1], { image: tile.href });

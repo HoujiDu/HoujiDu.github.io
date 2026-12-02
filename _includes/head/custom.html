@@ -17,4 +17,8 @@
 {% if page.layout == "home" or page.permalink == "/publications/" or page.permalink == "/research/" or page.permalink == "/experience/" or page.permalink == "/teaching/" or page.permalink == "/honors/" or page.permalink == "/cv/" %}
 <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}"/>
 {% endif %}
+{% if page.layout == "home" or page.permalink == "/publications/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile-motion.css' | relative_url }}"/>
+<script defer src="{{ '/assets/js/profile-motion.js' | relative_url }}"></script>
+{% endif %}
 <script defer src="{{ base_path }}/assets/js/polish.js"></script>

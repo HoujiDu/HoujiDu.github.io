@@ -1,7 +1,7 @@
 {% assign paper = include.pub %}
 <article class="profile-paper" id="paper-{{ paper.id }}" data-paper="{{ paper.id }}" data-year="{{ paper.year }}">
   <a class="paper-cover" href="{{ paper.cover | relative_url }}" data-plate="0" aria-label="Explore {{ paper.short_title | escape }} and its illustrations">
-    <img src="{{ paper.cover | relative_url }}" width="1200" height="675" loading="lazy" alt="{{ paper.cover_alt | escape }}">
+    <img src="{{ paper.cover | relative_url }}" width="1200" height="800" loading="lazy" alt="{{ paper.cover_alt | escape }}">
     <span class="cover-open" aria-hidden="true">↗</span>
   </a>
   <div class="paper-copy">

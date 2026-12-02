@@ -23,8 +23,7 @@ redirect_from:
     </nav>
   </div>
   <figure class="profile-visual">
-    <figcaption>Research focus</figcaption>
-    <img src="{{ '/images/visuals/research-overview.webp' | relative_url }}" width="1200" height="758" fetchpriority="high" alt="Three research themes. Scientific signals are represented in time and frequency, tensor methods extract low-rank structure, and temporal learning groups long event streams into compact context.">
+    <img src="{{ '/images/visuals/research-overview.webp' | relative_url }}" width="1320" height="880" fetchpriority="high" alt="A technology illustration for structured machine learning. Blue and cyan modules gather into one folded form over a pale grid.">
   </figure>
 </section>
 
