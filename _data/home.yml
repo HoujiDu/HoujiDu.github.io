@@ -1,45 +1,27 @@
 hero:
   eyebrow: M.S.E. Scientific Computing · University of Pennsylvania
   title: Houji Du
-  lead: I work on structured machine learning and representation learning for high-dimensional, multimodal, and temporally
-    structured data.
-  sublead: My research asks how low-rank geometry, multilinear structure, continuous representations, and temporal continuity
-    can become useful inductive bias—especially when observations are limited, irregular, heterogeneous, or noisy.
-  tags:
-  - Structured Machine Learning
-  - Representation Learning
-  - Tensor & Multilinear Learning
-  - Scientific ML
-  note_title: Research perspective
-  note_body: 'I am most interested in models whose structure explains why they work: compact subspaces, constrained representations,
-    coordinate-aware fields, and state-transition reasoning rather than purely black-box prediction.'
-about:
-  heading: Structure is part of the problem—not a preprocessing detail.
-  body: I am an M.S.E. student in Scientific Computing at the University of Pennsylvania. My primary interests are structured
-    machine learning, representation learning, and learning under limited or irregular data. I study how explicit assumptions
-    about geometry, rank, temporal continuity, and multilinear interactions can make models more stable, interpretable, and
-    data-efficient.
-  background: My work spans tensor decomposition and subspace learning, continuous representations for irregular multidimensional
-    data, temporal decision modeling, and multimodal signals. I use biomedical imaging, clinical records, EEG, hyperspectral
-    data, and scientific signals as demanding testbeds for general machine-learning questions in structure, generalization,
-    and data efficiency.
+  lead: Machine learning with structured representations.
+  sublead: I study what models should preserve when they compress observations or make predictions over time. My recent work models medication changes across visits and compresses long behavior histories.
 research_themes:
 - number: '01'
-  icon: fa-cubes
-  title: Structured Representation Learning
-  text: How should low-rank, orthogonality, non-negativity, subspaces, and other structural priors be encoded when they carry
-    real semantic meaning? I am interested in constraints that shape representations without turning them into rigid engineering
-    heuristics.
-- number: '02'
-  icon: fa-microchip
-  title: Tensor, Continuous & Scientific ML
-  text: I study high-order and irregular data through compact multilinear structure, coordinate-conditioned representations,
-    and continuous factor fields—connecting classical tensor models with modern implicit neural representations.
-- number: '03'
   icon: fa-clock
-  title: Temporal & Multimodal Learning
-  text: 'For longitudinal decisions and cross-subject signals, I focus on continuity, shared latent structure, and context-dependent
-    change: what should remain stable, what should adapt, and how structure should evolve across time or modalities.'
+  id: temporal
+  title: Sequence Modeling
+  text: For long histories and longitudinal decisions, I study which interactions to retain under compression and which parts
+    of a state should change over time.
+- number: '02'
+  icon: fa-cubes
+  id: representation
+  title: Structured Representation Learning
+  text: Shared subspaces and representative subsets can preserve patterns across heterogeneous observations. I study what these
+    representations retain for downstream tasks in brain imaging and neural signals.
+- number: '03'
+  icon: fa-microchip
+  id: tensor
+  title: Structural Priors and Optimization
+  text: Low rank, orthogonality, and non-negativity encode assumptions about a representation. I use tensor factorization and
+    coordinate-based models to study how structural priors shape the geometry of learned factors and how we optimize them.
 research_projects:
 - label: Representation Learning
   title: Continuous tensor representations for irregular data
@@ -69,19 +51,82 @@ research_projects:
   status: Ongoing research
   icon: fa-users
 selected_publications:
+- year: '2027'
+  title: 'EDIT-Med: Prescription Editing Decisions Informed by Individualized Context and Cohort Transition Memory'
+  authors_html: <strong>Houji Du</strong>, Qidong Liu, Luodi Chen, Yuanshao Zhu, Ni Zhang, Chen Li, Ye Li
+  venue: AAAI Conference on Artificial Intelligence
+  venue_short: AAAI 2027
+  note: Accepted
+  summary: Models longitudinal medication recommendation as edits to a patient’s previous prescription.
+  id: edit
+  lead_author: true
+  short_title: EDIT-Med
+  topic: Medical AI
+  cover: /images/visuals/plate-edit.webp
+  cover_caption: Regimens across visits
+  cover_alt: An illustrated clipboard with a prescription grid, colored tabs, two rows of capsules, and one empty slot.
+  figures:
+    - image: /images/visuals/pub-aaai2027-edit-med.webp
+      label: Clinical example
+      caption: The EDIT-Med cartoon follows a patient’s prior regimen, individual context, and cohort memory to illustrate keep, remove, and add decisions.
+    - image: /images/visuals/edit-method.webp
+      label: Model architecture
+      caption: EDIT-Med scores candidate edits using patient evidence and cohort transitions, then selects the next regimen.
+- year: '2027'
+  title: 'Trade Item- and Sequence-level Interactions: Adaptive Compression with Memory-guided Cross-attention for Group-level Ultra-sequence CTR Prediction'
+  authors_html: Qidong Liu, Gengnan Wang, Zhichen Liu, Yejing Wang, <strong>Houji Du</strong>, Tao Qin, Chen Li
+  venue: AAAI Conference on Artificial Intelligence
+  venue_short: AAAI 2027
+  note: Accepted
+  summary: Uses adaptive compression and memory-guided cross-attention to model long user histories for click-through rate prediction.
+  id: ctr
+  short_title: ACM
+  topic: Sequence modeling
+  cover: /images/visuals/plate-ctr.webp
+  cover_caption: Patterns in long click histories
+  cover_alt: A curved ribbon of illustrated content tiles gathers into groups of related items.
+  figures:
+    - image: /images/visuals/acm-method.webp
+      label: Model architecture
+      caption: ACM groups neighboring behaviors, compresses complementary interests, and applies memory-guided target interaction.
+    - image: /images/visuals/pub-aaai2027-acm.webp
+      label: Interaction scales
+      caption: The paper compares item-level, sequence-level, and group-level interactions in click-through rate prediction.
+- year: '2026'
+  title: Multi-Class Imagined Speech Decoding by Band-Metric EEG Tensor Decomposition
+  authors_html: Fei He, <strong>Houji Du</strong>, Da Shen, Qun Wan, Chao Zhang, Yipeng Liu
+  venue: International Conference on Signal Processing Systems (ICSPS)
+  venue_short: ICSPS 2026
+  note: Conference Paper
+  summary: Uses band-metric EEG tensor decomposition to distinguish multiple imagined speech classes.
+  id: eeg
+  short_title: Band-metric EEG
+  topic: Neural signals
+  cover: /images/visuals/plate-eeg.webp
+  cover_caption: Imagined speech in EEG
+  cover_alt: An illustrated EEG sensor cap and signal traces evoke imagined speech decoding.
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
-  authors_html: <strong>Houji Du</strong>, Fei He, Bo Liu, Ce Zhu, Yipeng Liu*
+  authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*
+  author_note: '&dagger; Equal contribution'
   venue: IEEE International Conference on Multimedia and Expo (ICME)
   venue_short: ICME 2026
   note: Conference Paper
-  url: https://2026.ieeeicme.org/
-  link_label: ICME 2026
-  image: /images/visuals/pub-icme2026-mrs-tsl.png
   highlight: Finding
   summary: A compact representative subset can preserve the dominant structural subspace of a high-dimensional cohort. The
     work reframes sample reduction as a structural choice when additional heterogeneous observations can destabilize non-convex
     factorization.
+  id: subset
+  lead_author: true
+  short_title: MRS-TSL
+  topic: Neuroimaging
+  cover: /images/visuals/plate-subset.webp
+  cover_caption: Shared structure in brain imaging
+  cover_alt: Two highlighted brain-scan illustrations lift above a repeated grid of scans.
+  figures:
+    - image: /images/visuals/pub-icme2026-mrs-tsl.png
+      label: Subset selection
+      caption: The paper’s overview connects brain tensors, representative subset sampling, tensor subspace learning, and downstream evaluation.
 - year: '2025'
   title: Incrementally Constrained Tucker Decomposition for Feature Extraction of Structural Diffusion Tensor Imaging Data
   authors_html: Fei He&dagger;, <strong>Houji Du</strong>&dagger;, Fan Zhang, Yipeng Liu, Ce Zhu
@@ -90,13 +135,23 @@ selected_publications:
   venue_short: ICME 2025
   note: Conference Paper
   url: https://doi.org/10.1109/ICME59968.2025.11210044
-  link_label: IEEE / DOI
-  source_url: https://dblp.org/rec/conf/icmcs/HeDZLZ25
-  source_label: DBLP
-  image: /images/visuals/pub-icme2025-ictd.png
+  link_label: IEEE
   highlight: Finding
-  summary: Structural constraints need not be imposed all at once. Introducing them progressively can guide Tucker decomposition
-    toward representations that are better aligned with the intended geometry of the data.
+  summary: ICTD progressively imposes orthogonality and non-negativity on Tucker factors for structural diffusion imaging and uses entanglement entropy to evaluate the extracted features.
+  id: diffusion
+  lead_author: true
+  short_title: Incremental Tucker
+  topic: Diffusion imaging
+  cover: /images/visuals/plate-diffusion.webp
+  cover_caption: Structure in diffusion imaging
+  cover_alt: Blue and cyan strands cross over an illustrated brain slice, alongside a small spectrum motif.
+  figures:
+    - image: /images/visuals/pub-icme2025-ictd.png
+      label: Incremental constraints
+      caption: The diagram shows Tucker factors as constraints are introduced in stages for diffusion tensor imaging.
+    - image: /images/visuals/ictd-entropy.webp
+      label: Entanglement entropy
+      caption: Original ICTD figure comparing entanglement entropy across individuals and constraint settings.
 - year: '2025'
   title: Flexibly Constrained Tucker Decomposition for High-Order Spectral Analysis
   authors_html: Fei He, <strong>Houji Du</strong>, Nipon Theera-Umpon, Yipeng Liu, Ce Zhu
@@ -104,14 +159,23 @@ selected_publications:
   venue_short: MMSP 2025
   note: Conference Paper
   url: https://doi.org/10.1109/MMSP64401.2025.11324423
-  link_label: IEEE / DOI
-  source_url: https://dblp.org/rec/conf/mmsp/HeDTLZ25
-  source_label: DBLP
-  image: /images/visuals/pub-mmsp2025-fctd-fig1.png
-  image_secondary: /images/visuals/pub-mmsp2025-fctd-fig2.png
+  link_label: IEEE
   highlight: Finding
   summary: Rigid orthogonality can hide useful structure. Relaxing constraint strength independently across modes gives the
     representation room to adapt while retaining an interpretable multilinear prior.
+  id: spectral
+  short_title: Flexible Tucker
+  topic: Spectral analysis
+  cover: /images/visuals/plate-spectral.webp
+  cover_caption: Flexible structure in spectral analysis
+  cover_alt: Three panels with different line patterns sit among sweeping illustrated waves.
+  figures:
+    - image: /images/visuals/pub-mmsp2025-fctd-fig1.png
+      label: Spectral tensors
+      caption: EEG and speech signals are organized into high-order spectral tensors.
+    - image: /images/visuals/pub-mmsp2025-fctd-fig2.png
+      label: Constrained bases
+      caption: The Tucker representation separates a compressed spectral tensor and basis matrices with constraints.
 experience:
 - period: 2026 — Present
   icon: fa-clock
@@ -161,8 +225,10 @@ teaching:
   tag: Mathematical modeling
 featured_honors:
 - year: '2025'
+  id: dyssense
   title: China International College Students’ Innovation Competition
-  detail: International Project · National Bronze Award · DysSense
+  detail: National Bronze Award · International Projects, Higher Education Main Track · DysSense
+  image: /images/visuals/honor-dyssense.webp
   icon: fa-trophy
   challenge: Build a non-invasive, portable system that could turn heterogeneous swallowing-related signals into a coherent
     computational representation for risk screening.
@@ -178,8 +244,10 @@ featured_honors:
   secondary_url: https://www.gla.uestc.edu.cn/__local/1/AF/51/764A3C9AE66B07E5D983E30C2FC_FE377BFF_1787279.pdf
   secondary_label: College report
 - year: '2024'
+  id: robocup
   title: China Robot Competition & RoboCup China Open
   detail: National Second Prize · Vehicle-Based Intelligent Material Handling
+  image: /images/visuals/honor-robocup.webp
   icon: fa-robot
   challenge: Design a reliable autonomous material-handling robot that could perceive lanes and objects, localize against
     visual markers, navigate in real time, and execute manipulation tasks on embedded hardware.
@@ -192,40 +260,55 @@ featured_honors:
   source_label: UESTC official report
 programs:
 - period: Selective undergraduate cohort
+  id: robotics-engineering-honors-program
   title: Robotics Engineering Honors Program
+  image: /images/visuals/honor-robotics-program.webp
   organization: University of Electronic Science and Technology of China
   description: Selected into an intensive robotics-oriented training track combining advanced mathematics, robotics and control,
     machine learning, research exposure, and competition-driven engineering. The program strengthened my ability to move between
     algorithm design, systems implementation, and research-oriented technical work.
   icon: fa-cogs
-- period: Completed credential
-  title: Outstanding Engineer Program
-  organization: University of Electronic Science and Technology of China · Ministry of Education framework
-  description: Completed an engineering-excellence credential centered on rigorous foundations, interdisciplinary technical
-    training, system implementation, and sustained project practice, complementing my research work with broader engineering
-    execution and system-building experience.
+- period: Jun 2026
+  id: robotics-elite-program
+  title: Certified Graduate, Robotics Elite Program
+  organization: Ministry of Education of the People’s Republic of China
+  description: Completed the Robotics Elite track of the Excellent Engineer Education and Training Program.
   icon: fa-certificate
+  featured: true
+  source_url: https://www.linkedin.com/in/houji-du
+- period: Jun 2026
+  id: honors-research-certificate
+  title: Honors Research Certificate
+  organization: University of Electronic Science and Technology of China
+  description: Recognized by UESTC’s Undergraduate Honors Program for research, academic competitions, and innovation.
+  icon: fa-award
+  featured: true
+  source_url: https://www.linkedin.com/in/houji-du
 honors:
 - year: 3×
+  id: leadership-scholarship
   title: Leadership Scholarship
   detail: Top 1%
   icon: fa-trophy
 - year: 2×
+  id: comprehensive-merit-scholarship
   title: Comprehensive Merit Scholarship
   detail: Top 5%
   icon: fa-medal
 - year: 1×
+  id: technology-innovation-scholarship
   title: Technology Innovation Scholarship
   detail: Top 5%
   icon: fa-lightbulb
 - year: 3×
+  id: outstanding-student-award
   title: Outstanding Student Award
   detail: Top 30%
   icon: fa-award
 honors_all:
 - year: '2025'
   title: China International College Students’ Innovation Competition
-  detail: International Project · National Bronze Award · DysSense
+  detail: National Bronze Award · International Projects, Higher Education Main Track · DysSense
 - year: '2024'
   title: China Robot Competition & RoboCup China Open
   detail: National Second Prize · Vehicle-Based Intelligent Material Handling
@@ -261,16 +344,9 @@ foundations:
 - label: Graduate-level Mathematics
   value: Engineering Differential Geometry · 100
 - label: Graduate-level Mathematics
-  value: Matrix Theory · 85
+  value: Matrix Theory · A
 - label: Core technical thread
   value: Low-rank modeling · optimization · representation learning
-public_records:
-- label: LinkedIn
-  url: https://www.linkedin.com/in/houji-du
-- label: Researchr publication index
-  url: https://researchr.org/alias/houji-du
-- label: GitHub
-  url: https://github.com/HoujiDu
 skills:
 - group: Programming
   items: Python · MATLAB · C++ · C · Java · JavaScript (basic)

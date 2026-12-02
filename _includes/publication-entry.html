@@ -1,40 +1,27 @@
-<article class="publication-entry publication-entry--card">
-  <figure class="publication-entry__media{% if include.pub.image_secondary %} publication-entry__media--pair{% endif %}">
-    <div class="publication-entry__media-grid">
-      {% if include.pub.image %}
-      <img class="publication-entry__figure" src="{{ base_path }}{{ include.pub.image }}" alt="Figure from {{ include.pub.title }}" loading="lazy">
-      {% endif %}
-      {% if include.pub.image_secondary %}
-      <img class="publication-entry__figure" src="{{ base_path }}{{ include.pub.image_secondary }}" alt="Additional figure from {{ include.pub.title }}" loading="lazy">
-      {% endif %}
-    </div>
-  </figure>
-
-  <div class="publication-entry__body">
-    <div class="publication-entry__meta">
-      <span class="venue-badge">{{ include.pub.venue_short }}</span>
-      {% if include.pub.note %}<span class="publication-entry__type">{{ include.pub.note }}</span>{% endif %}
-      <span class="publication-entry__year-chip">{{ include.pub.year }}</span>
-    </div>
-
-    <h3 class="publication-entry__title">
-      <a href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer">{{ include.pub.title }}</a>
-    </h3>
-
-    {% if include.pub.authors_html %}<p class="publication-entry__authors">{{ include.pub.authors_html }}</p>{% endif %}
-    {% if include.pub.author_note %}<p class="publication-entry__author-note">{{ include.pub.author_note }}</p>{% endif %}
-    <p class="publication-entry__venue">{{ include.pub.venue }}</p>
-
-    {% if include.pub.summary %}
-    <div class="publication-entry__insight">
-      <p class="publication-entry__insight-label"><i class="fas fa-lightbulb" aria-hidden="true"></i> {{ include.pub.highlight | default: "Highlight" }}</p>
-      <p>{{ include.pub.summary }}</p>
+{% assign paper = include.pub %}
+<article class="profile-paper" id="paper-{{ paper.id }}" data-paper="{{ paper.id }}" data-year="{{ paper.year }}">
+  <a class="paper-cover" href="{{ paper.cover | relative_url }}" data-plate="0" aria-label="Explore {{ paper.short_title | escape }} and its illustrations">
+    <img src="{{ paper.cover | relative_url }}" width="1200" height="800" loading="lazy" alt="{{ paper.cover_alt | escape }}">
+    <span class="cover-open" aria-hidden="true">↗</span>
+  </a>
+  <div class="paper-copy">
+    <p class="paper-caption">{{ paper.cover_caption | escape }}</p>
+    <p class="paper-meta"><strong>{{ paper.venue_short | escape }}</strong><span>{{ paper.topic | escape }}</span></p>
+    <h3>{{ paper.title | escape }}</h3>
+    <p class="paper-authors">{{ paper.authors_html }}{% if paper.author_note %}<small>{{ paper.author_note }}</small>{% endif %}</p>
+    <footer class="paper-actions">
+      <button type="button" data-plate="0" hidden>View figures <span aria-hidden="true">↗</span></button>
+      {% if paper.url %}<a href="{{ paper.url | escape }}">{{ paper.link_label | default: "Paper" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </footer>
+    {% if paper.figures %}
+    <div class="paper-methods" role="group" aria-label="Original figures">
+      {% for fig in paper.figures %}
+      <a href="{{ fig.image | relative_url }}" data-plate="{{ forloop.index }}" aria-label="View {{ paper.short_title | escape }}, {{ fig.label | escape }}">
+        <img src="{{ fig.image | relative_url }}" alt="" loading="lazy">
+        <span>{{ fig.label | escape }}</span>
+      </a>
+      {% endfor %}
     </div>
     {% endif %}
-
-    <div class="publication-entry__actions publication-entry__actions--multi">
-      <a class="home-button home-button--small" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i> <i class="fas fa-link" aria-hidden="true"></i> {{ include.pub.link_label | default: "Paper" }} <span aria-hidden="true">↗</span></a>
-      {% if include.pub.source_url %}<a class="text-link text-link--source" href="{{ include.pub.source_url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-link" aria-hidden="true"></i> <i class="fas fa-book-open" aria-hidden="true"></i> {{ include.pub.source_label | default: "Publication record" }} <span aria-hidden="true">↗</span></a>{% endif %}
-    </div>
   </div>
 </article>

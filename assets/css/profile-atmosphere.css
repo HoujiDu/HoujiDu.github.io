@@ -1,0 +1,82 @@
+@media screen {
+  body:has(> :is(.profile-home, .profile-publications, .profile-inner)) {
+    --profile-atmosphere-grid: color-mix(in srgb, var(--muted) 12%, transparent);
+    --profile-atmosphere-link: color-mix(in srgb, var(--accent) 30%, transparent);
+    --profile-atmosphere-node: color-mix(in srgb, var(--accent) 42%, transparent);
+    --profile-atmosphere-highlight: color-mix(in srgb, var(--copper) 63%, transparent);
+    --profile-atmosphere-wash: color-mix(in srgb, var(--accent) 9%, transparent);
+    --profile-atmosphere-offset: clamp(-194px, 50vw - 780px, -40px);
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 98% 0%, var(--profile-atmosphere-wash), transparent 44rem),
+      radial-gradient(ellipse at -5% 45%, var(--profile-atmosphere-wash), transparent 36rem),
+      linear-gradient(90deg, transparent, var(--paper) 36% 64%, transparent),
+      repeating-linear-gradient(90deg, var(--profile-atmosphere-grid) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(var(--profile-atmosphere-grid) 0 1px, transparent 1px 32px),
+      var(--paper);
+  }
+
+  /* Orthogonal connections and sampled entries on a 32px matrix. */
+  body:has(> :is(.profile-home, .profile-publications, .profile-inner))::before,
+  body:has(> :is(.profile-home, .profile-publications, .profile-inner))::after {
+    --node: radial-gradient(circle closest-side, var(--profile-atmosphere-node) 45%, transparent 65%);
+    --highlight: radial-gradient(circle closest-side, var(--profile-atmosphere-highlight) 50%, transparent 67%);
+    --link: linear-gradient(var(--profile-atmosphere-link), var(--profile-atmosphere-link));
+    position: fixed;
+    z-index: -1;
+    width: 256px;
+    height: 344px;
+    content: "";
+    pointer-events: none;
+    background:
+      var(--highlight) 147px 131px / 10px 10px,
+      var(--highlight) 211px 227px / 10px 10px,
+      var(--node) 52px 68px / 8px 8px,
+      var(--node) 116px 68px / 8px 8px,
+      var(--node) 212px 68px / 8px 8px,
+      var(--node) 212px 132px / 8px 8px,
+      var(--node) 84px 164px / 8px 8px,
+      var(--node) 84px 228px / 8px 8px,
+      var(--node) 180px 228px / 8px 8px,
+      var(--node) 180px 292px / 8px 8px,
+      var(--link) 56px 72px / 64px 1px,
+      var(--link) 120px 72px / 1px 64px,
+      var(--link) 120px 136px / 96px 1px,
+      var(--link) 216px 72px / 1px 160px,
+      var(--link) 88px 232px / 128px 1px,
+      var(--link) 88px 168px / 1px 64px,
+      var(--link) 184px 232px / 1px 64px,
+      repeating-linear-gradient(90deg, var(--profile-atmosphere-grid) 0 1px, transparent 1px 32px) 24px 40px / 224px 288px,
+      repeating-linear-gradient(var(--profile-atmosphere-grid) 0 1px, transparent 1px 32px) 24px 40px / 224px 288px;
+    background-repeat: no-repeat;
+    mask-image: radial-gradient(ellipse at 65% 46%, #000 26%, #000b 49%, transparent 81%);
+  }
+
+  body:has(> :is(.profile-home, .profile-publications, .profile-inner))::before {
+    inset-block-start: clamp(2rem, 15vh, 9rem);
+    inset-inline-start: var(--profile-atmosphere-offset);
+  }
+
+  body:has(> :is(.profile-home, .profile-publications, .profile-inner))::after {
+    inset-block-end: clamp(0rem, 7vh, 5rem);
+    inset-inline-end: var(--profile-atmosphere-offset);
+    opacity: .8;
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 40rem) {
+    body:has(> :is(.profile-home, .profile-publications, .profile-inner)) {
+      --profile-atmosphere-offset: -208px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(> :is(.profile-home, .profile-publications, .profile-inner))::before {
+      transform: translateY(calc(var(--profile-scroll-progress, 0) * -48px));
+    }
+
+    body:has(> :is(.profile-home, .profile-publications, .profile-inner))::after {
+      transform: translateY(calc(var(--profile-scroll-progress, 0) * 36px)) scaleX(-1);
+    }
+  }
+}

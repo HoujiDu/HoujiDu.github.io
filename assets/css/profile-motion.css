@@ -1,0 +1,74 @@
+.profile-reading-progress {
+  display: none;
+}
+
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading {
+  position: relative;
+}
+
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::before,
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -.32rem;
+  inset-inline-start: 0;
+  height: 1px;
+  pointer-events: none;
+}
+
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::before {
+  inset-inline-end: 0;
+  background: linear-gradient(90deg, var(--rule) 72%, transparent);
+}
+
+:is(.profile-home, .profile-publications, .profile-inner) .profile-section__heading::after {
+  width: clamp(3rem, 8vw, 6rem);
+  background:
+    linear-gradient(90deg, var(--accent), var(--copper)) left / calc(100% - 1.4rem) 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--copper) 0 1px, transparent 1px 5px) right / 1rem 100% no-repeat;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .profile-intro__copy :is(h1, .profile-intro__lead),
+  :is(.profile-inner, .profile-publications) .profile-publications__header h1 {
+    animation: profile-title-enter .68s cubic-bezier(.2,.65,.24,1) both;
+  }
+
+  .profile-intro__copy .profile-intro__lead { animation-delay: .08s; }
+
+  .profile-reading-progress {
+    display: block;
+    position: fixed;
+    z-index: 41;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--copper));
+    pointer-events: none;
+    transform: scaleX(var(--profile-scroll-progress, 0));
+    transform-origin: left;
+  }
+
+  .profile-section__heading.profile-heading-in-view > h2 {
+    animation: profile-heading-enter .55s cubic-bezier(.2, .75, .25, 1) both;
+  }
+
+  .profile-section__heading.profile-heading-in-view::after {
+    animation: profile-rule-enter .7s cubic-bezier(.2, .75, .25, 1) both;
+    transform-origin: left;
+  }
+}
+
+@keyframes profile-title-enter {
+  from { opacity: .6; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes profile-heading-enter {
+  from { transform: translateY(7px); }
+  to { transform: none; }
+}
+
+@keyframes profile-rule-enter {
+  from { transform: scaleX(.18); }
+  to { transform: none; }
+}

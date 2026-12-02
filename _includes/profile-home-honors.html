@@ -1,0 +1,35 @@
+<section class="profile-section profile-home-honors" id="honors" aria-labelledby="honors-heading">
+  <header class="profile-section__heading">
+    <h2 id="honors-heading">Selected honors</h2>
+    <a href="{{ '/honors/' | relative_url }}">Honors &amp; programs <span aria-hidden="true">→</span></a>
+  </header>
+
+  {% assign honors_path = '/honors/' | relative_url %}
+  <div class="profile-awards-grid">
+    {% for item in site.data.home.featured_honors %}
+    {% assign award = item.detail | split: ' · ' | first %}
+    <article class="profile-award-card">
+      <a class="profile-award-card__link" href="{{ honors_path }}#{{ item.id | escape }}">
+        <div class="profile-award-card__art">
+          <img src="{{ item.image | relative_url }}" width="1080" height="720" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="profile-award-card__copy">
+          <p class="profile-award-card__meta"><strong>{{ award | escape }}</strong><span>{{ item.year | escape }}</span></p>
+          <h3>{{ item.title | escape }} <span aria-hidden="true">→</span></h3>
+          <p>{{ item.detail | remove_first: award | remove_first: ' · ' | escape }}</p>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <ul class="profile-honor-badges">
+    {% for item in site.data.home.honors %}
+    <li><a href="{{ honors_path }}#{{ item.id | escape }}"><strong>{{ item.year | escape }}</strong> {{ item.title | escape }} <small>{{ item.detail | escape }}</small></a></li>
+    {% endfor %}
+    {% assign featured_programs = site.data.home.programs | where: 'featured', true %}
+    {% for item in featured_programs %}
+    <li><a href="{{ honors_path }}#{{ item.id | escape }}">{{ item.title | escape }} <small>{{ item.period | escape }}</small></a></li>
+    {% endfor %}
+  </ul>
+</section>

@@ -5,7 +5,6 @@ category: conferences
 permalink: /publication/2026-icme-mrs-tsl/
 date: 2026-01-01
 venue: "2026 IEEE International Conference on Multimedia and Expo (ICME)"
-paperurl: "https://2026.ieeeicme.org/"
 citation: '<strong>Houji Du</strong>, Fei He, Bo Liu, Ce Zhu, and Yipeng Liu. "Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset." <i>IEEE ICME</i>, 2026.'
 author_profile: false
 share: false
