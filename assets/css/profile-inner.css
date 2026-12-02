@@ -34,7 +34,6 @@ body:has(> :is(.profile-home, .profile-publications, .profile-inner)) .greedy-na
 
 .profile-inner .profile-publications__header > p:not(.profile-eyebrow) {
   max-width: 67ch;
-  font-size: .94rem;
 }
 
 .profile-inner-grid {
@@ -54,7 +53,7 @@ body:has(> :is(.profile-home, .profile-publications, .profile-inner)) .greedy-na
 .profile-inner-card :is(h2, h3), .profile-inner-list h3 {
   margin: 0 0 .35rem;
   color: var(--ink);
-  font-size: clamp(1rem, 2vw, 1.34rem);
+  font-size: clamp(1.08rem, 2vw, 1.34rem);
   line-height: 1.25;
   letter-spacing: -.025em;
 }
@@ -63,8 +62,8 @@ body:has(> :is(.profile-home, .profile-publications, .profile-inner)) .greedy-na
 .profile-inner-facts {
   margin: .3rem 0 .6rem;
   color: var(--muted);
-  font-size: .84rem;
-  line-height: 1.57;
+  font-size: var(--profile-body-size);
+  line-height: 1.6;
 }
 
 .profile-inner-card > :last-child, .profile-inner-list article > :last-child { margin-bottom: 0; }
@@ -111,13 +110,13 @@ body:has(> :is(.profile-home, .profile-publications, .profile-inner)) .greedy-na
   max-width: 45ch;
   margin: .55rem 0 0;
   color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.55;
+  font-size: var(--profile-intro-size);
+  line-height: 1.6;
 }
 
 .profile-illustrated-intro .profile-teaching-intro__role {
   color: var(--ink);
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   font-weight: 650;
 }
 

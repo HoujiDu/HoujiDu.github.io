@@ -11,7 +11,7 @@ redirect_from:
   <header class="profile-publications__header">
     <p class="profile-eyebrow">Curriculum vitae</p>
     <h1>Houji Du</h1>
-    <p>M.S.E. Scientific Computing student at the University of Pennsylvania working on structured machine learning, representation learning, tensor methods, scientific machine learning, and temporal modeling.</p>
+    <p>M.S.E. Scientific Computing student at the University of Pennsylvania. My research interests include structured representations, relational and temporal modeling, and scientific machine learning.</p>
     <nav class="profile-actions" aria-label="Contact and profile links">
       <a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
       <a href="https://github.com/{{ site.author.github | escape }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>

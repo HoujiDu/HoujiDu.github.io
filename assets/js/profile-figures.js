@@ -54,8 +54,6 @@
   let plates = [];
   let index = 0;
   let opener;
-  document.querySelectorAll('.paper-actions button').forEach(button => button.hidden = false);
-
   function selectPlate(position) {
     index = (position + plates.length) % plates.length;
     const plate = plates[index];

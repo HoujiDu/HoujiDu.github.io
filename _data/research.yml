@@ -1,5 +1,6 @@
 keywords:
   temporal-modeling: Sequence modeling
+  interaction-modeling: Interaction modeling
   sequence-compression: Sequence compression
   health-records: Health records
   low-rank: Low-rank modeling
@@ -10,26 +11,26 @@ keywords:
 
 directions:
   - id: temporal
-    title: Sequence modeling
-    question: What should a model retain from the past when it predicts what comes next?
+    title: Relational and temporal modeling
+    question: Which interactions and temporal dependencies matter when a model compresses a long history or predicts what changes next?
     image: /images/visuals/plate-ctr.webp
     projects:
       - id: prescription-transitions
         title: Prescription transitions across visits
-        question: How can a recommendation model capture both treatment continuity and changes between visits?
+        question: How can past decisions and current observations inform updates to an existing state?
         method: EDIT-Med scores which medications to keep, remove, or add to the previous regimen using the patient’s current context and transition patterns from a cohort.
         keywords: [temporal-modeling, health-records]
         papers: [edit]
       - id: long-behavior-sequences
         title: Learning from very long behavior histories
-        question: Which details in a long history of clicks matter when predicting a response to a new item?
-        method: ACM groups neighboring behaviors, compresses related interests, and uses memory-guided cross-attention to connect those groups to the target item.
-        keywords: [temporal-modeling, sequence-compression]
+        question: How can a model compress a long behavior history while preserving interactions between past behaviors and a candidate item?
+        method: ACM groups neighboring behaviors, compresses related interests, and uses memory-guided cross-attention to model interactions between those groups and the target item for click-through rate prediction.
+        keywords: [temporal-modeling, interaction-modeling, sequence-compression]
         papers: [ctr]
 
   - id: representation
     title: Structured representation learning
-    question: What structure can a model share across observations?
+    question: Which patterns in scientific and multimodal data carry across samples, subjects, or measurement types?
     image: /images/visuals/plate-subset.webp
     projects:
       - id: representative-subsets

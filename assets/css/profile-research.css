@@ -1,6 +1,6 @@
 .profile-research .profile-publications__header > .profile-research__lead {
   color: var(--ink);
-  font-size: clamp(1rem, 2vw, 1.28rem);
+  font-size: clamp(1.2rem, 1.05rem + .55vw, 1.43rem);
   font-weight: 630;
   line-height: 1.35;
 }
@@ -44,7 +44,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: .35rem;
-  font-size: .96rem;
+  font-size: 1.08rem;
   font-weight: 650;
   line-height: 1.22;
 }
@@ -52,8 +52,8 @@
 .research-direction__copy > strong span { color: var(--accent); }
 .research-direction__copy > span {
   color: var(--muted);
-  font-size: .76rem;
-  line-height: 1.4;
+  font-size: var(--profile-body-size);
+  line-height: 1.5;
 }
 .profile-research .research-direction:is(:hover, :focus-visible) { border-color: var(--accent); }
 .research-direction:is(:hover, :focus-visible) strong { text-decoration: underline; }
@@ -106,7 +106,7 @@
 .research-project-card h4 {
   margin: 0 0 .62rem;
   color: var(--ink);
-  font-size: clamp(1rem, 1.9vw, 1.22rem);
+  font-size: clamp(1.08rem, 1.9vw, 1.22rem);
   font-weight: 650;
   line-height: 1.22;
   letter-spacing: -.018em;
@@ -122,15 +122,15 @@
 .research-project-card__notes dt {
   margin: 0 0 .12rem;
   color: var(--ink);
-  font-size: .74rem;
+  font-size: .84rem;
   font-weight: 700;
 }
 
 .research-project-card__notes dd {
   margin: 0;
   color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.5;
+  font-size: var(--profile-body-size);
+  line-height: 1.6;
 }
 
 .research-project-card__keywords, .research-project-card__papers {
@@ -184,8 +184,8 @@
   max-width: 65ch;
   margin: 0 0 .95rem;
   color: var(--muted);
-  font-size: .86rem;
-  line-height: 1.5;
+  font-size: var(--profile-intro-size);
+  line-height: 1.6;
 }
 
 .profile-research .research-system {

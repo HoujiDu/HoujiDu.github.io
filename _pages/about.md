@@ -2,7 +2,7 @@
 layout: home
 permalink: /
 title: "Houji Du — Structured Machine Learning & Representation Learning"
-description: "Houji Du is an M.S.E. Scientific Computing student at the University of Pennsylvania working on structured machine learning, representation learning, tensor methods, and scientific ML."
+description: "Houji Du is an M.S.E. Scientific Computing student at the University of Pennsylvania interested in structured representation learning, relational and temporal modeling, and scientific machine learning."
 author_profile: false
 redirect_from:
   - /about/
@@ -16,7 +16,7 @@ redirect_from:
     <p class="profile-intro__lead">{{ site.data.home.hero.lead }}</p>
     <p class="profile-intro__description">{{ site.data.home.hero.sublead }}</p>
     <nav class="profile-keywords" aria-label="Research topics">
-      <a href="{{ '/research/#temporal' | relative_url }}" data-visual-topic="temporal">Sequence modeling <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/research/#temporal' | relative_url }}" data-visual-topic="temporal">Relationships &amp; sequences <span aria-hidden="true">↗</span></a>
       <a href="{{ '/research/#representation' | relative_url }}" data-visual-topic="representation">Structured representations <span aria-hidden="true">↗</span></a>
       <a href="{{ '/research/#tensor' | relative_url }}" data-visual-topic="tensor">Structural priors <span aria-hidden="true">↗</span></a>
     </nav>
@@ -41,6 +41,23 @@ redirect_from:
       <span class="profile-visual__note profile-visual__note--temporal">Interactions across a sequence</span>
     </div>
   </figure>
+</section>
+
+<section class="profile-section profile-news" id="news" aria-labelledby="news-heading">
+  <header class="profile-section__heading">
+    <h2 id="news-heading">News</h2>
+  </header>
+  <ul class="profile-news__list">
+    {% for item in site.data.news %}
+    <li>
+      <time datetime="{{ item.year }}">{{ item.year }}</time>
+      <div>
+        <h3><a href="{{ item.link | relative_url }}">{{ item.title | escape }}</a></h3>
+        <p>{{ item.text | escape }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
 <section class="profile-section" id="publications" aria-labelledby="publications-heading">
