@@ -23,11 +23,8 @@ redirect_from:
     </nav>
   </div>
   <figure class="profile-visual">
-    <div class="profile-visual__header">
-      <span>Feature projection</span><span>PCA · 2D</span>
-    </div>
-    <img src="{{ '/images/visuals/digits-pca.webp' | relative_url }}" width="1200" height="760" fetchpriority="high" alt="Scatter plot of the first two principal components for samples of the digits 0, 1, 5, and 6. Colors identify the digit classes.">
-    <figcaption><span>Handwritten digits · 723 samples</span><span><a href="https://doi.org/10.24432/C50P49">Alpaydin &amp; Kaynak, 1998</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+    <figcaption>Research focus</figcaption>
+    <img src="{{ '/images/visuals/research-overview.webp' | relative_url }}" width="1200" height="758" fetchpriority="high" alt="Three research themes. Scientific signals are represented in time and frequency, tensor methods extract low-rank structure, and temporal learning groups long event streams into compact context.">
   </figure>
 </section>
 
