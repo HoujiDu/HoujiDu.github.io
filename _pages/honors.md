@@ -48,6 +48,7 @@ description: "Selected competition awards, technical programs, and academic dist
         <h3>{{ item.title }}</h3>
         <p class="credential-card__org">{{ item.organization }}</p>
         <p>{{ item.description }}</p>
+        {% if item.source_url %}<p><a class="text-link" href="{{ item.source_url | escape }}">LinkedIn honors <span aria-hidden="true">↗</span></a></p>{% endif %}
       </article>
       {% endfor %}
     </div>

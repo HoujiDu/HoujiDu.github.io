@@ -14,4 +14,7 @@
 
 <!-- Final visual polish layer: intentionally loaded after main.css -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/polish.css"/>
+{% if page.layout == "home" or page.permalink == "/publications/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}"/>
+{% endif %}
 <script defer src="{{ base_path }}/assets/js/polish.js"></script>

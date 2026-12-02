@@ -5,28 +5,29 @@ permalink: /publications/
 description: "Publications by Houji Du in structured machine learning, tensor methods, representation learning, and scientific ML."
 ---
 
-<main class="research-page research-page--wide research-page--decorated research-page--publications" id="main" role="main">
-  <div class="library-icon-motif" aria-hidden="true"><i class="fas fa-book-open"></i><i class="fas fa-file-alt"></i><i class="fas fa-link"></i><i class="fas fa-lightbulb"></i></div>
-  <header class="academic-page-hero">
-    <p class="section-kicker"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</p>
-    <h1>Published work.</h1>
-    <div class="academic-page-hero__grid">
-      <p class="academic-page-hero__lead">My published work develops structured representations for high-order and scientific data, emphasizing representation design, structural priors, stability, and downstream behavior.</p>
-      <p>The entries foreground the conceptual result behind each method and link directly to publisher, conference, or bibliographic records.</p>
-    </div>
-    <div class="record-links" aria-label="Public research records">
-      {% for item in site.data.home.public_records %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-link" aria-hidden="true"></i> {{ item.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
-    </div>
+<main class="profile-publications" id="main" role="main">
+  <header class="profile-publications__header">
+    <h1>Publications</h1>
+    <p>Research in structured representation learning, scientific ML, and temporal modeling.</p>
+    <nav class="profile-actions" aria-label="Related research">
+      <a href="{{ '/research/' | relative_url }}">Research &amp; projects <span aria-hidden="true">→</span></a>
+      {% for item in site.data.home.public_records %}
+      {% if item.label == "Researchr publication index" %}
+      <a href="{{ item.url | escape }}">{{ item.label | escape }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      {% endfor %}
+    </nav>
   </header>
 
-  <section class="research-page__section" aria-label="Conference papers">
-    <div class="publication-list publication-list--cards publication-list--large">
-      {% for pub in site.data.home.selected_publications %}{% include publication-entry.html pub=pub %}{% endfor %}
+  <section class="profile-section" aria-labelledby="papers-heading">
+    <header class="profile-section__heading">
+      <h2 id="papers-heading">Conference papers</h2>
+    </header>
+    <div class="profile-paper-list">
+      {% for pub in site.data.home.selected_publications %}
+      {% include publication-entry.html pub=pub %}
+      {% endfor %}
     </div>
   </section>
-
-  <nav class="page-link-grid" aria-label="Related pages">
-    <a class="page-link-card" href="{{ base_path }}/research/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Research</span><strong>How the papers fit into a broader agenda</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
-    <a class="page-link-card" href="{{ base_path }}/experience/"><span class="page-link-card__icon" aria-hidden="true"><i class="fas fa-flask"></i></span><span>Experience</span><strong>Where the research developed</strong><span class="page-link-card__arrow" aria-hidden="true">→</span></a>
-  </nav>
+  {% include profile-figure-viewer.html %}
 </main>

@@ -37,7 +37,16 @@ redirect_from:
   <section class="cv-section">
     <h2><i class="fas fa-book-open" aria-hidden="true"></i> Publications</h2>
     {% for pub in site.data.home.selected_publications %}
-    <div class="cv-publication"><p><strong>{{ pub.title }}</strong></p><p>{{ pub.authors_html }}</p>{% if pub.author_note %}<p>{{ pub.author_note }}</p>{% endif %}<p><em>{{ pub.venue }}</em>, {{ pub.year }} · <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.link_label | default: "Record" }} ↗</a>{% if pub.source_url %} · <a href="{{ pub.source_url }}" target="_blank" rel="noopener noreferrer">{{ pub.source_label }} ↗</a>{% endif %}</p></div>
+    <div class="cv-publication">
+      <p><strong>{{ pub.title | escape }}</strong></p>
+      <p>{{ pub.authors_html }}</p>
+      {% if pub.author_note %}<p>{{ pub.author_note }}</p>{% endif %}
+      <p>
+        <em>{{ pub.venue | escape }}</em>, {{ pub.year }}
+        {% if pub.url %} · <a href="{{ pub.url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.link_label | default: "Record" | escape }} ↗</a>{% endif %}
+        {% if pub.source_url %} · <a href="{{ pub.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.source_label | escape }} ↗</a>{% endif %}
+      </p>
+    </div>
     {% endfor %}
   </section>
 

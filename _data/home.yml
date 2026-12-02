@@ -1,28 +1,8 @@
 hero:
   eyebrow: M.S.E. Scientific Computing · University of Pennsylvania
   title: Houji Du
-  lead: I work on structured machine learning and representation learning for high-dimensional, multimodal, and temporally
-    structured data.
-  sublead: My research asks how low-rank geometry, multilinear structure, continuous representations, and temporal continuity
-    can become useful inductive bias—especially when observations are limited, irregular, heterogeneous, or noisy.
-  tags:
-  - Structured Machine Learning
-  - Representation Learning
-  - Tensor & Multilinear Learning
-  - Scientific ML
-  note_title: Research perspective
-  note_body: 'I am most interested in models whose structure explains why they work: compact subspaces, constrained representations,
-    coordinate-aware fields, and state-transition reasoning rather than purely black-box prediction.'
-about:
-  heading: Structure is part of the problem—not a preprocessing detail.
-  body: I am an M.S.E. student in Scientific Computing at the University of Pennsylvania. My primary interests are structured
-    machine learning, representation learning, and learning under limited or irregular data. I study how explicit assumptions
-    about geometry, rank, temporal continuity, and multilinear interactions can make models more stable, interpretable, and
-    data-efficient.
-  background: My work spans tensor decomposition and subspace learning, continuous representations for irregular multidimensional
-    data, temporal decision modeling, and multimodal signals. I use biomedical imaging, clinical records, EEG, hyperspectral
-    data, and scientific signals as demanding testbeds for general machine-learning questions in structure, generalization,
-    and data efficiency.
+  lead: Structured machine learning and representation learning for scientific and temporal data.
+  sublead: I study how geometry, low rank, and temporal continuity can help models learn from high-dimensional, irregular, or limited observations.
 research_themes:
 - number: '01'
   icon: fa-cubes
@@ -69,6 +49,43 @@ research_projects:
   status: Ongoing research
   icon: fa-users
 selected_publications:
+- year: '2027'
+  title: 'EDIT-Med: Prescription Editing Decisions Informed by Individualized Context and Cohort Transition Memory'
+  authors_html: <strong>Houji Du</strong>, Qidong Liu, Luodi Chen, Yuanshao Zhu, Ni Zhang, Chen Li, Ye Li
+  venue: AAAI Conference on Artificial Intelligence
+  venue_short: AAAI 2027
+  note: Accepted
+  image: /images/visuals/pub-aaai2027-edit-med.webp
+  image_alt: Original EDIT-Med cartoon showing treatment history, cohort memory, and keep, remove, or add decisions
+  image_secondary: /images/visuals/pub-aaai2027-edit-med-concept.webp
+  image_secondary_alt: Concept illustration of changes across successive prescriptions
+  image_secondary_label: Concept illustration
+  summary: Models longitudinal medication recommendation as edits to a patient’s previous prescription.
+- year: '2027'
+  title: 'Trade Item- and Sequence-level Interactions: Adaptive Compression with Memory-guided Cross-attention for Group-level Ultra-sequence CTR Prediction'
+  authors_html: Qidong Liu, Gengnan Wang, Zhichen Liu, Yejing Wang, <strong>Houji Du</strong>, Tao Qin, Chen Li
+  venue: AAAI Conference on Artificial Intelligence
+  venue_short: AAAI 2027
+  note: Accepted
+  image: /images/visuals/pub-aaai2027-acm.webp
+  image_alt: Original ACM diagram comparing item-, sequence-, and group-level interaction
+  image_secondary: /images/visuals/pub-aaai2027-acm-concept.webp
+  image_secondary_alt: Concept illustration of sequence tokens compressed into groups with memory-guided interactions
+  image_secondary_label: Concept illustration
+  summary: Uses adaptive compression and memory-guided cross-attention to model long user histories for click-through rate prediction.
+- year: '2026'
+  title: Multi-Class Imagined Speech Decoding by Band-Metric EEG Tensor Decomposition
+  authors_html: Fei He, <strong>Houji Du</strong>, Da Shen, Qun Wan, Chao Zhang, Yipeng Liu
+  venue: International Conference on Signal Processing Systems (ICSPS)
+  venue_short: ICSPS 2026
+  note: Conference Paper
+  url: https://www.icsps.org/2026.html
+  link_label: Conference
+  source_url: https://yipengliu.github.io/#publications
+  source_label: Coauthor publication list
+  image: /images/visuals/pub-icsps2026-eeg-concept.webp
+  image_alt: Concept illustration of EEG waveforms organized into tensor slices
+  summary: Uses band-metric EEG tensor decomposition to distinguish multiple imagined speech classes.
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
   authors_html: <strong>Houji Du</strong>, Fei He, Bo Liu, Ce Zhu, Yipeng Liu*
@@ -162,7 +179,7 @@ teaching:
 featured_honors:
 - year: '2025'
   title: China International College Students’ Innovation Competition
-  detail: International Project · National Bronze Award · DysSense
+  detail: National Bronze Award · International Projects, Higher Education Main Track · DysSense
   icon: fa-trophy
   challenge: Build a non-invasive, portable system that could turn heterogeneous swallowing-related signals into a coherent
     computational representation for risk screening.
@@ -198,13 +215,20 @@ programs:
     machine learning, research exposure, and competition-driven engineering. The program strengthened my ability to move between
     algorithm design, systems implementation, and research-oriented technical work.
   icon: fa-cogs
-- period: Completed credential
-  title: Outstanding Engineer Program
-  organization: University of Electronic Science and Technology of China · Ministry of Education framework
-  description: Completed an engineering-excellence credential centered on rigorous foundations, interdisciplinary technical
-    training, system implementation, and sustained project practice, complementing my research work with broader engineering
-    execution and system-building experience.
+- period: Jun 2026
+  title: Certified Graduate, Robotics Elite Program
+  organization: Ministry of Education of the People’s Republic of China
+  description: Completed the Robotics Elite track of the Excellent Engineer Education and Training Program.
   icon: fa-certificate
+  featured: true
+  source_url: https://www.linkedin.com/in/houji-du
+- period: Jun 2026
+  title: Honors Research Certificate
+  organization: University of Electronic Science and Technology of China
+  description: Recognized by UESTC’s Undergraduate Honors Program for research, academic competitions, and innovation.
+  icon: fa-award
+  featured: true
+  source_url: https://www.linkedin.com/in/houji-du
 honors:
 - year: 3×
   title: Leadership Scholarship
@@ -225,7 +249,7 @@ honors:
 honors_all:
 - year: '2025'
   title: China International College Students’ Innovation Competition
-  detail: International Project · National Bronze Award · DysSense
+  detail: National Bronze Award · International Projects, Higher Education Main Track · DysSense
 - year: '2024'
   title: China Robot Competition & RoboCup China Open
   detail: National Second Prize · Vehicle-Based Intelligent Material Handling
@@ -261,7 +285,7 @@ foundations:
 - label: Graduate-level Mathematics
   value: Engineering Differential Geometry · 100
 - label: Graduate-level Mathematics
-  value: Matrix Theory · 85
+  value: Matrix Theory · A
 - label: Core technical thread
   value: Low-rank modeling · optimization · representation learning
 public_records:
