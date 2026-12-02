@@ -25,6 +25,13 @@
 {% if page.permalink == "/" %}
 <link rel="stylesheet" href="{{ '/assets/css/profile-hero.css' | relative_url }}"/>
 {% endif %}
+{% if page.permalink == "/" or page.permalink == "/honors/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile-honors.css' | relative_url }}"/>
+{% endif %}
+{% if page.permalink == "/" or page.permalink == "/research/" %}
+<link rel="stylesheet" href="{{ '/assets/css/profile-keyword-effects.css' | relative_url }}"/>
+<script defer src="{{ '/assets/js/profile-keyword-effects.js' | relative_url }}"></script>
+{% endif %}
 {% if page.permalink == "/research/" %}
 <link rel="stylesheet" href="{{ '/assets/css/profile-research.css' | relative_url }}"/>
 {% endif %}

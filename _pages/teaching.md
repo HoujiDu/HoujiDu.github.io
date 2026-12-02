@@ -6,9 +6,15 @@ description: "Teaching and academic mentorship by Houji Du in artificial intelli
 ---
 
 <main class="profile-inner" id="main" role="main">
-  <header class="profile-publications__header">
-    <h1>Teaching</h1>
-    <p>My teaching ranges from machine-learning labs to team engineering projects and mathematical problem-solving.</p>
+  <header class="profile-publications__header profile-teaching-intro">
+    <div>
+      <h1>Teaching</h1>
+      <p class="profile-teaching-intro__role">Teaching assistant</p>
+      <p>I help students debug experiments, make modeling decisions, and turn technical ideas into working projects.</p>
+    </div>
+    <figure>
+      <img src="{{ '/images/visuals/teaching-ta.webp' | relative_url }}" width="1080" height="720" alt="A teaching assistant and a student working together at a lab workstation.">
+    </figure>
   </header>
 
   <section class="profile-section" aria-labelledby="teaching-appointments-heading">

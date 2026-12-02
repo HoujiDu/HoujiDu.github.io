@@ -60,7 +60,8 @@ redirect_from:
       <h2 id="publications-heading">Publications</h2>
     </header>
     <div class="profile-inner-list">
-      {% for pub in site.data.home.selected_publications %}
+      {% include ordered-publications.html %}
+      {% for pub in ordered_publications %}
       <article>
         <p class="profile-eyebrow">{{ pub.year | escape }}</p>
         <div>

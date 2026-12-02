@@ -1,14 +1,32 @@
 keywords:
+  temporal-modeling: Sequence modeling
+  sequence-compression: Sequence compression
+  health-records: Health records
   low-rank: Low-rank modeling
   shared-subspaces: Shared subspaces
   neural-signals: Neural signals
-  irregular-data: Irregular data
   constraints: Structural constraints
-  temporal-modeling: Temporal modeling
-  health-records: Health records
-  sequence-compression: Sequence compression
+  irregular-data: Irregular data
 
 directions:
+  - id: temporal
+    title: Sequence modeling
+    question: What should a model retain from the past when it predicts what comes next?
+    image: /images/visuals/plate-ctr.webp
+    projects:
+      - id: prescription-transitions
+        title: Prescription transitions across visits
+        question: How can a recommendation model capture both treatment continuity and changes between visits?
+        method: EDIT-Med scores which medications to keep, remove, or add to the previous regimen using the patient’s current context and transition patterns from a cohort.
+        keywords: [temporal-modeling, health-records]
+        papers: [edit]
+      - id: long-behavior-sequences
+        title: Learning from very long behavior histories
+        question: Which details in a long history of clicks matter when predicting a response to a new item?
+        method: ACM groups neighboring behaviors, compresses related interests, and uses memory-guided cross-attention to connect those groups to the target item.
+        keywords: [temporal-modeling, sequence-compression]
+        papers: [ctr]
+
   - id: representation
     title: Structured representation learning
     question: What structure can a model share across observations?
@@ -29,8 +47,8 @@ directions:
         papers: [eeg]
 
   - id: tensor
-    title: Tensor, continuous & scientific ML
-    question: How can tensor models represent measurements taken off a regular grid?
+    title: Structural priors and optimization
+    question: How should we encode assumptions about the geometry of a representation?
     image: /images/visuals/plate-spectral.webp
     projects:
       - id: continuous-coordinates
@@ -41,25 +59,17 @@ directions:
         keywords: [low-rank, irregular-data]
       - id: adaptive-tucker
         title: Adaptive constraints for Tucker factors
-        question: When should constraints such as orthogonality and non-negativity enter a tensor model, and how strongly should they apply?
-        method: In diffusion imaging we introduce constraints in stages. For high-order spectral data, we vary the strength of orthogonality across tensor modes.
+        question: How do the timing and strength of constraints affect the factors a model learns?
+        method: We introduce orthogonality and non-negativity in stages for diffusion imaging. For high-order spectral data, we vary the strength of orthogonality across tensor modes.
         keywords: [low-rank, constraints, neural-signals]
         papers: [diffusion, spectral]
 
-  - id: temporal
-    title: Temporal & multimodal learning
-    question: What should stay stable as a sequence changes over time?
-    image: /images/visuals/plate-ctr.webp
-    projects:
-      - id: prescription-transitions
-        title: Prescription transitions across visits
-        question: How can a recommendation model capture both treatment continuity and changes between visits?
-        method: EDIT-Med scores which medications to keep, remove, or add to the previous regimen using the patient’s current context and transition patterns from a cohort.
-        keywords: [temporal-modeling, health-records]
-        papers: [edit]
-      - id: long-behavior-sequences
-        title: Learning from very long behavior histories
-        question: Which details in a long history of clicks matter when predicting a response to a new item?
-        method: ACM groups neighboring behaviors, compresses related interests, and uses memory-guided cross-attention to connect those groups to the target item.
-        keywords: [temporal-modeling, sequence-compression]
-        papers: [ctr]
+applied_systems:
+  - honor: robocup
+    title: Autonomous material-handling robot
+    contribution: I integrated lane and fiducial localization on a Raspberry Pi 4B and deployed a lightweight detector that
+      recognized color-coded materials for downstream actuator control.
+  - honor: dyssense
+    title: DysSense wearable sensing
+    contribution: I helped integrate throat vibration, speech, intraoral pressure, and surface EMG into a multi-band
+      representation for portable, non-invasive swallowing risk screening.

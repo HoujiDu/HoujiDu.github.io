@@ -1,4 +1,5 @@
-{% assign papers = site.data.home.selected_publications %}
+{% include ordered-publications.html %}
+{% assign papers = ordered_publications %}
 <div class="paper-filters" role="group" aria-label="Filter papers by year" hidden>
   <button type="button" data-year-filter="all" aria-pressed="true">All years</button>
   {% assign years = papers | map: "year" | uniq %}

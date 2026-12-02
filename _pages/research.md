@@ -2,15 +2,19 @@
 layout: default
 title: "Research"
 permalink: /research/
-description: "Research by Houji Du in structured representation learning, tensor methods, scientific ML, and temporal learning."
+description: "Research by Houji Du on sequence modeling, structured representations, structural priors, robotics, and wearable sensing."
 ---
 {% assign research = site.data.research %}
 {% assign publications_url = '/publications/' | relative_url %}
+{% assign honors_url = '/honors/' | relative_url %}
 <main class="profile-inner profile-research" id="main" data-research>
   <header class="profile-publications__header">
     <h1>Research</h1>
-    <p class="profile-research__lead">How can models use the structure already present in the data?</p>
-    <p>I study how low-rank factors, shared subspaces, and temporal continuity can help models learn from scientific measurements, neural signals, and long sequences.</p>
+    <p class="profile-research__lead">What structure should a model preserve when it compresses data or predicts change?</p>
+    <p>My recent work studies prescription transitions and long behavior histories, with two papers accepted to AAAI 2027. For scientific measurements and neural signals, I use methods such as tensor factorization to study shared subspaces and how structural constraints shape optimization.</p>
+    <div class="profile-actions">
+      <a href="#applied-systems">Robotics and physical systems <span aria-hidden="true">↓</span></a>
+    </div>
   </header>
 
   <section class="profile-section" aria-labelledby="research-directions">
@@ -84,6 +88,28 @@ description: "Research by Houji Du in structured representation learning, tensor
       </div>
     </section>
     {% endfor %}
+  </section>
+
+  <section class="profile-section" id="applied-systems" aria-labelledby="applied-systems-heading">
+    <header class="profile-section__heading">
+      <h2 id="applied-systems-heading">Robotics and physical systems</h2>
+    </header>
+    <p class="research-systems__intro">I work on how sensing and perception inform downstream decisions in systems that operate with real hardware.</p>
+    <div class="profile-inner-grid">
+      {% for system in research.applied_systems %}
+      {% assign honor = site.data.home.featured_honors | where: 'id', system.honor | first %}
+      {% assign award = honor.detail | split: ' · ' | first %}
+      <article class="profile-inner-card research-system">
+        <img src="{{ honor.image | relative_url }}" width="1080" height="720" alt="" loading="lazy" decoding="async">
+        <div class="research-system__copy">
+          <p class="profile-eyebrow">{{ award | escape }} · {{ honor.year | escape }}</p>
+          <h3>{{ system.title | escape }}</h3>
+          <p>{{ system.contribution | escape }}</p>
+          <a href="{{ honors_url }}#{{ honor.id | escape }}">{{ honor.title | escape }} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
   </section>
 </main>
 <script defer src="{{ '/assets/js/profile-research.js' | relative_url }}"></script>

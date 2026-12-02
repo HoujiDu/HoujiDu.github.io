@@ -99,3 +99,38 @@ body:has(> :is(.profile-home, .profile-publications, .profile-inner)) .greedy-na
   .profile-inner-facts { grid-template-columns: 1fr; row-gap: .1rem; }
   .profile-inner-facts dd + dt { margin-top: .45rem; }
 }
+
+.profile-teaching-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  gap: clamp(1rem, 4vw, 3.1rem);
+  align-items: center;
+}
+
+.profile-teaching-intro p {
+  max-width: 45ch;
+  margin: .55rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.profile-teaching-intro .profile-teaching-intro__role {
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.profile-teaching-intro figure { margin: 0; }
+.profile-teaching-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: .7rem;
+}
+
+@media (max-width: 680px) {
+  .profile-teaching-intro { grid-template-columns: 1fr; }
+  .profile-teaching-intro figure { width: min(100%, 25rem); }
+}

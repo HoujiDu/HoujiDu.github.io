@@ -1,0 +1,7 @@
+{%- assign publication_years = site.data.home.selected_publications | group_by: "year" | sort: "name" | reverse -%}
+{%- assign ordered_publications = "" | split: "," -%}
+{%- for publication_year in publication_years -%}
+  {%- assign lead_papers = publication_year.items | where: "lead_author", true -%}
+  {%- assign other_papers = publication_year.items | where_exp: "paper", "paper.lead_author != true" -%}
+  {%- assign ordered_publications = ordered_publications | concat: lead_papers | concat: other_papers -%}
+{%- endfor -%}

@@ -180,6 +180,43 @@
 
 .research-project-card__papers a span:not([aria-hidden]) { color: var(--muted); }
 
+.research-systems__intro {
+  max-width: 65ch;
+  margin: 0 0 .95rem;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.profile-research .research-system {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.research-system > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--rule);
+}
+
+.research-system__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(.95rem, 2.4vw, 1.55rem);
+}
+
+.research-system__copy > a {
+  margin-top: auto;
+  padding-top: .25rem;
+  font-size: .76rem;
+  font-weight: 650;
+}
+
 @media (max-width: 680px) {
   .research-directions { grid-template-columns: 1fr; }
   .profile-research .research-direction {
