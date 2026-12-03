@@ -1,0 +1,122 @@
+/* Layout and motion refresh: balanced image sizes, compact paper cards, gentle reveal-on-scroll. */
+
+:root { interpolate-size: allow-keywords; }
+
+/* ---------- Paper cards: cover on the left, a size that matches the other illustrations ---------- */
+.profile-paper {
+  grid-template-columns: clamp(12rem, 22vw, 16.5rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: .35rem clamp(1rem, 2.6vw, 1.75rem);
+  padding: clamp(.85rem, 2vw, 1.15rem);
+  border-radius: .9rem;
+  transition: border-color .25s, box-shadow .3s, transform .3s cubic-bezier(.2,.7,.25,1);
+}
+.paper-cover { grid-column: 1; grid-row: 1 / span 2; align-self: start; border-radius: .65rem; }
+.paper-heading, .paper-copy { grid-column: 2; min-width: 0; }
+.paper-heading { align-self: end; }
+.profile-paper h3 { margin: .3rem 0 .25rem; }
+.paper-summary { margin: .1rem 0 .35rem; }
+
+/* Original figures: large enough to read the thumbnail, on the publications page */
+.paper-methods { gap: .55rem .7rem; margin-top: .5rem; }
+.paper-methods a { flex: 0 0 clamp(7.5rem, 14vw, 9.5rem); }
+.paper-methods img { aspect-ratio: 16 / 10; padding: .3rem; border-radius: .5rem; transition: border-color .2s, transform .3s cubic-bezier(.2,.7,.25,1); }
+
+/* The homepage already shows every figure in "Inside the papers" */
+.profile-home .paper-methods { display: none; }
+
+/* ---------- "Inside the papers" rail: readable tiles ---------- */
+.method-rail { grid-auto-columns: clamp(170px, 24vw, 236px); gap: .9rem; }
+.method-frame { border-radius: .65rem; transition: border-color .2s, box-shadow .3s, transform .3s cubic-bezier(.2,.7,.25,1); }
+
+/* ---------- Selected honors on the homepage: same card pattern as papers (3:2 art on the left) ---------- */
+.profile-home .profile-awards-grid { grid-template-columns: minmax(0, 1fr); }
+.profile-home .profile-award-card { border-radius: .9rem; }
+.profile-home .profile-award-card__link {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 1.75rem);
+  padding: clamp(.85rem, 2vw, 1.15rem);
+}
+.profile-home .profile-award-card__art {
+  flex: 0 0 clamp(12rem, 22vw, 16.5rem);
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+}
+.profile-home .profile-award-card__art img { width: 100%; height: 100%; object-fit: cover; }
+.profile-home .profile-award-card__copy { flex: 1; min-width: 0; padding: 0; }
+
+/* Honors page: shorter art banner above the long write-ups */
+.profile-inner .profile-award-card__art { aspect-ratio: 16 / 8.5; }
+.profile-inner .profile-award-card__art img { height: 100%; object-fit: cover; }
+
+/* Honors page: programs fill two even columns instead of leaving a gap */
+.profile-honor-programs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.profile-program-card--illustrated { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+
+/* Inner pages (experience, teaching): keep header illustrations from towering over the text */
+.profile-illustrated-intro figure img { max-height: 19rem; width: 100%; object-fit: contain; }
+
+.profile-award-card, .profile-inner-card { transition: border-color .25s, box-shadow .3s, transform .3s cubic-bezier(.2,.7,.25,1); }
+.profile-award-card__art img { transition: transform .5s cubic-bezier(.2,.7,.25,1); }
+
+/* ---------- Hover: soft lift, consistent across cards ---------- */
+@media (hover: hover) {
+  .profile-paper:hover,
+  .profile-award-card:hover,
+  .profile-inner-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+    box-shadow: 0 14px 34px -12px #1d3f7a33;
+  }
+  .profile-award-card:hover .profile-award-card__art img { transform: scale(1.04); }
+  .method-tile:hover .method-frame { transform: translateY(-3px); box-shadow: 0 12px 26px -12px #1d3f7a40; }
+  .paper-methods a:hover img { transform: translateY(-2px); }
+}
+
+/* ---------- Smooth open/close for abstract and research-topic disclosures ---------- */
+.paper-abstract::details-content,
+.profile-topic::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height .35s cubic-bezier(.2,.7,.25,1), content-visibility .35s allow-discrete;
+}
+.paper-abstract[open]::details-content,
+.profile-topic[open]::details-content { height: auto; }
+
+/* Research topic art crossfades instead of snapping */
+.profile-topic-panel__art { transition: background-image .45s ease; }
+
+/* ---------- Motion (only when the visitor allows it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero illustration drifts gently */
+  .profile-visual img { animation: profile-float 7s ease-in-out infinite alternate; }
+  @keyframes profile-float { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+
+  /* Reveal on scroll: only hidden once the script has marked the page ready */
+  /* uses `translate`, not `transform`, so it never fights the hover lift */
+  html.profile-reveal-ready [data-reveal] {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity .6s ease, translate .7s cubic-bezier(.2,.7,.25,1),
+                border-color .25s, box-shadow .3s, transform .3s cubic-bezier(.2,.7,.25,1);
+    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+  }
+  html.profile-reveal-ready [data-reveal].is-revealed { opacity: 1; translate: none; }
+  /* after the entrance, hover transitions run at their own speed */
+  html.profile-reveal-ready [data-reveal].is-settled { transition-delay: 0s; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 680px) {
+  .profile-paper { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .paper-cover { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 8; }
+  .paper-heading, .paper-copy { grid-column: 1; }
+  .paper-heading { align-self: start; }
+  .profile-honor-programs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .profile-home .profile-award-card__link { flex-direction: column; align-items: stretch; }
+  .profile-home .profile-award-card__art { flex: none; width: 100%; aspect-ratio: 16 / 8; }
+}
