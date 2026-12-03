@@ -109,7 +109,7 @@ selected_publications:
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
   authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*
-  author_note: '&dagger; Equal contribution'
+  author_note: '&dagger; Equal contribution · * Corresponding author'
   venue: IEEE International Conference on Multimedia and Expo (ICME)
   venue_short: ICME 2026
   note: Conference Paper

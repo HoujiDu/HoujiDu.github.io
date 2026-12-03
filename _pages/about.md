@@ -11,7 +11,7 @@ redirect_from:
 
 <section class="profile-intro" id="about" aria-labelledby="home-title">
   <div class="profile-intro__copy">
-    <div class="profile-identity"><img class="profile-portrait" src="{{ '/images/myphoto.jpg' | relative_url }}" width="70" height="70" alt="Portrait of Houji Du"><p class="profile-affiliation">{{ site.data.home.hero.eyebrow }}</p></div>
+    <div class="profile-identity"><img class="profile-portrait" src="{{ '/images/myphoto-avatar.jpg' | relative_url }}" width="70" height="70" alt="Portrait of Houji Du"><p class="profile-affiliation">{{ site.data.home.hero.eyebrow }}</p></div>
     <h1 id="home-title">{{ site.data.home.hero.title }}</h1>
     <p class="profile-intro__lead">{{ site.data.home.hero.lead }}</p>
     <p class="profile-intro__description">{{ site.data.home.hero.sublead }}</p>
