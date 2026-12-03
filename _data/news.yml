@@ -7,6 +7,22 @@
   text: Started my M.S.E. in Scientific Computing.
   link: /cv/#education-heading
 - year: '2026'
+  title: Robotics Elite Program and Honors Research Certificate
+  text: Graduated from the Ministry of Education's Robotics Elite Program and received UESTC's Honors Research Certificate.
+  link: /honors/#programs-heading
+- year: '2026'
   title: Papers at ICME and ICSPS
   text: We studied representative subsets for brain imaging and tensor representations for imagined speech decoding.
   link: /publications/#paper-subset
+- year: '2025'
+  title: National Bronze Award for DysSense
+  text: Our portable swallowing-risk screening system won a national bronze award at the China International College Students' Innovation Competition.
+  link: /honors/#dyssense
+- year: '2025'
+  title: Papers at ICME and MMSP
+  text: We studied how adding Tucker constraints in stages, or relaxing them by mode, shapes features from diffusion imaging and high-order spectra.
+  link: /publications/#paper-diffusion
+- year: '2024'
+  title: National Second Prize at RoboCup China Open
+  text: Our autonomous material-handling robot won a national second prize at the China Robot Competition and RoboCup China Open.
+  link: /honors/#robocup
