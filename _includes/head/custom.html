@@ -35,4 +35,9 @@
 {% if page.permalink == "/research/" %}
 <link rel="stylesheet" href="{{ '/assets/css/profile-research.css' | relative_url }}"/>
 {% endif %}
+{% if profile_paths contains page.permalink %}
+<!-- Layout/motion refresh: loaded last so it can rebalance the sheets above -->
+<link rel="stylesheet" href="{{ '/assets/css/profile-refresh.css' | relative_url }}"/>
+<script defer src="{{ '/assets/js/profile-reveal.js' | relative_url }}"></script>
+{% endif %}
 <script defer src="{{ base_path }}/assets/js/polish.js"></script>
