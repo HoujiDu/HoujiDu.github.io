@@ -108,8 +108,8 @@ selected_publications:
   cover_alt: An illustrated EEG sensor cap and signal traces evoke imagined speech decoding.
 - year: '2026'
   title: Robust Brain Structure Characterization via Tensor Subspace Learning on Minimal Representative Subset
-  authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu*
-  author_note: '&dagger; Equal contribution · * Corresponding author'
+  authors_html: <strong>Houji Du</strong>&dagger;, Fei He&dagger;, Bo Liu, Ce Zhu, Yipeng Liu
+  author_note: '&dagger; Equal contribution'
   venue: IEEE International Conference on Multimedia and Expo (ICME)
   venue_short: ICME 2026
   note: Conference Paper
@@ -203,21 +203,21 @@ experience:
     imaging, and cross-subject EEG representation learning.
   emphasis: Tensor learning · representation learning
 teaching:
-- period: Sep 2025 — Present
+- period: Sep 2025 — Jun 2026
   icon: fa-brain
   role: 'Teaching Assistant · UESTC3036: Artificial Intelligence & Machine Learning'
   organization: UESTC & University of Glasgow Joint Program
   text: Supported hands-on machine-learning laboratories, student projects, debugging, experimental design, and reproducible
     workflows; also contributed to lab templates and assessment structure.
   tag: AI / ML
-- period: Feb 2026 — Present
+- period: Feb 2026 — Jun 2026
   icon: fa-users
   role: 'Teaching Assistant · UESTC3010: Team Design Project and Skills'
   organization: UESTC & University of Glasgow Joint Program
   text: Supported weekly project reviews, progress discussions, presentation preparation, and standardized project documentation
     for team-based engineering work.
   tag: Project design
-- period: Feb 2026 — Present
+- period: Feb 2026 — Jun 2026
   icon: fa-cog
   role: 'Teaching Assistant · UESTC3001: Dynamics and Control'
   organization: University of Electronic Science and Technology of China
